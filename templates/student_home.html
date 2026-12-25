@@ -1,0 +1,295 @@
+{% extends "base.html" %}
+
+{% block title %}PO profilim{% endblock %}
+
+{% block extra_css %}
+    /* Chart Styles
+       The plot area (.plot-grid and every .bar-track) has the same fixed height,
+       so a bar's height in % maps exactly onto the 0–100 axis. Labels sit
+       outside that area so they never squeeze the bars. */
+    .chart-container {
+      margin: 1.5rem 0 0.5rem;
+      --value-h: 24px;   /* room above the plot for a 100-point bar's label */
+      --track-h: 200px;  /* height of the 0–100 plot area */
+      --axis-w: 40px;
+    }
+    .chart-scroll-wrapper {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 0.5rem;
+    }
+    .bar-chart {
+      position: relative;
+      display: flex;
+      gap: 12px;
+      min-width: 620px;
+      padding: 8px 10px 0 var(--axis-w);
+    }
+    .plot-grid {
+      position: absolute;
+      left: var(--axis-w);
+      right: 10px;
+      top: calc(8px + var(--value-h));
+      height: var(--track-h);
+      border-bottom: 2px solid #cbd5e1;
+      pointer-events: none;
+    }
+    .y-axis-line {
+      position: absolute;
+      left: 0;
+      right: 0;
+      border-top: 1px dashed #e2e8f0;
+    }
+    .y-axis-label {
+      position: absolute;
+      left: calc(-1 * var(--axis-w));
+      width: calc(var(--axis-w) - 8px);
+      text-align: right;
+      font-size: 0.75rem;
+      line-height: 1;
+      color: var(--text-muted);
+      transform: translateY(50%);
+    }
+    .chart-col {
+      flex: 1;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-top: var(--value-h);
+      border-radius: 6px;
+      outline: none;
+      cursor: default;
+    }
+    .bar-track {
+      position: relative;
+      width: 100%;
+      height: var(--track-h);
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+    }
+    .bar-value {
+      position: absolute;
+      left: 0;
+      right: 0;
+      margin-bottom: 4px;
+      text-align: center;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #0f172a;
+      white-space: nowrap;
+    }
+    .bar-value.empty {
+      color: var(--text-muted);
+      font-weight: normal;
+    }
+    .bar-fill {
+      width: 100%;
+      max-width: 38px;
+      background: linear-gradient(180deg, #3b82f6 0%, #1d4ed8 100%);
+      border-radius: 6px 6px 0 0;
+      transition: height 0.3s ease;
+      min-height: 4px;
+    }
+    .bar-empty {
+      width: 100%;
+      max-width: 38px;
+      height: 6px;
+      border: 1px dashed #cbd5e1;
+      border-radius: 3px;
+      background: #f1f5f9;
+    }
+    .bar-label {
+      margin-top: 8px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-align: center;
+    }
+    .chart-col:hover .bar-fill,
+    .chart-col:focus-visible .bar-fill { filter: brightness(1.15); }
+    .chart-col:focus-visible { box-shadow: 0 0 0 2px var(--primary); }
+
+    /* Tooltip: shown on hover, and on keyboard focus / tap (tabindex) */
+    .po-tooltip {
+      position: absolute;
+      top: var(--value-h);
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 5;
+      width: 220px;
+      padding: 0.6rem 0.75rem;
+      background: #0f172a;
+      color: #f8fafc;
+      border-radius: 8px;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.25);
+      font-size: 0.8rem;
+      line-height: 1.4;
+      text-align: left;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.12s ease;
+      pointer-events: none;
+    }
+    .po-tooltip.align-left { left: 0; transform: none; }
+    .po-tooltip.align-right { left: auto; right: 0; transform: none; }
+    .po-tooltip strong { display: block; font-size: 0.85rem; }
+    .po-tooltip .tip-score { display: block; margin-top: 0.35rem; color: #93c5fd; font-weight: 600; }
+    .po-tooltip .tip-score.empty { color: #cbd5e1; font-weight: normal; }
+    .chart-col:hover .po-tooltip,
+    .chart-col:focus .po-tooltip,
+    .chart-col:focus-within .po-tooltip { opacity: 1; visibility: visible; }
+    .chart-caption {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 0.75rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    /* Student grades section (per-course grades and LO scores) */
+    details.course {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.75rem 1rem;
+      margin-top: 1rem;
+    }
+    details.course summary {
+      cursor: pointer;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem 0.75rem;
+      align-items: baseline;
+    }
+    details.course summary .course-code { font-weight: 700; }
+    details.course h3 { font-size: 0.95rem; color: #334155; margin: 1.25rem 0 0; }
+    td.pct { text-align: right; font-variant-numeric: tabular-nums; width: 5rem; color: var(--text-muted); }
+    .pending { color: var(--text-muted); font-style: italic; font-weight: normal; }
+
+    @media (max-width: 640px) {
+      .bar-chart { min-width: 580px; }
+      .chart-container { --track-h: 170px; }
+    }
+{% endblock %}
+
+{% block content %}
+  <h1>Hoş geldin, {{ user }}</h1>
+  <div class="card">
+    <h2>PO profilin</h2>
+    <div class="chart-container">
+      <div class="chart-scroll-wrapper">
+        <div class="bar-chart" role="list" aria-label="Program Çıktıları Grafiği">
+          <div class="plot-grid" aria-hidden="true">
+            <div class="y-axis-line" style="bottom: 100%;"></div><span class="y-axis-label" style="bottom: 100%;">100</span>
+            <div class="y-axis-line" style="bottom: 75%;"></div><span class="y-axis-label" style="bottom: 75%;">75</span>
+            <div class="y-axis-line" style="bottom: 50%;"></div><span class="y-axis-label" style="bottom: 50%;">50</span>
+            <div class="y-axis-line" style="bottom: 25%;"></div><span class="y-axis-label" style="bottom: 25%;">25</span>
+            <span class="y-axis-label" style="bottom: 0%;">0</span>
+          </div>
+
+          {% for row in po_rows %}
+            <div class="chart-col" role="listitem" tabindex="0"
+                 aria-label="{{ row.outcome.code }}: {{ row.outcome.short_name }}. {% if row.has_score %}Puan {{ row.score }}{% else %}Henüz puan yok{% endif %}">
+              <div class="bar-track">
+                {% if row.has_score %}
+                  <span class="bar-value" style="bottom: {{ row.score_percent }}%;">{{ row.score }}</span>
+                  <div class="bar-fill" style="height: {{ row.score_percent }}%;"></div>
+                {% else %}
+                  <span class="bar-value empty" style="bottom: 6px;">—</span>
+                  <div class="bar-empty"></div>
+                {% endif %}
+              </div>
+              <span class="bar-label">{{ row.outcome.code }}</span>
+              <div class="po-tooltip{% if forloop.counter <= 2 %} align-left{% elif forloop.revcounter <= 2 %} align-right{% endif %}" role="tooltip" aria-hidden="true">
+                <strong>{{ row.outcome.code }}</strong>
+                {{ row.outcome.short_name }}
+                {% if row.outcome.description %}<span style="display:block; margin-top:0.25rem; color:#cbd5e1;">{{ row.outcome.description|truncatechars:140 }}</span>{% endif %}
+                {% if row.has_score %}
+                  <span class="tip-score">Puan: {{ row.score }} / 100</span>
+                {% else %}
+                  <span class="tip-score empty">Henüz puan yok</span>
+                {% endif %}
+              </div>
+            </div>
+          {% empty %}
+            <p class="muted" style="margin: auto;">Henüz program çıktısı tanımlanmamış.</p>
+          {% endfor %}
+        </div>
+      </div>
+      <div class="chart-caption">
+        <span>💡 Ayrıntılar için bir sütunun üzerine gelin veya dokunun.</span>
+        <span>📱 Mobilde yana kaydırarak tüm PO'ları inceleyebilirsiniz.</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>PO Profil Tablosu</h2>
+    <table>
+      <thead><tr><th>Program çıktısı</th><th class="score">Puan</th></tr></thead>
+      <tbody>
+        {% for row in po_rows %}
+          <tr>
+            <td><strong>{{ row.outcome.code }}</strong> – {{ row.outcome.short_name }}</td>
+            <td class="score">{% if row.has_score %}{{ row.score }}{% else %}<span class="muted">—</span>{% endif %}</td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="2" class="muted">Henüz bir puan yok.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>Derslerim ve notlarım</h2>
+    <p class="muted" style="margin-top:0">Notlarınız ve her dersin öğrenme çıktısı (LO) puanları. Program çıktısı puanlarınız bu LO puanlarından hesaplanır.</p>
+    {% for course in course_details %}
+      <details class="course" open>
+        <summary>
+          <span class="course-code">{{ course.course.code }}</span>
+          <span>{{ course.course.name }}</span>
+          <span class="muted">· {{ course.offering.year }} {{ course.offering.get_semester_display }} · {{ course.graded_count }}/{{ course.assessments|length }} not girildi</span>
+        </summary>
+
+        <table>
+          <thead><tr><th>Değerlendirme</th><th class="score">Not</th><th class="pct">Yüzde</th></tr></thead>
+          <tbody>
+            {% for row in course.assessments %}
+              <tr>
+                <td>{{ row.assessment.name }} <span class="muted">· {{ row.assessment.get_kind_display }}</span></td>
+                {% if row.score is not None %}
+                  <td class="score">{{ row.score|floatformat:"-2" }} / {{ row.assessment.max_score|floatformat:"-2" }}</td>
+                  <td class="pct">%{{ row.percentage }}</td>
+                {% else %}
+                  <td class="score pending" colspan="2">Henüz girilmedi</td>
+                {% endif %}
+              </tr>
+            {% empty %}
+              <tr><td colspan="3" class="muted">Bu derste henüz değerlendirme tanımlanmadı.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+
+        <h3>Öğrenme çıktıları</h3>
+        <table>
+          <thead><tr><th>Öğrenme çıktısı</th><th class="score">Puan</th></tr></thead>
+          <tbody>
+            {% for row in course.learning_outcomes %}
+              <tr>
+                <td><strong>{{ row.outcome.code }}</strong> – {{ row.outcome.description }}</td>
+                <td class="score">{% if row.score is not None %}{{ row.score }}{% else %}<span class="muted">—</span>{% endif %}</td>
+              </tr>
+            {% empty %}
+              <tr><td colspan="2" class="muted">Bu ders için öğrenme çıktısı tanımlanmadı.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </details>
+    {% empty %}
+      <p class="muted">Henüz kayıtlı olduğunuz bir ders yok.</p>
+    {% endfor %}
+  </div>
+{% endblock %}

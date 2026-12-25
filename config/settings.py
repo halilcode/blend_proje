@@ -52,6 +52,8 @@ INSTALLED_APPS = [
     "accounts",
     "academics",
     "grading",
+    "reports",
+    "notifications",
 ]
 
 MIDDLEWARE = [
