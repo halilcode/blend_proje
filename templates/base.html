@@ -1,0 +1,148 @@
+{% load navigation %}<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Ana sayfa{% endblock %} · PO Takip Sistemi</title>
+  {# Shared styles. A screen adds its own rules in the extra_css block. #}
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --border: #e2e8f0;
+      --text: #1e293b;
+      --text-muted: #64748b;
+      --error-bg: #fef2f2;
+      --error-border: #fecaca;
+      --error-text: #b91c1c;
+      --ok-bg: #f0fdf4;
+      --ok-border: #bbf7d0;
+      --ok-text: #166534;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      background-color: var(--bg);
+      line-height: 1.5;
+    }
+    .topbar { background: var(--card-bg); border-bottom: 1px solid var(--border); }
+    .topbar-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0.5rem 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.25rem 1.25rem;
+    }
+    .brand { font-weight: 700; color: #0f172a; text-decoration: none; }
+    .topbar nav { display: flex; flex-wrap: wrap; gap: 0.25rem; flex: 1; }
+    .topbar nav a { padding: 0.5rem 0.75rem; border-radius: 8px; color: var(--text); text-decoration: none; }
+    .topbar nav a:hover { background: var(--bg); }
+    .topbar nav a[aria-current="page"] { background: #dbeafe; color: var(--primary-hover); font-weight: 600; }
+    .user { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.75rem; font-size: 0.9rem; margin-left: auto; }
+    .user form { margin: 0; }
+    main { max-width: 1080px; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+    main.narrow { max-width: 420px; padding-top: 3rem; }
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+    h1 { margin: 0 0 1rem; font-size: 1.6rem; line-height: 1.25; color: #0f172a; }
+    h2 { margin-top: 0; font-size: 1.25rem; color: #334155; }
+    .muted { color: var(--text-muted); }
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+      margin-bottom: 1.5rem;
+    }
+    .card > :first-child { margin-top: 0; }
+    .card > :last-child { margin-bottom: 0; }
+    .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 1rem; }
+    .tile { display: grid; gap: 0.35rem; align-content: start; margin: 0; color: inherit; text-decoration: none; }
+    .tile strong { font-size: 1.1rem; color: var(--primary-hover); }
+    .tile:hover { border-color: var(--primary); }
+
+    /* Tables: wrap wide ones in <div class="table-scroll"> */
+    .table-scroll { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+    th, td { text-align: left; padding: .65rem; border-bottom: 1px solid var(--border); font-size: 0.9rem; }
+    th { font-weight: 600; color: var(--text-muted); }
+    td.score, th.score { text-align: right; font-variant-numeric: tabular-nums; width: 6rem; }
+    td.score { font-weight: 600; }
+
+    /* Forms and buttons */
+    label { display: block; font-weight: 600; font-size: 0.9rem; margin-bottom: 0.25rem; }
+    input:not([type="checkbox"], [type="radio"], [type="hidden"]), select, textarea {
+      width: 100%;
+      padding: 0.6rem 0.75rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font: inherit;
+      margin-bottom: 1rem;
+      background: #fff;
+      color: var(--text);
+    }
+    input:focus, select:focus, textarea:focus { outline: 2px solid var(--primary); outline-offset: 1px; }
+    button, .btn {
+      display: inline-block;
+      padding: 0.5rem 1rem;
+      border: none;
+      border-radius: 8px;
+      background: #e2e8f0;
+      color: var(--text);
+      font: inherit;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    button:hover { background: #cbd5e1; }
+    .btn { background: var(--primary); color: #fff; }
+    .btn:hover { background: var(--primary-hover); }
+    .narrow .btn { width: 100%; }
+
+    /* django.contrib.messages and form errors */
+    .message, .errors {
+      padding: 0.75rem 1rem;
+      margin-bottom: 1rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--card-bg);
+    }
+    .message.success { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-text); }
+    .message.error, .errors { background: var(--error-bg); border-color: var(--error-border); color: var(--error-text); }
+
+    @media (max-width: 640px) {
+      .card { padding: 1rem; }
+      .topbar nav { order: 3; flex-basis: 100%; margin-left: -0.75rem; }
+      .user > span .muted { display: none; }
+    }
+    {% block extra_css %}{% endblock %}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="{% url 'home' %}">PO Takip Sistemi</a>
+      {% if user.is_authenticated %}
+        {% role_menu as menu %}
+        <nav aria-label="Ana menü">
+          {% for item in menu %}<a href="{{ item.url }}"{% if item.current %} aria-current="page"{% endif %}>{{ item.label }}</a>{% endfor %}
+        </nav>
+        <div class="user">
+          <span><strong>{{ user }}</strong> <span class="muted">({{ user.get_role_display }})</span></span>
+          <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button type="submit">Çıkış</button></form>
+        </div>
+      {% endif %}
+    </div>
+  </header>
+  <main class="{% block main_class %}{% endblock %}">
+    {% for message in messages %}<div class="message {{ message.tags }}" role="status">{{ message }}</div>{% endfor %}
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

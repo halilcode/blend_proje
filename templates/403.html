@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+
+{% block title %}Erişim yok{% endblock %}
+
+{% block content %}
+<h1>Bu sayfaya erişim yetkin yok</h1>
+<div class="card">
+  <p>Bu ekran başka bir role ait. Yanlış hesapla girdiysen çıkış yapıp doğru hesapla tekrar gir.</p>
+  <p><a href="{% url 'home' %}" class="btn">Ana sayfaya dön</a></p>
+</div>
+{% endblock %}
