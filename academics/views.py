@@ -10,6 +10,7 @@ from grading.models import Assessment, AssessmentMapping
 
 from .forms import AssessmentForm, LearningOutcomeForm
 from .models import CourseOffering, LearningOutcome
+from .weights import WeightForm, setup_warnings
 
 instructor_only = role_required(User.Role.INSTRUCTOR)
 
@@ -44,7 +45,22 @@ def offering_detail(request, offering_id):
         "learning_outcomes": offering.course.learning_outcomes.all(),
         "assessments": offering.assessments.annotate(grade_count=Count("grades")),
         "is_shared": offering.course.offerings.exclude(pk=offering.pk).exists(),
+        "warnings": setup_warnings(offering),
     })
+
+
+@instructor_only
+def weights(request, offering_id):
+    """Assessment → LO and LO → PO weights of the course, saved together."""
+    offering = get_offering(request.user, offering_id)
+    form = WeightForm(offering, request.POST if request.method == "POST" else None)
+    if request.method == "POST" and form.is_valid():
+        with transaction.atomic():
+            form.save()
+            _scores_changed(offering)
+        messages.success(request, "Ağırlıklar kaydedildi.")
+        return redirect("academics:offering_detail", offering_id=offering.pk)
+    return render(request, "academics/weights.html", {"offering": offering, "form": form})
 
 
 # --- Learning outcomes ----------------------------------------------------------

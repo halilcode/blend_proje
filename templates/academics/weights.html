@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+
+{% block title %}{{ offering.course.code }} ağırlıkları{% endblock %}
+
+{% block extra_css %}
+    .weights { width: auto; }
+    .weights th, .weights td { padding: 0.35rem; text-align: center; vertical-align: bottom; }
+    .weights tbody th, .weights tfoot th {
+      position: sticky; left: 0; z-index: 1; background: var(--card-bg);
+      text-align: left; vertical-align: middle; color: var(--text); padding-right: 0.75rem;
+    }
+    .weights thead th { max-width: 7rem; overflow-wrap: anywhere; }
+    .weights input:not([type="hidden"]) { width: 4.25rem; margin: 0; padding: 0.5rem 0.25rem; text-align: center; }
+    .weights input[aria-invalid="true"] { border-color: var(--error-text); background: var(--error-bg); }
+    .weights .total { font-weight: 700; font-variant-numeric: tabular-nums; vertical-align: middle; min-width: 4rem; }
+{% endblock %}
+
+{% block content %}
+<p class="crumb"><a href="{% url 'academics:offering_detail' offering.pk %}">← {{ offering.course.code }}</a></p>
+<h1>{{ offering.course.code }} ağırlıkları</h1>
+
+{% if form.errors %}
+  <div class="errors" role="alert">
+    <strong>Hiçbir şey kaydedilmedi.</strong> Şu hücreleri düzeltin:
+    <ul>{% for error in form.cell_errors %}<li>{{ error }}</li>{% endfor %}</ul>
+  </div>
+{% endif %}
+
+<form method="post" id="weight-form" novalidate>
+  {% csrf_token %}
+  <section class="card">
+    <h2>Değerlendirme → Öğrenme çıktısı</h2>
+    <p class="muted">Her satırda, o çıktıyı hangi değerlendirmenin ne kadar ölçtüğünü yazın. Bağlantı yoksa boş bırakın.
+      Toplam 100 olmak zorunda değil: her ağırlık satır toplamına bölünür.</p>
+    {% if form.assessments %}
+      <div class="table-scroll">
+        <table class="weights">
+          <thead><tr><th><span class="sr-only">LO</span></th>{% for assessment in form.assessments %}<th scope="col">{{ assessment.name }}</th>{% endfor %}<th scope="col">Toplam</th></tr></thead>
+          <tbody>
+            {% for row in form.assessment_rows %}
+              <tr><th scope="row" title="{{ row.outcome.description }}">{{ row.outcome.code }}</th>{% for cell in row.cells %}<td>{{ cell }}</td>{% endfor %}<td class="total" data-row-total>{{ row.total }}</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <p>Henüz değerlendirme yok. <a href="{% url 'academics:assessment_add' offering.pk %}">Değerlendirme ekle</a></p>
+    {% endif %}
+  </section>
+
+  <section class="card">
+    <h2>Öğrenme çıktısı → Program çıktısı</h2>
+    <p class="muted">Her sütunda, o PO'yu hangi çıktının ne kadar beslediğini yazın. Her ağırlık sütun toplamına bölünür.</p>
+    <div class="table-scroll">
+      <table class="weights">
+        <thead><tr><th><span class="sr-only">LO</span></th>{% for po in form.program_outcomes %}<th scope="col" title="{{ po.short_name }}">{{ po.code }}</th>{% endfor %}</tr></thead>
+        <tbody>
+          {% for row in form.po_rows %}
+            <tr><th scope="row" title="{{ row.outcome.description }}">{{ row.outcome.code }}</th>{% for cell in row.cells %}<td>{{ cell }}</td>{% endfor %}</tr>
+          {% endfor %}
+        </tbody>
+        <tfoot><tr><th scope="row">Toplam</th>{% for total in form.po_totals %}<td class="total" data-col-total>{{ total }}</td>{% endfor %}</tr></tfoot>
+      </table>
+    </div>
+  </section>
+
+  <button type="submit" class="btn">Kaydet</button>
+  <a class="muted" href="{% url 'academics:offering_detail' offering.pk %}">Vazgeç</a>
+</form>
+
+<script>
+  // Totals follow the typing; the server calculates them again when the page loads.
+  document.getElementById("weight-form").addEventListener("input", function (event) {
+    var cell = event.target.closest("td"), table = event.target.closest("table");
+    if (!cell || !table) return;
+    var sum = function (inputs) {
+      var total = 0;
+      inputs.forEach(function (input) { total += Number(input.value.replace(",", ".")) || 0; });
+      return (Math.round(total * 100) / 100).toLocaleString("tr-TR");
+    };
+    var rowTotal = cell.parentNode.querySelector("[data-row-total]");
+    if (rowTotal) rowTotal.textContent = sum(cell.parentNode.querySelectorAll("input"));
+    if (table.tFoot) {
+      var column = Array.from(table.tBodies[0].rows).map(function (row) { return row.cells[cell.cellIndex].querySelector("input"); });
+      table.tFoot.rows[0].cells[cell.cellIndex].textContent = sum(column);
+    }
+  });
+</script>
+{% endblock %}

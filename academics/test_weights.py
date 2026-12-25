@@ -87,7 +87,7 @@ class WeightTableTests(CourseSetupTestCase):
                     self.cell(self.po2, self.lo2): bad,
                 })
                 self.assertEqual(response.status_code, 200)
-                self.assertContains(response, "LO2 → PO2")
+                self.assertContains(response, "LO2 → PO2: 0 ile 100 arasında bir sayı yazın.")
                 self.assertContains(response, f'value="{bad}"')
                 self.assertEqual(self.snapshot(), before)
 

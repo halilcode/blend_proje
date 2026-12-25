@@ -7,6 +7,17 @@
 <h1>{{ offering.course.code }} – {{ offering.course.name }}</h1>
 <p class="muted">{{ offering.year }} {{ offering.get_semester_display }} · Şube {{ offering.section }}</p>
 
+{% if warnings %}
+  <div class="message warning">
+    <strong>Eksik bağlantılar var</strong>
+    <ul>{% for warning in warnings %}<li>{{ warning }}</li>{% endfor %}</ul>
+    {% if learning_outcomes %}<a href="{% url 'academics:weights' offering.pk %}">Ağırlık tablosunda tamamla</a>{% else %}Önce öğrenme çıktılarını ekleyin.{% endif %}
+  </div>
+{% endif %}
+{% if learning_outcomes %}
+  <p><a class="btn" href="{% url 'academics:weights' offering.pk %}">Ağırlıkları düzenle</a></p>
+{% endif %}
+
 <section class="card">
   <div class="section-head">
     <h2>Öğrenme çıktıları (LO)</h2>
