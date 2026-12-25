@@ -121,7 +121,7 @@ class AssessmentTests(CourseSetupTestCase):
     def test_max_score_cannot_drop_below_an_existing_grade(self):
         highest = Grade.objects.filter(assessment=self.midterm).order_by("-score").first().score  # 100
         response = self.post("assessment_edit", {"name": "Midterm", "max_score": highest - 1}, pk=self.midterm.pk)
-        self.assertContains(response, "Girilmiş en yüksek not")
+        self.assertContains(response, "Girilmiş en yüksek not 100.")
         self.midterm.refresh_from_db()
         self.assertEqual(self.midterm.max_score, Decimal("100"))
 

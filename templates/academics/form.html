@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+<p class="crumb"><a href="{% url 'academics:offering_detail' offering.pk %}">← {{ offering.course.code }}</a></p>
+<h1>{{ title }}</h1>
+<form method="post" class="card form">
+  {% csrf_token %}
+  {% include "includes/form_fields.html" %}
+  <button type="submit" class="btn">Kaydet</button>
+  <a class="muted" href="{% url 'academics:offering_detail' offering.pk %}">Vazgeç</a>
+</form>
+{% endblock %}

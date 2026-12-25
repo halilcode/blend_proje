@@ -48,6 +48,7 @@
     .user form { margin: 0; }
     main { max-width: 1080px; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
     main.narrow { max-width: 420px; padding-top: 3rem; }
+    a { color: var(--primary-hover); }
     a:focus-visible, button:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
     h1 { margin: 0 0 1rem; font-size: 1.6rem; line-height: 1.25; color: #0f172a; }
     h2 { margin-top: 0; font-size: 1.25rem; color: #334155; }
@@ -104,6 +105,24 @@
     .btn { background: var(--primary); color: #fff; }
     .btn:hover { background: var(--primary-hover); }
     .narrow .btn { width: 100%; }
+
+    .btn.danger { background: #b91c1c; }
+    .btn.danger:hover { background: #991b1b; }
+    .form { max-width: 560px; }
+    .form .btn, .card form .btn { margin-right: 0.75rem; }
+    .field { margin-bottom: 1rem; }
+    .field > input, .field > select, .field > textarea { margin-bottom: 0.25rem; }
+    .help { margin: 0; font-size: 0.85rem; color: var(--text-muted); }
+    .field-error { margin: 0; font-size: 0.9rem; font-weight: 600; color: var(--error-text); }
+
+    /* Page parts */
+    .crumb { margin: 0 0 0.5rem; }
+    h1 + .muted { margin-top: -0.75rem; }
+    .section-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem; }
+    .section-head h2 { margin: 0; }
+    .actions { white-space: nowrap; text-align: right; }
+    .actions a { margin-left: 0.75rem; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
     /* django.contrib.messages and form errors */
     .message, .errors {

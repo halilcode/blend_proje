@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block title %}{{ name }} sil{% endblock %}
+
+{% block content %}
+<h1>{{ name }} silinsin mi?</h1>
+<div class="card">
+  {% if blocked %}
+    <p>{{ blocked }} Önce notları silin ya da değerlendirmeyi düzenleyin.</p>
+    <p><a class="btn" href="{% url 'academics:offering_detail' offering.pk %}">Derse dön</a></p>
+  {% else %}
+    <p>{{ warning }} Bu işlem geri alınamaz.</p>
+    <form method="post">
+      {% csrf_token %}
+      <button type="submit" class="btn danger">Sil</button>
+      <a class="muted" href="{% url 'academics:offering_detail' offering.pk %}">Vazgeç</a>
+    </form>
+  {% endif %}
+</div>
+{% endblock %}

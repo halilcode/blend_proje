@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block title %}{{ offering.course.code }}{% endblock %}
+
+{% block content %}
+<p class="crumb"><a href="{% url 'academics:course_list' %}">← Derslerim</a></p>
+<h1>{{ offering.course.code }} – {{ offering.course.name }}</h1>
+<p class="muted">{{ offering.year }} {{ offering.get_semester_display }} · Şube {{ offering.section }}</p>
+
+<section class="card">
+  <div class="section-head">
+    <h2>Öğrenme çıktıları (LO)</h2>
+    <a class="btn" href="{% url 'academics:lo_add' offering.pk %}">LO ekle</a>
+  </div>
+  {% if is_shared %}<p class="muted">Öğrenme çıktıları dersin bütün şube ve dönemlerinde ortaktır.</p>{% endif %}
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>LO</th><th>Açıklama</th><th><span class="sr-only">İşlemler</span></th></tr></thead>
+      <tbody>
+        {% for lo in learning_outcomes %}
+          <tr>
+            <td><strong>{{ lo.code }}</strong></td>
+            <td>{{ lo.description }}</td>
+            <td class="actions">
+              <a href="{% url 'academics:lo_edit' offering.pk lo.pk %}" aria-label="{{ lo.code }} düzenle">Düzenle</a>
+              <a href="{% url 'academics:lo_delete' offering.pk lo.pk %}" aria-label="{{ lo.code }} sil">Sil</a>
+            </td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="3" class="muted">Henüz öğrenme çıktısı yok. İzlencedeki çıktıları ekleyerek başlayın.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="card">
+  <div class="section-head">
+    <h2>Değerlendirmeler</h2>
+    <a class="btn" href="{% url 'academics:assessment_add' offering.pk %}">Değerlendirme ekle</a>
+  </div>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>Ad</th><th>Tür</th><th>Tarih</th><th class="score">En yüksek</th><th class="score">Not</th><th><span class="sr-only">İşlemler</span></th></tr></thead>
+      <tbody>
+        {% for assessment in assessments %}
+          <tr>
+            <td><strong>{{ assessment.name }}</strong></td>
+            <td>{{ assessment.get_kind_display }}</td>
+            <td>{{ assessment.date|date:"j F Y"|default:"—" }}</td>
+            <td class="score">{{ assessment.max_score|floatformat:"-2" }}</td>
+            <td class="score">{{ assessment.grade_count }}</td>
+            <td class="actions">
+              <a href="{% url 'academics:assessment_edit' offering.pk assessment.pk %}" aria-label="{{ assessment.name }} düzenle">Düzenle</a>
+              <a href="{% url 'academics:assessment_delete' offering.pk assessment.pk %}" aria-label="{{ assessment.name }} sil">Sil</a>
+            </td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="6" class="muted">Henüz değerlendirme yok. Vize, proje, ödev gibi notlu işleri ekleyin.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

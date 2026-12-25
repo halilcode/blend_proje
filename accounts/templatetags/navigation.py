@@ -12,13 +12,14 @@ def role_menu(context):
     request = context.get("request")
     if request is None or not hasattr(request, "user"):
         return []
-    items = []
-    for item in menu_for(request.user):
-        url = reverse(item.url_name)
-        items.append({
-            "label": item.label,
-            "description": item.description,
-            "url": url,
-            "current": request.path == url,
-        })
+    items = [
+        {"label": item.label, "description": item.description, "url": reverse(item.url_name)}
+        for item in menu_for(request.user)
+    ]
+    # Inner pages (/dersler/3/) mark their menu item too; the longest match wins,
+    # so /raporlar/katki-matrisi/ does not mark /raporlar/ as well.
+    matches = [item["url"] for item in items if request.path.startswith(item["url"])]
+    current = max(matches, key=len, default=None)
+    for item in items:
+        item["current"] = item["url"] == current
     return items

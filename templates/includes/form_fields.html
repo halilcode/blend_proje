@@ -1,0 +1,11 @@
+{# Label, input, help text and errors of every field: {% include "includes/form_fields.html" %} #}
+{% for error in form.non_field_errors %}<div class="errors" role="alert">{{ error }}</div>{% endfor %}
+{% for field in form.visible_fields %}
+  <div class="field">
+    <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+    {{ field }}
+    {% for error in field.errors %}<p class="field-error" role="alert">{{ error }}</p>{% endfor %}
+    {% if field.help_text %}<p class="help">{{ field.help_text }}</p>{% endif %}
+  </div>
+{% endfor %}
+{% for field in form.hidden_fields %}{{ field }}{% endfor %}

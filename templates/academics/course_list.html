@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block title %}Derslerim{% endblock %}
+
+{% block content %}
+<h1>Derslerim</h1>
+<div class="tiles">
+  {% for offering in offerings %}
+    <a class="card tile" href="{% url 'academics:offering_detail' offering.pk %}">
+      <strong>{{ offering.course.code }}</strong>
+      <span>{{ offering.course.name }}</span>
+      <span class="muted">{{ offering.year }} {{ offering.get_semester_display }} · Şube {{ offering.section }} · {{ offering.student_count }} öğrenci</span>
+      <span class="muted">{{ offering.lo_count }} öğrenme çıktısı · {{ offering.assessment_count }} değerlendirme</span>
+    </a>
+  {% empty %}
+    <div class="card"><p>Size atanmış bir ders yok. Dersleri sistem yöneticisi atar.</p></div>
+  {% endfor %}
+</div>
+{% endblock %}
