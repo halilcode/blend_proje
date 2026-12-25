@@ -50,24 +50,26 @@ def student_course_details(student):
     return details
 
 
+def student_home_context(user):
+    profile = student_po_profile(user)
+    outcomes = ProgramOutcome.objects.filter(department=user.department) if user.department_id else (
+        ProgramOutcome.objects.filter(id__in=profile.keys())
+    )
+    po_rows = []
+    for po in outcomes:
+        score = round_score(profile.get(po.id))
+        po_rows.append({
+            "outcome": po,
+            "score": score,
+            "score_percent": f"{score:.1f}" if score is not None else None,
+            "has_score": score is not None,
+        })
+    return {"po_rows": po_rows, "course_details": student_course_details(user)}
+
+
 def home(request):
-    """Landing page. Students see their program outcome profile and their grades."""
-    context = {}
+    """Landing page: students see their PO profile and grades, staff see the screens of their role."""
     user = request.user
-    if user.is_authenticated and user.is_student:
-        profile = student_po_profile(user)
-        outcomes = ProgramOutcome.objects.filter(department=user.department) if user.department_id else (
-            ProgramOutcome.objects.filter(id__in=profile.keys())
-        )
-        po_rows = []
-        for po in outcomes:
-            score = round_score(profile.get(po.id))
-            po_rows.append({
-                "outcome": po,
-                "score": score,
-                "score_percent": f"{score:.1f}" if score is not None else None,
-                "has_score": score is not None,
-            })
-        context["po_rows"] = po_rows
-        context["course_details"] = student_course_details(user)
-    return render(request, "home.html", context)
+    if not (user.is_authenticated and user.is_student):
+        return render(request, "home.html")
+    return render(request, "student_home.html", student_home_context(user))

@@ -53,7 +53,7 @@ Demo verisini sıfırlamak için (ör. prova sonrası değiştirilen notları ge
 
 ### 2. Öğretim üyesi bakışı (2–3 dk)
 
-1. Çıkış → **Giriş yap** → `hoca` → **Yönetim paneline git**.
+1. Çıkış → **Giriş yap** → `hoca` → **Yönetim paneli**.
 2. **Grades**: yalnızca CSE 311 ve MAT 241 notları görünür; CSE 321 (Ayşe Hoca'nın dersi) ne listede ne de filtre menüsünde var.
 3. Elif'in **CSE 311 · Project** notunu açın, 80 → **100** yapıp kaydedin.
 4. **Çıkış** yapıp aynı sekmede `elif` ile girin: PO 1 **85,0 → 95,0**, PO 2 **82,9 → 97,1** olur. Not girildiği anda PO puanı güncellenir.
