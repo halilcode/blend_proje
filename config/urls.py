@@ -1,6 +1,6 @@
 from django.contrib import admin
 from django.contrib.auth import views as auth_views
-from django.urls import path
+from django.urls import include, path
 
 from grading.views import home
 
@@ -15,5 +15,10 @@ urlpatterns = [
         name="login",
     ),
     path("cikis/", auth_views.LogoutView.as_view(), name="logout"),
+    path("dersler/", include("academics.urls")),
+    path("notlar/", include("grading.urls")),
+    path("raporlar/", include("reports.urls")),
+    path("bildirimler/", include("notifications.urls")),
+    path("aktarma/", include("accounts.urls")),
     path("admin/", admin.site.urls),
 ]

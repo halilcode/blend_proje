@@ -86,6 +86,8 @@ config/      Django ayarları ve URL'ler
 accounts/    Kullanıcı modeli ve roller (admin, bölüm başkanı, öğretim üyesi, öğrenci)
 academics/   Bölüm, PO, ders, dönemlik açılış, LO ve LO→PO eşlemeleri
 grading/     Değerlendirme, kayıt, not; puan hesaplama (scoring.py)
+reports/     Bölüm raporları ve katkı matrisi
+notifications/  Öğrenci bildirimleri
 templates/   HTML şablonları
 docs/        Tasarım belgeleri
 ```
