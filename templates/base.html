@@ -37,7 +37,7 @@
       <a href="{% url 'analytics' %}" {% if request.resolver_match.url_name == 'analytics' %}aria-current="page"{% endif %}><span class="nav-icon" aria-hidden="true">◫</span>{% translate "Department analytics" %}</a>
       <a href="{% url 'department-grades' %}">{% translate "Grade Viewer" %}</a>
       {% if user.department_id %}<a href="{% url 'contribution-matrix' user.department_id %}">{% translate "Contribution Matrix" %}</a>{% endif %}
-      <a href="{% url 'department-engagement' %}">Course engagement</a>
+      <a href="{% url 'department-engagement' %}">{% translate "Course engagement" %}</a>
       <div class="nav-caption">{% translate "Curriculum" %}</div>
       <a href="{% url 'department-settings' 'course' %}">{% translate "Courses" %}</a>
       <a href="{% url 'department-settings' 'offering' %}">{% translate "Offerings" %}</a>
@@ -57,7 +57,7 @@
       <a href="{% url 'admin-grades' %}">{% translate "Grade Management" %}</a>
       <a href="{% url 'import-history' %}">{% translate "Import Management" %}</a>
       <a href="{% url 'audit-history' %}">{% translate "Audit Logs" %}</a>
-      <a href="{% url 'activity-administration' %}">Activity settings</a>
+      <a href="{% url 'activity-administration' %}">{% translate "Activity settings" %}</a>
       {% endif %}
       {% if user.is_superuser and user.is_staff %}<a href="/admin/"><span class="nav-icon" aria-hidden="true">⚙</span>{% translate "Administration" %}</a>{% endif %}
       {% if user.is_authenticated %}<a href="{% url 'account-profile' %}">{% translate "Profile &amp; Settings" %}</a>{% endif %}

@@ -8,7 +8,7 @@ if ($Demo -and $Mode -eq 'restore') { throw 'Demo is available only for a fresh 
 Push-Location -LiteralPath $PSScriptRoot
 try {
     Get-Command $PythonExe -ErrorAction Stop | Out-Null
-    & $PythonExe -c "import sys; raise SystemExit(0 if sys.version_info[:2] == (3,14) else 'Install Python 3.14 first.')"
+    & $PythonExe -c "import sys; raise SystemExit(0 if sys.version_info >= (3,12) else 'Install Python 3.12 or newer first.')"
     if ($LASTEXITCODE) { exit $LASTEXITCODE }
     $venvPython = Join-Path $PSScriptRoot '.venv/Scripts/python.exe'
     if (-not (Test-Path -LiteralPath $venvPython)) {

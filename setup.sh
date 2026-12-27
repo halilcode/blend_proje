@@ -16,8 +16,8 @@ if [ "$mode" = restore ] && [ -n "$demo" ]; then
     printf '%s\n' "Demo is available only for a fresh database." >&2
     exit 2
 fi
-python_exe="${OUTCOMIA_PYTHON:-python3.14}"
-"$python_exe" -c "import sys; raise SystemExit(0 if sys.version_info[:2] == (3,14) else 'Install Python 3.14 first.')"
+python_exe="${OUTCOMIA_PYTHON:-python3}"
+"$python_exe" -c "import sys; raise SystemExit(0 if sys.version_info >= (3,12) else 'Install Python 3.12 or newer first.')"
 if [ ! -x .venv/bin/python ]; then
     "$python_exe" -m venv .venv
 fi

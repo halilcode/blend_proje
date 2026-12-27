@@ -20,8 +20,8 @@ class Command(BaseCommand):
 
     @transaction.atomic
     def handle(self, *args, **options):
-        if not settings.DEBUG:
-            raise CommandError("Demo data is only available in development.")
+        if not (settings.DEBUG or settings.ALLOW_DEMO_DATA):
+            raise CommandError("Demo data is only available in development. Set OUTCOMIA_ALLOW_DEMO=1 to override.")
         department, _ = Department.objects.get_or_create(name="Computer Engineering")
         supplied_password = os.environ.get("OUTCOMIA_DEMO_PASSWORD")
         if not supplied_password:
@@ -43,7 +43,7 @@ class Command(BaseCommand):
                            ("Avery", "Rowan"), ("Briar", "Slate"), ("Casey", "Linden"), ("Jules", "Reed"),
                        ], 1)]
         students = [account("demo-student" if i == 1 else f"demo-student-{i}", "student",
-                            "Elif" if i == 1 else f"Learner {i:03}", "Demo",
+                            "Sample" if i == 1 else f"Learner {i:03}", "Demo",
                             student_number=f"D{i:04}", cohort=str(2024 + i % 3))
                     for i in range(1, 101)]
         outcomes = [ProgramOutcome.objects.get_or_create(

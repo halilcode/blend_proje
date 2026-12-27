@@ -1,4 +1,5 @@
 import hashlib
+import logging
 from collections import defaultdict
 from decimal import Decimal
 
@@ -15,6 +16,25 @@ from . import models as m
 from .policies import grade_scope, managed_offering, managed_offerings
 from .report_pdf import fmt, render_pdf, score_section
 from .scoring import course_scores, learning_scores, profile, profiles, weighted
+
+
+logger = logging.getLogger(__name__)
+
+
+def cached(key, build, seconds):
+    """Read through the cache; when the cache server is down, answer from the database."""
+    try:
+        data = cache.get(key)
+    except Exception:
+        logger.warning("Cache unavailable, reading from the database.", exc_info=True)
+        return build()
+    if data is None:
+        data = build()
+        try:
+            cache.set(key, data, seconds)
+        except Exception:
+            logger.warning("Cache write failed.", exc_info=True)
+    return data
 
 
 ANALYTICS_FILTERS = ("term", "course", "instructor", "outcome", "cohort")
@@ -117,7 +137,7 @@ def analytics(request):
         filters = tuple(request.GET.get(key, "") for key in ANALYTICS_FILTERS)
         fingerprint = hashlib.sha256(repr(filters).encode()).hexdigest()
         key = f"analytics:v1:{request.user.pk}:{request.user.department_id}:{fingerprint}"
-        data = cache.get_or_set(key, lambda: dashboard_data(request), settings.ANALYTICS_CACHE_SECONDS)
+        data = cached(key, lambda: dashboard_data(request), settings.ANALYTICS_CACHE_SECONDS)
     else:
         data = dashboard_data(request)
     response = render(request, "analytics.html", data)

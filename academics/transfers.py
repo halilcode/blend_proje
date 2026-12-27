@@ -20,6 +20,11 @@ from .policies import teaching_offering
 from .syllabus_mapping import apply_syllabus_mappings
 
 
+# Headers seen in real class lists, compared without case, accents of "ı/İ", spaces or underscores.
+STUDENT_HEADERS = {"studentnumber", "studentno", "studentid", "ogrencino", "ogrencinumarasi", "numara", "no"}
+POINTS_HEADERS = {"points", "score", "grade", "mark", "not", "notu", "puan"}
+
+
 class GradeUpload(forms.Form):
     file = forms.FileField(label=gettext_lazy("File"))
     student_column = forms.CharField(label=gettext_lazy("Student column"), initial="student_number", max_length=100)
@@ -31,8 +36,14 @@ def file_rows(upload):
         raise ValidationError(_("The grade file exceeds 2 MB."))
     name = upload.name.lower()
     if name.endswith(".csv"):
-        table = csv.reader(io.StringIO(upload.read().decode("utf-8-sig")))
-        yield from table
+        content = upload.read()
+        try:
+            text = content.decode("utf-8-sig")
+        except UnicodeDecodeError:
+            text = content.decode("cp1254")  # "CSV" saved by Turkish Excel
+        first_line = text.partition("\n")[0]
+        delimiter = max(",;\t", key=first_line.count)
+        yield from csv.reader(io.StringIO(text), delimiter=delimiter)
     elif name.endswith(".xlsx"):
         from openpyxl import load_workbook
         workbook = load_workbook(upload, read_only=True, data_only=True)
@@ -44,14 +55,44 @@ def file_rows(upload):
         raise ValidationError(_("Choose a CSV or XLSX file."))
 
 
+def header_key(value):
+    text = str(value if value is not None else "").strip().casefold().translate(str.maketrans("ıöüçşğ", "ioucsg"))
+    return re.sub(r"[^a-z0-9]", "", text.replace("i̇", "i"))
+
+
+def find_column(headers, requested, aliases):
+    """The named column, or the only column whose header is a known alias."""
+    if headers.count(requested) == 1:
+        return headers.index(requested)
+    matches = [index for index, header in enumerate(headers) if header_key(header) in aliases]
+    if len(matches) != 1 or requested in headers:
+        raise ValidationError(_("Each mapped column must occur exactly once in the header."))
+    return matches[0]
+
+
+def clean_identifier(value):
+    """Excel stores 2021001 as a number, which arrives as 2021001.0."""
+    if isinstance(value, float) and value.is_integer():
+        value = int(value)
+    return str(value).strip()
+
+
+def clean_points(value):
+    """Turkish files write 90,5. A dot in the same value would make it ambiguous, so leave that alone."""
+    if isinstance(value, str) and "." not in value:
+        return value.strip().replace(",", ".")
+    return value
+
+
 def preview_grades(upload, offering, assessment, student_column, points_column):
     roster = {row.student.student_number: row for row in offering.enrollment_set.filter(archived=False).select_related("student")}
     revisions = dict(Grade.objects.filter(assessment=assessment).values_list("enrollment_id", "revision"))
     iterator = iter(file_rows(upload))
-    headers = [str(cell).strip() for cell in next(iterator, ())]
-    if student_column == points_column or headers.count(student_column) != 1 or headers.count(points_column) != 1:
+    headers = ["" if cell is None else str(cell).strip() for cell in next(iterator, ())]
+    student_index = find_column(headers, student_column, STUDENT_HEADERS)
+    points_index = find_column(headers, points_column, POINTS_HEADERS)
+    if student_index == points_index:
         raise ValidationError(_("Each mapped column must occur exactly once in the header."))
-    student_index, points_index = headers.index(student_column), headers.index(points_column)
     grade_field = forms.DecimalField(min_value=0, max_value=assessment.maximum, max_digits=8, decimal_places=2)
     seen, errors, records = set(), [], []
     for number, row in enumerate(iterator, 2):
@@ -60,14 +101,14 @@ def preview_grades(upload, offering, assessment, student_column, points_column):
         if not any(cell is not None and cell != "" for cell in row):
             continue
         try:
-            identifier = str(row[student_index]).strip()
+            identifier = clean_identifier(row[student_index])
             if identifier in seen:
                 raise ValidationError(f"Duplicate student {identifier}.")
             seen.add(identifier)
             enrollment = roster.get(identifier)
             if not enrollment:
                 raise ValidationError(f"Student {identifier} is not enrolled in this offering.")
-            points = grade_field.clean(row[points_index])
+            points = grade_field.clean(clean_points(row[points_index]))
             records.append([enrollment.pk, identifier, str(points), revisions.get(enrollment.pk, 0)])
         except IndexError:
             errors.append(f"Row {number}: Missing a mapped cell.")

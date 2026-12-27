@@ -11,7 +11,7 @@ flowchart LR
     Domain --> Files[OpenPyXL, pypdf, ReportLab]
 ```
 
-The server-rendered modular monolith shares the Django session and ORM. Scoring, policies, grade mutation, import/export, insights and views have separate modules within the academics app. Assets and rendering work offline. There are no running cache or notification services.
+The server-rendered modular monolith shares the Django session and ORM. Scoring, policies, grade mutation, import/export, insights and views have separate modules within the academics app. Assets and rendering work offline. Redis is an optional shared cache for department analytics; without it, or when it is down, the pages read the database.
 
 ## ER diagram
 

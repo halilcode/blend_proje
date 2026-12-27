@@ -12,16 +12,22 @@ from django.db import transaction
 from academics.models import Department, Enrollment, Grade, Offering, User
 
 
+# Documented in the README, so it is used only while DEBUG is on.
+LOCAL_DEMO_PASSWORD = "outcomia-demo-2026"
+
+
 class Command(BaseCommand):
     help = "Create opt-in fictional accounts for the four-role demonstration."
 
     @transaction.atomic
     def handle(self, *args, **kwargs):
-        if not settings.DEBUG:
-            raise CommandError("Role demo accounts are available only in development.")
+        if not (settings.DEBUG or settings.ALLOW_DEMO_DATA):
+            raise CommandError("Role demo accounts are available only in development. Set OUTCOMIA_ALLOW_DEMO=1 to override.")
         password = os.environ.get("OUTCOMIA_ROLE_DEMO_PASSWORD")
+        if not password and settings.DEBUG:
+            password = LOCAL_DEMO_PASSWORD
         if not password:
-            raise CommandError("Set OUTCOMIA_ROLE_DEMO_PASSWORD to a strong local demo password.")
+            raise CommandError("Set OUTCOMIA_ROLE_DEMO_PASSWORD to a strong demo password.")
         try:
             validate_password(password)
         except ValidationError as exc:
@@ -30,14 +36,14 @@ class Command(BaseCommand):
             call_command("seed_demo")
         department = Department.objects.get(name="Computer Engineering")
         definitions = [
-            ("elif", "student", "Elif", "Yilmaz", "DEMO-RBAC-01"),
-            ("can", "student", "Can", "Demir", "DEMO-RBAC-02"),
-            ("deniz", "student", "Deniz", "Kaya", "DEMO-RBAC-03"),
-            ("mert", "student", "Mert", "Aydin", "DEMO-RBAC-04"),
-            ("hoca", "instructor", "Demo", "Instructor", "DEMO-RBAC-I01"),
-            ("hoca2", "instructor", "Demo", "Instructor 2", "DEMO-RBAC-I02"),
-            ("bolum_baskani", "head", "Demo", "Department Head", None),
-            ("admin", "admin", "Demo", "Administrator", None),
+            ("elif", "student", "Elif", "Demir", "2021001"),
+            ("can", "student", "Can", "Yılmaz", "2021002"),
+            ("deniz", "student", "Deniz", "Kaya", "2021003"),
+            ("mert", "student", "Mert", "Arslan", "2021004"),
+            ("hoca", "instructor", "Ahmet", "Hoca", "I-2001"),
+            ("hoca2", "instructor", "Ayşe", "Hoca", "I-2002"),
+            ("bolum_baskani", "head", "Bölüm", "Başkanı", None),
+            ("admin", "admin", "Sistem", "Yöneticisi", None),
         ]
         offerings = list(Offering.objects.filter(course__department=department).select_related("course", "term"))
         for position, (username, role, first, last, identifier) in enumerate(definitions):

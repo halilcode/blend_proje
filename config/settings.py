@@ -37,7 +37,12 @@ TEMPLATES = [{
         "django.contrib.messages.context_processors.messages",
     ]},
 }]
-DATABASES = {"default": {"ENGINE": "django.db.backends.sqlite3", "NAME": BASE_DIR / os.getenv("OUTCOMIA_SQLITE_PATH", "db.sqlite3")}}
+DATABASES = {"default": {
+    "ENGINE": "django.db.backends.sqlite3", "NAME": BASE_DIR / os.getenv("OUTCOMIA_SQLITE_PATH", "db.sqlite3"),
+    # Two sign-ins at once used to fail with "database is locked": take the write
+    # lock at the start of a transaction and wait for it instead of giving up.
+    "OPTIONS": {"timeout": 20, "transaction_mode": "IMMEDIATE", "init_command": "PRAGMA journal_mode=WAL;"},
+}}
 if os.getenv("DATABASE_URL"):
     from psycopg.conninfo import conninfo_to_dict
 
@@ -102,7 +107,18 @@ EMAIL_USE_TLS = os.getenv("EMAIL_USE_TLS", "1") == "1"
 EMAIL_TIMEOUT = 6
 DEFAULT_FROM_EMAIL = os.getenv("DEFAULT_FROM_EMAIL", "outcomia@localhost")
 
-ANALYTICS_CACHE_SECONDS = max(0, min(60, int(os.getenv("ANALYTICS_CACHE_SECONDS", "0"))))
+# Department analytics may be shared through Redis. Sessions stay in the database,
+# so losing the cache never signs anyone out.
+REDIS_URL = os.getenv("REDIS_URL", "")
+if REDIS_URL:
+    CACHES = {"default": {
+        "BACKEND": "django.core.cache.backends.redis.RedisCache", "LOCATION": REDIS_URL,
+        "OPTIONS": {"socket_connect_timeout": 1, "socket_timeout": 1},
+    }}
+ANALYTICS_CACHE_SECONDS = max(0, min(60, int(os.getenv("ANALYTICS_CACHE_SECONDS") or ("30" if REDIS_URL else "0"))))
+
+# Fictional demo accounts are refused outside development unless this is set on purpose.
+ALLOW_DEMO_DATA = os.getenv("OUTCOMIA_ALLOW_DEMO") == "1"
 if os.getenv("OUTCOMIA_TRUST_HTTPS_PROXY") == "1":
     SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
 
