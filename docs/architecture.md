@@ -9,6 +9,8 @@ flowchart LR
     Scope --> Domain[Academics and scoring services]
     Domain --> DB[(PostgreSQL or SQLite)]
     Domain --> Files[OpenPyXL, pypdf, ReportLab]
+    Domain -.->|optional| Cache[(Redis)]
+    DB --> View[Materialized view: outcome scores]
 ```
 
 The server-rendered modular monolith shares the Django session and ORM. Scoring, policies, grade mutation, import/export, insights and views have separate modules within the academics app. Assets and rendering work offline. Redis is an optional shared cache for department analytics; without it, or when it is down, the pages read the database.
@@ -111,6 +113,8 @@ B-tree indexes generally come from PostgreSQL foreign keys via Django indexes an
 
 PostgreSQL runs with the driver and server defaults unless the deployment overrides them. The stats command reports actual isolation. PostgreSQL row locks serialize writes to the same assessment. Grade revisions identify conflicting edits. SQLite uses its writer locking and supplies a convenient local demo; simultaneous write contention can produce a retryable database error.
 
-Use PostgreSQL `pg_dump --format=custom` for consistent logical backups and test `pg_restore` into a separate database. Back up production secrets separately and establish retention and restore targets with the department. Reports are computed from current data and have no score cache to invalidate. Database outages cause request failures. The grade transaction prevents partial batches when database writes fail.
+Use PostgreSQL `pg_dump --format=custom` for consistent logical backups and test `pg_restore` into a separate database. Back up production secrets separately and establish retention and restore targets with the department. All other reports are computed from current data. Database outages cause request failures. The grade transaction prevents partial batches when database writes fail.
 
-No materialized views, partitions, replicas or analytical cubes were provisioned. Collect PostgreSQL plans with `EXPLAIN (ANALYZE, BUFFERS)` on enrollment by offering and published grades by assessment before introducing them. Consider read replicas for sustained read contention, date partitions for evidence retention at large scale, and a precomputed analytical store once repeated aggregation misses an agreed latency target.
+The course × outcome report reads a materialized view, `academics_outcome_score`: one row per enrollment and program outcome, with student, course, offering and term keys, so it is the fact table of a small star schema. The report asks for `GROUP BY CUBE (offering, outcome)`, which returns cells, row totals, column totals and the grand total in one query. `REFRESH ... CONCURRENTLY` keeps readers working on the old rows, and the page shows the age of the data and how many changes are newer. `measure_reports` compares it with the scoring service; see [measurements](measurements.md).
+
+Partitions and replicas were not provisioned. Collect PostgreSQL plans with `EXPLAIN (ANALYZE, BUFFERS)` on enrollment by offering and published grades by assessment before introducing them. Consider read replicas for sustained read contention, date partitions for evidence retention at large scale, and a precomputed analytical store once repeated aggregation misses an agreed latency target.

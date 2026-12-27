@@ -1,32 +1,55 @@
 # Outcomia kurulumu
 
-## 1. Projeyi açın
+## 1. En kısa kurulum
 
-`Outcomia-Full-Project.zip` dosyasını çıkarın. VS Code’da **File → Open Folder** ile içinde `manage.py` bulunan **Outcomia** klasörünü açın. Proje Python **3.14.x** ile çalışır. Node.js kurulumu gerekmez.
-
-## 2. Sıfırdan geliştirme kurulumu
-
-Windows PowerShell’de ZIP’in çıkarıldığı dizinden:
-
-~~~powershell
-Set-Location .\Outcomia
-python --version
-powershell -NoProfile -ExecutionPolicy Bypass -File .\setup.ps1 -Mode fresh -Demo
-powershell -NoProfile -ExecutionPolicy Bypass -File .\start.ps1
-~~~
-
-macOS/Linux terminalinde:
+Python 3.12 veya üstü gerekir. Terminalde sırayla:
 
 ~~~sh
-cd Outcomia
-python3.14 --version
-sh setup.sh --mode fresh --demo
-sh start.sh
+git clone https://github.com/halilcode/blend_proje
 ~~~
 
-`-Demo` veya `--demo`, uygulama size yeni bir sentetik parola sorduktan sonra örnek ders, not ve dört rolü açar. Parola girişi ekrana yazılmaz. Boş veritabanı istiyorsanız demo seçeneğini çıkarın. Kurulum, sanal ortamı oluşturur, bağımlılıkları yükler, `.env` dosyasına yerel anahtar üretir ve boş veritabanına geçişleri uygular. Dolu bir hedef bulduğunda durur.
+~~~sh
+cd blend_proje
+~~~
 
-[http://127.0.0.1:8000/accounts/login/](http://127.0.0.1:8000/accounts/login/) adresini açın. Demo kurulumunda `demo-student`, `demo-instructor-1`, `demo-head` veya `demo-admin` ile kurulumda verdiğiniz yeni parolayı kullanın.
+~~~sh
+python -m venv .venv
+~~~
+
+~~~sh
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
+~~~
+
+~~~sh
+pip install -r requirements.txt
+~~~
+
+~~~sh
+python manage.py migrate
+~~~
+
+~~~sh
+python manage.py seed_role_demo  # örnek dersler, notlar ve dört rol
+~~~
+
+~~~sh
+python manage.py runserver
+~~~
+
+http://127.0.0.1:8000 adresini açın. Yerel demo hesaplarının parolası `outcomia-demo-2026`:
+
+| Kullanıcı | Rol |
+|---|---|
+| `elif`, `can`, `deniz`, `mert` | Öğrenci |
+| `hoca` (CSE 311), `hoca2` (CSE 321) | Öğretim üyesi |
+| `bolum_baskani` | Bölüm başkanı |
+| `admin` | Sistem yöneticisi |
+
+Parolayı değiştirmek için komuttan önce `OUTCOMIA_ROLE_DEMO_PASSWORD` tanımlayın. Canlı ortamda bu değişken zorunludur.
+
+## 2. Hazır kurulum betikleri
+
+`setup.ps1 -Mode fresh -Demo` (Windows) ve `sh setup.sh --mode fresh --demo` (macOS/Linux) aynı işi yapar, `.env` dosyasını da oluşturur. Bu yolda örnek hesaplar `demo-student`, `demo-instructor-1`, `demo-head` ve `demo-admin` olur, parolayı siz belirlersiniz.
 
 ## 3. Sanal ortamı elle kurma
 
@@ -45,7 +68,7 @@ Aktivasyon betiği kısıtlıysa `.\.venv\Scripts\python.exe` ile aynı komutlar
 macOS/Linux:
 
 ~~~sh
-python3.14 -m venv .venv
+python3 -m venv .venv
 . .venv/bin/activate
 python -m pip install -r requirements.txt
 python scripts/configure_local.py --mode fresh --demo
@@ -66,7 +89,7 @@ Windows’ta `.\setup.ps1 -Mode restore`, macOS/Linux’ta `sh setup.sh --mode r
 
 | Belirti | Kontrol |
 |---|---|
-| Django kurulumu Python sürümünü reddediyor | `python --version` veya `python3.14 --version` ile 3.14.x kullandığınızdan emin olun. |
+| Django kurulumu Python sürümünü reddediyor | `python --version` ile 3.12 veya üstünü kullandığınızdan emin olun. |
 | PostgreSQL bağlantı hatası | Hizmetin çalıştığını ve host, port, kullanıcı, parola ile veritabanı adının uyumlu olduğunu kontrol edin. |
 | `relation does not exist` | Doğru veritabanını seçip `python manage.py migrate` çalıştırın. Geri dönüş için önce RESTORE.md sırasını uygulayın. |
 | Port zaten kullanımda | `.\start.ps1 -Port 8769` veya `sh start.sh 8769` kullanın. |
