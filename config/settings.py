@@ -110,6 +110,27 @@ else:
     }
 
 
+# --- Cache ----------------------------------------------------------------------
+# In-process memory by default. Set REDIS_URL (e.g. redis://localhost:6379/0) to
+# use Redis. Sessions stay in the database, so login does not depend on Redis.
+
+REDIS_URL = os.environ.get("REDIS_URL", "")
+
+if REDIS_URL:
+    CACHES = {
+        "default": {
+            "BACKEND": "django.core.cache.backends.redis.RedisCache",
+            "LOCATION": REDIS_URL,
+        }
+    }
+else:
+    CACHES = {
+        "default": {
+            "BACKEND": "django.core.cache.backends.locmem.LocMemCache",
+        }
+    }
+
+
 # --- Authentication -------------------------------------------------------------
 
 AUTH_USER_MODEL = "accounts.User"
