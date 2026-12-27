@@ -1,0 +1,5 @@
+<nav class="participant-tabs" aria-label="Course navigation">
+  <a href="{{ overview }}"{% if current == 'overview' %} aria-current="page"{% endif %}>Overview</a>
+  <a href="{% url 'course-participants' offering.pk %}"{% if current == 'participants' %} aria-current="page"{% endif %}>Participants</a>
+  {% if can_review %}<a href="{% url 'course-engagement' offering.pk %}"{% if current == 'engagement' %} aria-current="page"{% endif %}>Course Engagement</a>{% endif %}
+</nav>

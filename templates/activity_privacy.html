@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block title %}Activity and privacy · Outcomia{% endblock %}
+{% block content %}
+<a class="backlink" href="{% url 'account-profile' %}">← Profile &amp; Settings</a>
+<h1>Activity &amp; privacy</h1>
+<div class="grid">
+  <section class="panel"><h2>Visibility preferences</h2>
+    <p class="muted">{% if policy.peer_sharing_enabled %}Your institution allows classmates to opt in to sharing activity.{% else %}Your institution has disabled activity sharing between classmates.{% endif %}</p>
+    <p class="muted">Authorized course staff can review course engagement independently of these settings.</p>
+    <form class="activity-settings" method="post">{% csrf_token %}{{ form.as_p }}<button>Save preferences</button></form>
+  </section>
+  <section class="panel"><h2>Your activity</h2>
+    <dl class="participant-detail-fields">
+      <dt>Last successful login</dt><dd>{% include 'activity_time.html' with value=user.last_login empty_label="No recorded login" %}</dd>
+      <dt>Last platform activity</dt><dd>{% include 'activity_time.html' with value=platform_at empty_label="No recorded activity" %}</dd>
+      <dt>Estimated presence</dt><dd>{{ status }}</dd>
+    </dl>
+  </section>
+</div>
+<section class="panel"><h2>Your course activity</h2>
+  <ul class="participant-activity-list">{% for row in course_page %}<li><a href="{% url 'course-participants' row.offering_id %}">{{ row.offering }}</a><span>{% include 'activity_time.html' with value=row.last_interaction_at %}</span></li>{% empty %}<li>No recorded course activity.</li>{% endfor %}</ul>
+  {% if course_page.has_other_pages %}<nav class="participant-pagination">{% if course_page.has_previous %}<a href="?page={{ course_page.previous_page_number }}">Previous</a>{% endif %}<span>Page {{ course_page.number }} of {{ course_page.paginator.num_pages }}</span>{% if course_page.has_next %}<a href="?page={{ course_page.next_page_number }}">Next</a>{% endif %}</nav>{% endif %}
+</section>
+{% endblock %}
