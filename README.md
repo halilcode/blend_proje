@@ -61,23 +61,31 @@ python manage.py test
 
 ## Geliştirme süreci
 
-**Branching modeli: GitHub Flow.** Tek uzun ömürlü dal `main`'dir ve her zaman testleri geçen sürümdür. Her iş, `main`'den açılan kısa ömürlü bir dalda yapılır: `feature/…` (yeni özellik), `fix/…` (hata düzeltme), `docs/…` (dokümantasyon). Ayrı bir development, release veya deployment dalı kullanmıyoruz; yayına alma (#20) doğrudan `main`'den yapılacak.
+**Branching modeli: Git Flow'un sade hâli.** Ara sunuma kadar GitHub Flow (yalnızca `main`) kullandık. Final sprintinde dört kişi aynı anda çalıştığı ve `main` canlı siteye gittiği için `develop` dalını ekledik.
 
-1. `git switch main && git pull`
-2. `git switch -c feature/<issue-no>-<kısa-ad>`
-3. Küçük, açık mesajlı commit'ler
-4. `git push -u origin feature/<issue-no>-<kısa-ad>` ve pull request: ne, neden, nasıl test edilir; açıklamada `Closes #<issue-no>`
-5. CI yeşil ve en az bir takım arkadaşı onayladıktan sonra birleştirilir, dal silinir
+| Dal | Ne için | Nereden açılır | Nereye birleşir |
+|---|---|---|---|
+| `main` | Yayındaki kararlı sürüm; yayın yalnızca buradan yapılır | | |
+| `develop` | Biten işlerin birleştiği ortak dal | `main` | `main` (her günün sonunda) |
+| `feature/…`, `docs/…` | Tek bir iş (bir user story) | `develop` | `develop` |
+| `release/1.0` | Yayın öncesi yalnızca hata düzeltme, yeni özellik yok | `develop` | `main` ve `develop` |
+| `fix/…` | Yayındaki acil hata (hotfix) | `main` | `main` ve `develop` |
 
-`main` korumalıdır: doğrudan push ve force-push kapalı, birleştirme için pull request ve 1 onay gerekir.
+1. `git fetch origin && git switch --no-track -c feature/<kısa-ad> origin/develop`
+2. Küçük, açık mesajlı commit'ler; önce test, sonra kod. Mesajda `Closes #<issue-no>`
+3. Her gün ve PR açmadan önce: `git fetch origin && git merge origin/develop`
+4. `git push -u origin feature/<kısa-ad>` ve hedefi `develop` olan bir pull request: ne, neden, nasıl test edilir
+5. CI yeşil ve en az bir takım arkadaşı onayladıktan sonra "merge commit" ile birleştirilir
 
-**Backlog:** GitHub Issues. Her iş bir user story'dir ("As a …, I want …, so that …") ve kabul kriterleri içerir. Sprintler 1 haftadır ve her sprint bir milestone'dur.
+`main` ve `develop` korumalıdır: doğrudan push kapalı, birleştirme için pull request ve 1 onay gerekir. Squash kullanmıyoruz, çünkü `develop` `main`'e geçerken herkesin commit'i kendi adıyla kalmalı.
+
+**Backlog:** GitHub Issues. Her iş bir user story'dir ("As a …, I want …, so that …") ve kabul kriterleri içerir. Sprintler 1 haftadır (son sprint 3 gün) ve her sprint bir milestone'dur.
 
 **Tahmin: Planning Poker.** Sprint planlamasında her story 1, 3, 5, 8, 13 kartlarıyla puanlanır: herkes kartını gizli seçer, kartlar birlikte açılır. Herkes iki kart aralığındaysa ortalama alınır; daha uzaksa en yüksek ve en düşük kartı açan nedenini anlatır ve yeniden oylanır. Sonuç story'ye `sp: …` etiketi olarak yazılır. 13 puanlık bir story sprinte alınmadan önce bölünür.
 
 **Pano:** GitHub Projects'teki *Blend Sprint Board* (Backlog → To Do → Doing → Done). Bir kart, bitti tanımını karşılamadan Done'a taşınmaz.
 
-**Bitti tanımı (Definition of Done):** kabul kriterleri karşılandı, testleri yazıldı, CI yeşil, pull request onaylandı ve `main`'e birleşti.
+**Bitti tanımı (Definition of Done):** kabul kriterleri karşılandı, testleri yazıldı, CI yeşil, pull request onaylandı ve `develop`'a birleşti.
 
 ## Proje yapısı
 
