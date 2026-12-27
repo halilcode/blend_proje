@@ -1,0 +1,10 @@
+<div class="participant-profile-summary">
+  <span class="participant-avatar" aria-hidden="true">{{ participant.initials }}</span>
+  <div><h2>{{ participant.name }}</h2><p>{{ participant.role }}{% if participant.department %} · {{ participant.department }}{% endif %}</p></div>
+</div>
+<dl class="participant-detail-fields">
+  <dt>Shared course</dt><dd>{{ offering.course }} · {{ offering.term }}</dd>
+  <dt>Participation</dt><dd>{% if participant.role_key == 'instructor' %}Assigned instructor{% else %}Enrolled student{% endif %}</dd>
+  {% if status %}<dt>Estimated presence</dt><dd><span class="participant-status" data-state="{{ participant.status }}"><i class="presence-dot" aria-hidden="true"></i>{{ status }}</span></dd>{% endif %}
+  {% if participant.can_show_course_time %}<dt>Last course activity</dt><dd>{% include 'activity_time.html' with value=participant.course_activity %}</dd>{% endif %}
+</dl>

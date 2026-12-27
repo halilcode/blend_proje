@@ -1,0 +1,31 @@
+{% extends 'base.html' %}{% load i18n workspace %}
+{% block title %}{% translate "Competency profile" %} · Outcomia{% endblock %}
+{% block topbar_actions %}<form class="term-filter"><label for="term">{% translate "Academic term" %}</label><select id="term" name="term"><option value="">{% translate "All terms" %}</option>{% for item in terms %}<option value="{{ item.pk }}" {% if item.pk == term %}selected{% endif %}>{{ item }}</option>{% endfor %}</select><button class="secondary">{% translate "Apply" %}</button></form>{% endblock %}
+{% block content %}
+{% workspace_hero %}
+
+<div class="metrics">
+  <article class="panel"><span>{% translate "Measured mean" %}</span><strong>{{ overall|floatformat:1|default:"—" }} <small>/ 100</small></strong><small>{{ measured }} {% translate "measured outcomes" %} · {{ provisional_count }} {% translate "provisional" %}</small></article>
+  <article class="panel"><span>{% translate "Strongest outcome" %}</span><strong>{{ strongest.1.value|floatformat:1|default:"—" }}</strong><small>{{ strongest.0.title|default:_("No measured outcome") }}</small><small class="student-metric-scope">{% translate "Scope" %} · {{ active_term|default:_("All terms") }}</small></article>
+  <article class="panel"><span>{% translate "Lowest measured" %}</span><strong>{{ weakest.1.value|floatformat:1|default:"—" }}</strong><small>{{ weakest.0.title|default:_("No measured outcome") }}</small></article>
+</div>
+<div class="dashboard-grid">
+  <section class="panel"><div class="section-head"><h2>{% translate "Outcome radar" %}</h2><div class="legend"><span>{% translate "Measured score" %}</span></div></div>
+    <div class="radarsurface" data-radar="radar-data" data-outcome-links><p class="muted">{% translate "Program outcome scores are listed in the adjacent table." %}</p></div>{{ chart|json_script:"radar-data" }}
+    <p class="muted">{% translate "Select an outcome to trace its evidence." %}</p>
+  </section>
+  <section class="panel" id="program-outcomes"><div class="section-head"><h2>{% translate "Program outcomes" %}</h2><small>{% translate "Score / 100" %}</small></div>
+    <div class="scroll"><table><thead><tr><th>{% translate "Outcome" %}</th><th>{% translate "Score" %}</th><th>{% translate "Evidence" %}</th></tr></thead><tbody>
+    {% for po, score in outcomes %}<tr><td><a href="{% url 'detail' po.pk %}{% if term %}?term={{ term }}{% endif %}"><small>PO {{ po.number }}</small> {{ po.title }}</a></td><td class="value">{% if score.value is not None %}{{ score.value|floatformat:1 }} <meter min="0" max="100" value="{{ score.value|stringformat:'f' }}">{{ score.value }}</meter>{% else %}—{% endif %}</td><td>{% if score.provisional %}<span class="pill provisional">{% translate "Provisional" %}</span>{% elif score.value is not None %}<span class="pill">{% translate "Complete" %}</span>{% else %}<small>{% translate "Unavailable" %}</small>{% endif %}</td></tr>
+    {% empty %}<tr><td colspan="3">{% translate "No department outcomes configured." %}</td></tr>{% endfor %}</tbody></table></div>
+  </section>
+  <section class="panel wide" id="semester-history"><div class="section-head"><h2>{% translate "Semester progress" %}</h2><small>{% translate "Mean across measured outcomes" %}</small></div>
+    <ol class="timeline">{% for period, mean, count in progress reversed %}<li><a href="?term={{ period.pk }}">{{ period }}</a><strong class="metric">{{ mean|floatformat:1|default:"—" }} / 100</strong>{% if mean is not None %}<meter min="0" max="100" value="{{ mean|stringformat:'f' }}">{{ mean }}</meter>{% endif %}<small>{{ count }} {% translate "outcomes measured" %}</small></li>{% empty %}<li>{% translate "No semester data." %}</li>{% endfor %}</ol>
+  </section>
+  <section class="panel"><h2>{% translate "Enrolled courses" %}</h2><ul class="course-list">
+    {% for course in courses %}<li id="course-{{ course.offering.pk }}"><div><span class="course-code">{{ course.offering.course.code }}</span> <strong>{{ course.offering.course.title }}</strong><small>{{ course.offering.term }} · {% for instructor in course.instructors %}{{ instructor.get_full_name|default:instructor.username }}{% if not forloop.last %}, {% endif %}{% empty %}{% translate "Instructor pending" %}{% endfor %}</small><details><summary>{% translate "Assessment progress" %}</summary><p>{{ course.graded }} {% translate "of" %} {{ course.total }} {% translate "published assessments graded." %}</p>{% if course.outcomes %}<ul>{% for po, value in course.outcomes %}<li><a href="{% url 'detail' po.pk %}?term={{ course.offering.term_id }}">PO {{ po.number }} · {{ po.title }}</a> <span class="value">{{ value|floatformat:1 }}</span></li>{% endfor %}</ul>{% endif %}</details></div><div><strong class="metric">{{ course.score|floatformat:1|default:"—" }}</strong>{% if course.score is not None %} <meter min="0" max="100" value="{{ course.score|stringformat:'f' }}">{{ course.score }}</meter>{% endif %}<small>{% translate "Mean outcome score" %}</small></div></li>
+    {% empty %}<li>{% translate "No enrollments." %}</li>{% endfor %}</ul></section>
+  <section class="panel"><h2>{% translate "Recent published grades" %}</h2><ul class="course-list">{% for grade in recent %}<li><span>{{ grade.assessment }}<small>{{ grade.enrollment.offering.course.code }}</small></span><strong class="metric">{{ grade.points }} / {{ grade.assessment.maximum }}</strong></li>{% empty %}<li>{% translate "No published grades." %}</li>{% endfor %}</ul></section>
+  <section class="panel wide"><h2>{% translate "Class comparisons" %}</h2><p class="muted">{% translate "Published assessment averages for groups with at least ten graded peers." %}</p><div class="scroll"><table><thead><tr><th>{% translate "Assessment" %}</th><th>{% translate "Peer average" %}</th><th>{% translate "Peers" %}</th></tr></thead><tbody>{% for grade, mean, count in comparisons %}<tr><td>{{ grade.enrollment.offering.course.code }} · {{ grade.assessment }}</td><td class="value">{{ mean|floatformat:1 }}</td><td>{{ count }}</td></tr>{% empty %}<tr><td colspan="3">{% translate "No class averages available." %}</td></tr>{% endfor %}</tbody></table></div></section>
+</div>
+{% endblock %}
