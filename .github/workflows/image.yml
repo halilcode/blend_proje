@@ -19,7 +19,7 @@ jobs:
         run: |
           docker compose config --quiet
           docker compose up --build --detach --wait --wait-timeout 120
-          curl --fail --retry 20 --retry-delay 2 --retry-connrefused http://127.0.0.1:8000/accounts/login/
+          curl --fail --retry 20 --retry-delay 2 --retry-all-errors http://127.0.0.1:8000/accounts/login/
           docker compose exec -T web python manage.py check --database default
       - name: Show Compose logs
         if: failure()
