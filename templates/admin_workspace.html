@@ -1,0 +1,8 @@
+{% extends 'base.html' %}{% load i18n workspace %}
+{% block title %}{% translate "Administration · Outcomia" %}{% endblock %}
+{% block content %}
+{% workspace_hero %}
+<div class="metrics admin-metrics">{% for label,count in totals %}<article class="panel"><span>{{ label }}</span><strong>{{ count }}</strong></article>{% endfor %}</div>
+<section class="panel"><h2>{% translate "Contribution matrices" %}</h2><ul>{% for item in departments %}<li><a href="{% url 'contribution-matrix' item.pk %}">{{ item }}</a></li>{% endfor %}</ul></section>
+<section class="panel"><h2>{% translate "Recent activity" %}</h2><p>{{ failed_imports }} {% translate "rejected grade import attempts recorded." %}</p>{% include 'audit_rows.html' %}</section>{% endblock %}
+
