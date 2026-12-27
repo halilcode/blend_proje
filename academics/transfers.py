@@ -18,6 +18,7 @@ from .grades import save_grades
 from .models import Assessment, AuditLog, Grade, ImportBatch, SyllabusVersion
 from .policies import teaching_offering
 from .syllabus_mapping import apply_syllabus_mappings
+from .syllabus_setup import SetupForm, apply_setup, code_key, read_syllabus
 
 
 # Headers seen in real class lists, compared without case, accents of "ı/İ", spaces or underscores.
@@ -196,9 +197,18 @@ def parse_syllabus(text):
 @login_required
 def syllabus(request, pk):
     offering = teaching_offering(request.user, pk)
-    draft = None
+    draft = setup = None
+    other_course = ""
     errors = []
-    if request.method == "POST":
+    if request.method == "POST" and request.POST.get("action") == "setup":
+        setup = SetupForm.from_post(request.POST)
+        if setup.is_valid():
+            created = apply_setup(offering, request.user, setup)
+            messages.success(request, _(
+                "Course set up: %(outcomes)s learning outcomes, %(assessments)s assessments and %(weights)s weights added. "
+                "Next, link the learning outcomes to program outcomes with LO → PO.") % created)
+            return redirect("offering", pk=pk)
+    elif request.method == "POST":
         try:
             if "review" in request.POST:
                 draft = request.POST["review"]
@@ -235,10 +245,20 @@ def syllabus(request, pk):
                 raise ValidationError(_("The selected PDF could not be read.")) from exc
             if not text.strip():
                 raise ValidationError(_("The PDF has no extractable text. Scanned syllabi are unsupported."))
-            draft = json.dumps(parse_syllabus(text), indent=2)
+            found = read_syllabus(text)
+            if found.outcomes or found.assessments:
+                setup = SetupForm.propose(offering, found)
+                if found.course_code and code_key(found.course_code) != code_key(offering.course.code):
+                    other_course = found.course_code
+            try:
+                draft = json.dumps(parse_syllabus(text), indent=2)
+            except ValidationError:
+                if setup is None:
+                    raise ValidationError(_(
+                        "No learning outcomes or assessments were found. Lines such as \"LO 1: …\" and \"Midterm 40%\" are recognized."))
         except (ValidationError, ValueError) as exc:
             errors = exc.messages if isinstance(exc, ValidationError) else ["Review contains invalid JSON."]
     return render(request, "syllabus.html", {
-        "offering": offering, "draft": draft, "errors": errors,
+        "offering": offering, "draft": draft, "errors": errors, "setup": setup, "other_course": other_course,
         "versions": offering.syllabusversion_set.order_by("-created_at")[:20],
     })

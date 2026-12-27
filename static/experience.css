@@ -109,3 +109,12 @@ dialog[open]{animation:arrive .22s var(--ease)}
   #course-gradebook .contribution-scroll :is(thead th:first-child, tbody th) { min-width: 5rem; }
   #course-gradebook input[type="number"] { width: 4.4rem; min-width: 0; }
 }
+
+.syllabus-setup h3 { margin-top: 1.5rem; }
+.syllabus-setup td { vertical-align: top; }
+.syllabus-setup input[type="text"] { min-width: 9rem; }
+.syllabus-setup td:first-child input[type="text"] { min-width: 6rem; }
+.syllabus-setup input[type="number"] { width: 5.5rem; }
+.syllabus-setup .wide, .syllabus-setup .wide textarea { width: 100%; min-width: 18rem; }
+.syllabus-raw { margin-top: 1rem; }
+.syllabus-raw > summary { cursor: pointer; padding: .75rem 0; }
