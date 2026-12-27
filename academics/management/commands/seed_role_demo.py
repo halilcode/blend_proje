@@ -10,6 +10,7 @@ from django.core.management.base import BaseCommand, CommandError
 from django.db import transaction
 
 from academics.models import Department, Enrollment, Grade, Offering, User
+from academics.outcome_results import refresh_scores
 
 
 # Documented in the README, so it is used only while DEBUG is on.
@@ -19,8 +20,13 @@ LOCAL_DEMO_PASSWORD = "outcomia-demo-2026"
 class Command(BaseCommand):
     help = "Create opt-in fictional accounts for the four-role demonstration."
 
+    def add_arguments(self, parser):
+        parser.add_argument("--if-empty", action="store_true", help="Do nothing when the demo accounts already exist.")
+
     @transaction.atomic
     def handle(self, *args, **kwargs):
+        if kwargs.get("if_empty") and User.objects.filter(demo_key__startswith="rbac-").exists():
+            return
         if not (settings.DEBUG or settings.ALLOW_DEMO_DATA):
             raise CommandError("Role demo accounts are available only in development. Set OUTCOMIA_ALLOW_DEMO=1 to override.")
         password = os.environ.get("OUTCOMIA_ROLE_DEMO_PASSWORD")
@@ -84,3 +90,4 @@ class Command(BaseCommand):
                             points = (assessment.maximum * Decimal(61 + position * 7 + (ix * 3) % 14) / 100).quantize(Decimal(".01"))
                         Grade.objects.create(enrollment=enrollment, assessment=assessment, points=min(points, assessment.maximum))
             self.stdout.write(f"{role}: {account.username}")
+        refresh_scores()

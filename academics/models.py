@@ -302,3 +302,11 @@ class CourseDailyActivity(models.Model):
     class Meta:
         constraints = [models.UniqueConstraint(fields=["offering", "activity_date", "user"], name="unique_course_activity_day")]
 
+
+
+class ScoreRefresh(models.Model):
+    """When the stored outcome scores were last recalculated, so readers can see their age."""
+
+    refreshed_at = models.DateTimeField(db_index=True)
+    rows = models.PositiveIntegerField()
+    milliseconds = models.PositiveIntegerField()

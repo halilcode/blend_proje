@@ -118,3 +118,8 @@ dialog[open]{animation:arrive .22s var(--ease)}
 .syllabus-setup .wide, .syllabus-setup .wide textarea { width: 100%; min-width: 18rem; }
 .syllabus-raw { margin-top: 1rem; }
 .syllabus-raw > summary { cursor: pointer; padding: .75rem 0; }
+
+.results-tools { display: flex; flex-wrap: wrap; gap: .75rem; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+.results td { text-align: right; font-variant-numeric: tabular-nums; }
+.results th[scope="row"] { white-space: nowrap; text-align: left; }
+.results td.below { font-weight: 700; text-decoration: underline; text-decoration-color: var(--danger, #e5734f); text-decoration-thickness: 2px; text-underline-offset: 4px; }

@@ -6,7 +6,7 @@ from django.views.i18n import JavaScriptCatalog
 
 from academics.login import OutcomiaLogin
 
-from academics import administration, api, department, grade_grid, matrix, observatory, participants, records, reporting, transfers, views, workspace
+from academics import administration, api, department, grade_grid, matrix, observatory, outcome_results, participants, records, reporting, transfers, views, workspace
 
 def health(request):
     try:
@@ -55,6 +55,7 @@ urlpatterns = [
     path("accounts/", include("django.contrib.auth.urls")),
     path("outcomes/<int:pk>/", views.detail, name="detail"),
     path("simulate/", views.simulate, name="simulate"),
+    path("department/results/", outcome_results.outcome_results, name="outcome-results"),
     path("department/<str:kind>/", views.department_settings, name="department-settings"),
     path("analytics/", reporting.analytics, name="analytics"),
     path("reports/personal/", reporting.personal_report, name="personal-report"),
