@@ -91,6 +91,10 @@ AUTH_PASSWORD_VALIDATORS = [
 CSRF_TRUSTED_ORIGINS = [origin for origin in os.getenv("CSRF_TRUSTED_ORIGINS", "").split(",") if origin]
 if render_hostname:
     CSRF_TRUSTED_ORIGINS.append(f"https://{render_hostname}")
+if DEBUG:
+    # GitHub Codespaces serves the development server on https://<name>-8000.app.github.dev.
+    ALLOWED_HOSTS.append(".app.github.dev")
+    CSRF_TRUSTED_ORIGINS += ["https://*.app.github.dev", "https://localhost:8000"]
 SECURE_CONTENT_TYPE_NOSNIFF = True
 X_FRAME_OPTIONS = "DENY"
 if not DEBUG:

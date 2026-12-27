@@ -4,11 +4,18 @@ services:
     environment:
       POSTGRES_DB: ${POSTGRES_DB:-outcomia}
       POSTGRES_USER: ${POSTGRES_USER:-outcomia}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-outcomia-local} # reachable only inside this network
     volumes:
       - outcomia_data:/var/lib/postgresql/data
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 4s
+      timeout: 3s
+      retries: 15
+  redis:
+    image: redis:7
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
       interval: 4s
       timeout: 3s
       retries: 15
@@ -17,16 +24,21 @@ services:
     ports: ["127.0.0.1:8000:8000"]
     environment:
       DEBUG: ${DEBUG:-1}
-      SECRET_KEY: ${SECRET_KEY:?Set SECRET_KEY in .env}
+      SECRET_KEY: ${SECRET_KEY:-}
       POSTGRES_HOST: db
       POSTGRES_DB: ${POSTGRES_DB:-outcomia}
       POSTGRES_USER: ${POSTGRES_USER:-outcomia}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-outcomia-local}
+      REDIS_URL: redis://redis:6379/0
+      OUTCOMIA_ALLOW_DEMO: ${OUTCOMIA_ALLOW_DEMO:-1}
+      OUTCOMIA_ROLE_DEMO_PASSWORD: ${OUTCOMIA_ROLE_DEMO_PASSWORD:-}
       ALLOWED_HOSTS: ${ALLOWED_HOSTS:-localhost,127.0.0.1}
       RETAKE_POLICY: ${RETAKE_POLICY:-latest}
     depends_on:
       db:
         condition: service_healthy
-    command: ["sh", "-c", "python manage.py migrate && exec gunicorn config.wsgi:application --bind 0.0.0.0:8000"]
+      redis:
+        condition: service_healthy
+    command: ["sh", "start-web.sh"]
 volumes:
   outcomia_data:
