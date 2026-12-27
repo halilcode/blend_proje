@@ -1,38 +1,19 @@
 # GitHub ve Render yayını
 
-## 1. GitHub’a kaynak yükleme
+## 1. Akış
 
-Önce GitHub’da boş bir depo oluşturun. ZIP’ten çıkan **Outcomia** içeriğini yeni depoya koyun. Mevcut bir takım deposu varsa önce onu klonlayıp bu dosyaları ilgili dala ekleyin. Böylece gerçek katkı geçmişi korunur. Teslim edilen çalışma kopyasında bir Git deposu saptanmadığı için ZIP Git geçmişi içermez.
+`main` branch'ine birleşen her değişiklikte GitHub Actions kod denetimini, SQLite ve PostgreSQL testlerini ve tarayıcı testlerini çalıştırır. Hepsi geçerse `deploy` işi Render'a yayın isteği gönderir. Test kırmızıysa yayın olmaz.
 
-Yeni boş depo için proje kökünde:
+## 2. Render kurulumu (bir kez)
 
-~~~sh
-git init -b main
-git add .
-git diff --cached --name-only
-git commit -m "Import Outcomia application"
-git remote add origin https://github.com/KULLANICI/DEPO.git
-git push -u origin main
-~~~
+1. Render'da **New → Blueprint** ile bu depoyu seçin. `render.yaml` ücretsiz web servisi ve PostgreSQL tanımlar.
+2. `OUTCOMIA_ROLE_DEMO_PASSWORD` için güçlü bir parola yazın. Demo hesapları ilk açılışta bir kez oluşur.
+3. Web servisinin **Settings → Deploy Hook** adresini kopyalayın.
+4. GitHub'da **Settings → Secrets and variables → Actions** altında `RENDER_DEPLOY_HOOK_URL` adıyla kaydedin. Bu adres gizlidir, depoya yazmayın.
 
-`git add` sonrasında listeyi inceleyin. `.env`, özel 7z arşivi, arşiv parolası, hesap envanteri, veritabanı dump’ları, SQLite dosyaları, kişisel medya veya sertifika anahtarları GitHub’a yüklenmez. Yalnızca kaynak ZIP’ten çıkan proje dosyalarını ekleyin. `.env.example`, geçişler, orijinal `static/` dosyaları ve GitHub Actions iş akışları depoda bulunmalı.
+Ücretsiz planda site kullanılmadığında uyur ve ilk açılış yaklaşık bir dakika sürer. Ücretsiz veritabanı 30 gün sonra kapanır. Gerçek öğrenci verisi için ücretli plan ve yedekleme gerekir, `OUTCOMIA_ALLOW_DEMO` da kaldırılmalıdır.
 
-## 2. Render servisini hazırlama
-
-Render Dashboard’da GitHub deponuzu bağlayın. Proje kökünde `render.yaml` bulunduğu için Blueprint kullanabilirsiniz. Blueprint ücretli Frankfurt web ve özel PostgreSQL planlarını tanımlar. Oluşturmadan önce planı ve ücretleri gözden geçirin. PostgreSQL’in dahili bağlantı URL’si `DATABASE_URL` olarak aktarılır. `SECRET_KEY` Render tarafından üretilir.
-
-| Ayar | Değer |
-|---|---|
-| Runtime | Python 3.14.x |
-| Build | `pip install -r requirements.txt && python manage.py collectstatic --noinput` |
-| Pre-deploy | `python manage.py migrate --noinput` |
-| Start | `gunicorn config.wsgi:application --bind "0.0.0.0:$PORT"` |
-| Sağlık kontrolü | `/healthz/` |
-| Ortam | `DEBUG=0`, yeni `SECRET_KEY`, `DATABASE_URL`, güvenilir Render proxy’sinde `OUTCOMIA_TRUST_HTTPS_PROXY=1` |
-
-Render, kendi dış alan adını uygulamaya sağlar. Özel alan adı için Render servisindeki **Custom Domains** bölümünü ve DNS kayıtlarını yapılandırın. Alan adını `ALLOWED_HOSTS`, tam HTTPS origin’ini `CSRF_TRUSTED_ORIGINS` içine ekleyin. Session ve CSRF çerezleri üretim modunda HTTPS gerektirir.
-
-WhiteNoise, `collectstatic` ile üretilen varlıkları sunar. Bu sürüm geçici içe aktarma dosyaları kullanır ve kalıcı kullanıcı medya dizini gerektirmez. Syllabus içerikleri veritabanında saklanır. E-posta kullanacaksanız SMTP bağlantısını platformun özel değişkenlerinde tanımlayın. Aktivite saklama süresinin fiziksel temizliği için aynı üretim ortamında günlük `python manage.py purge_activity` görevi tanımlayın.
+E-posta bildirimi isteğe bağlıdır. Render'ın ücretsiz servisleri SMTP bağlantısına izin vermez.
 
 ## 3. Üretim verisi ve doğrulama
 

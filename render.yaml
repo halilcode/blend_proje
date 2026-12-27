@@ -1,33 +1,35 @@
+# Free plan: the site sleeps when idle and the free database expires after 30 days.
 services:
   - type: web
-    name: outcomia-backup
+    name: outcomia
     runtime: python
-    plan: starter
+    plan: free
     region: frankfurt
+    autoDeploy: false # GitHub Actions deploys after the tests pass
     buildCommand: pip install -r requirements.txt && python manage.py collectstatic --noinput
-    preDeployCommand: python manage.py migrate --noinput
-    startCommand: gunicorn config.wsgi:application --bind "0.0.0.0:$PORT"
+    startCommand: sh start-web.sh
     healthCheckPath: /healthz/
     envVars:
       - key: DEBUG
         value: "0"
       - key: PYTHON_VERSION
-        value: "3.14.10"
+        value: "3.13.5"
       - key: SECRET_KEY
         generateValue: true
       - key: DATABASE_URL
         fromDatabase:
-          name: outcomia-backup-db
+          name: outcomia-db
           property: connectionString
       - key: OUTCOMIA_TRUST_HTTPS_PROXY
         value: "1"
-      - key: SECURE_HSTS_SECONDS
-        value: "31536000"
+      - key: OUTCOMIA_ALLOW_DEMO
+        value: "1"
+      - key: OUTCOMIA_ROLE_DEMO_PASSWORD
+        sync: false # typed in the Render dashboard, never committed
 
 databases:
-  - name: outcomia-backup-db
+  - name: outcomia-db
     databaseName: outcomia
     region: frankfurt
-    plan: 0.1c-256mb
+    plan: free
     ipAllowList: []
-

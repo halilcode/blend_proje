@@ -1,107 +1,133 @@
-name: CI
-
+name: CI/CD
 on:
   push:
-    branches: [ main, develop ]
+    branches: [main, develop]
   pull_request:
-    branches: [ main, develop ]
+    branches: [main, develop]
+  workflow_dispatch:
 
 permissions:
   contents: read
 
-# The job names below are the required checks in the branch protection rules.
-# Renaming a job means updating that list too.
+# The lint and test names are required checks in the branch protection rules.
 jobs:
   lint:
     name: Kod denetimi (ruff)
     runs-on: ubuntu-latest
     steps:
-      - name: Check out repository
-        uses: actions/checkout@v4
-
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
         with:
           python-version: "3.13"
-
-      - name: Install ruff
-        run: pip install ruff==0.17.8
-
-      # Real mistakes only (syntax, undefined names, unused imports), not style.
-      # permissions.py has two unused imports from before this check existed.
-      - name: Run ruff
-        run: >
-          ruff check . --select E4,E7,E9,F
-          --per-file-ignores "accounts/permissions.py:F401"
-          --output-format github
+      - run: pip install ruff==0.15.6
+      - run: ruff check .
 
   test:
-    name: Test (${{ matrix.database.name }}, Python ${{ matrix.python-version }})
+    name: Test (${{ matrix.database.name }}, Python ${{ matrix.python }})
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        python-version: ["3.12", "3.13"]
+        python: ["3.12", "3.13"]
         database:
           - { name: SQLite, engine: sqlite }
           - { name: PostgreSQL 16, engine: postgresql }
-
     services:
       postgres:
         image: postgres:16
         env:
-          POSTGRES_DB: po_tracker
-          # Throwaway database inside the CI runner, so no password is needed.
-          POSTGRES_HOST_AUTH_METHOD: trust
-        ports: [ "5432:5432" ]
-        options: >-
-          --health-cmd "pg_isready -U postgres"
-          --health-interval 5s --health-timeout 5s --health-retries 10
+          POSTGRES_USER: outcomia
+          POSTGRES_PASSWORD: test
+          POSTGRES_DB: outcomia
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -U outcomia" --health-interval 5s --health-timeout 5s --health-retries 10
       redis:
         image: redis:7
-        ports: [ "6379:6379" ]
-        options: >-
-          --health-cmd "redis-cli ping"
-          --health-interval 5s --health-timeout 5s --health-retries 10
-
+        ports: ["6379:6379"]
+        options: --health-cmd "redis-cli ping" --health-interval 5s --health-timeout 5s --health-retries 10
     env:
-      DATABASE_ENGINE: ${{ matrix.database.engine }}
-      DB_NAME: po_tracker
-      DB_USER: postgres
-      DB_HOST: localhost
-      REDIS_URL: redis://localhost:6379/0
-
+      POSTGRES_HOST: ${{ matrix.database.engine == 'postgresql' && 'localhost' || '' }}
+      POSTGRES_USER: outcomia
+      POSTGRES_PASSWORD: test
+      POSTGRES_DB: outcomia
+      REDIS_URL: ${{ matrix.database.engine == 'postgresql' && 'redis://localhost:6379/0' || '' }}
     steps:
-      - name: Check out repository
-        uses: actions/checkout@v4
-
-      - name: Set up Python ${{ matrix.python-version }}
-        uses: actions/setup-python@v5
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
         with:
-          python-version: ${{ matrix.python-version }}
-          cache: "pip"
-
-      - name: Install dependencies
-        run: |
-          python -m pip install --upgrade pip
-          pip install -r requirements.txt coverage==7.18.1
-
-      - name: Check for unapplied model migrations
-        run: python manage.py makemigrations --check --dry-run
-
-      - name: Apply database migrations
-        run: python manage.py migrate
-
-      - name: Verify demo seed
-        run: python manage.py seed_demo
-
-      - name: Run test suite with coverage
-        run: coverage run --source=. --omit="manage.py,*/migrations/*,*/test*.py" manage.py test
-
+          python-version: ${{ matrix.python }}
+          cache: pip
+      - run: pip install -r requirements-dev.txt
+      - run: python manage.py makemigrations --check --dry-run
+      - run: python manage.py migrate
+      - run: python manage.py collectstatic --noinput
+      - run: pytest --cov=academics --cov-branch --cov-report=term-missing
       - name: Coverage summary
         run: |
-          coverage report
-          {
-            echo "### Test kapsamı: ${{ matrix.database.name }}, Python ${{ matrix.python-version }}"
-            coverage report --format=markdown
-          } >> "$GITHUB_STEP_SUMMARY"
+          echo "### Test kapsamı: ${{ matrix.database.name }}, Python ${{ matrix.python }}" >> "$GITHUB_STEP_SUMMARY"
+          coverage report --format=markdown >> "$GITHUB_STEP_SUMMARY"
+
+  browser:
+    name: Browser tests
+    needs: [lint, test]
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: outcomia
+          POSTGRES_PASSWORD: test
+          POSTGRES_DB: outcomia
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -U outcomia" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      POSTGRES_HOST: localhost
+      POSTGRES_USER: outcomia
+      POSTGRES_PASSWORD: test
+      POSTGRES_DB: outcomia
+      OUTCOMIA_URL: http://127.0.0.1:8000
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -r requirements-dev.txt
+      - run: playwright install --with-deps chromium
+      - name: Seed demo data with a one-time password
+        run: |
+          password="$(python -c 'import secrets; print(secrets.token_urlsafe(24))')"
+          echo "::add-mask::$password"
+          echo "OUTCOMIA_DEMO_PASSWORD=$password" >> "$GITHUB_ENV"
+          python manage.py migrate
+          OUTCOMIA_DEMO_PASSWORD="$password" python manage.py seed_demo
+          python manage.py refresh_scores
+      - run: |
+          python manage.py runserver 127.0.0.1:8000 --noreload &
+          python -m pytest e2e/browser.py e2e/workspace.py e2e/participants.py
+      - name: Record query plans and table sizes
+        run: |
+          python manage.py explain_outcomia > postgresql-query-plans.txt
+          python manage.py database_stats > postgresql-database-statistics.tsv
+      - uses: actions/upload-artifact@v4
+        with:
+          name: database-measurements
+          path: postgresql-*
+
+  deploy:
+    name: Deploy to Render
+    needs: [lint, test, browser]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - name: Trigger the deployment
+        env:
+          DEPLOY_HOOK: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
+        run: |
+          if [ -z "$DEPLOY_HOOK" ]; then
+            echo "::warning::RENDER_DEPLOY_HOOK_URL is not set, nothing was deployed."
+            exit 0
+          fi
+          curl --fail --silent --show-error --request POST "$DEPLOY_HOOK" > /dev/null
+          echo "Deployment requested for $GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"
