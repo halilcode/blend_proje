@@ -11,13 +11,11 @@ from academics.models import (
     CourseContribution,
     CourseOffering,
     Department,
-    LearningOutcome,
-    LearningOutcomeMapping,
     ProgramOutcome,
 )
 from accounts.models import User
-from accounts.permissions import GROUP_DEPARTMENT_HEAD, GROUP_INSTRUCTOR, GROUP_ADMIN
-from grading.models import Assessment, AssessmentMapping, Enrollment, Grade
+from accounts.permissions import GROUP_DEPARTMENT_HEAD, GROUP_INSTRUCTOR
+from grading.models import Assessment, Enrollment, Grade
 
 
 class RoleGroupSyncTests(TestCase):

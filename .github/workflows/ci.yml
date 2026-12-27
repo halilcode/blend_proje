@@ -2,17 +2,74 @@ name: CI
 
 on:
   push:
-    branches: [ main ]
+    branches: [ main, develop ]
   pull_request:
-    branches: [ main ]
+    branches: [ main, develop ]
 
+permissions:
+  contents: read
+
+# The job names below are the required checks in the branch protection rules.
+# Renaming a job means updating that list too.
 jobs:
+  lint:
+    name: Kod denetimi (ruff)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install ruff
+        run: pip install ruff==0.17.8
+
+      # Real mistakes only (syntax, undefined names, unused imports), not style.
+      # permissions.py has two unused imports from before this check existed.
+      - name: Run ruff
+        run: >
+          ruff check . --select E4,E7,E9,F
+          --per-file-ignores "accounts/permissions.py:F401"
+          --output-format github
+
   test:
-    name: Test & Migration Check
+    name: Test (${{ matrix.database.name }}, Python ${{ matrix.python-version }})
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
         python-version: ["3.12", "3.13"]
+        database:
+          - { name: SQLite, engine: sqlite }
+          - { name: PostgreSQL 16, engine: postgresql }
+
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: po_tracker
+          # Throwaway database inside the CI runner, so no password is needed.
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports: [ "5432:5432" ]
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+      redis:
+        image: redis:7
+        ports: [ "6379:6379" ]
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+
+    env:
+      DATABASE_ENGINE: ${{ matrix.database.engine }}
+      DB_NAME: po_tracker
+      DB_USER: postgres
+      DB_HOST: localhost
+      REDIS_URL: redis://localhost:6379/0
 
     steps:
       - name: Check out repository
@@ -27,7 +84,7 @@ jobs:
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install -r requirements.txt
+          pip install -r requirements.txt coverage==7.18.1
 
       - name: Check for unapplied model migrations
         run: python manage.py makemigrations --check --dry-run
@@ -38,5 +95,13 @@ jobs:
       - name: Verify demo seed
         run: python manage.py seed_demo
 
-      - name: Run test suite
-        run: python manage.py test
+      - name: Run test suite with coverage
+        run: coverage run --source=. --omit="manage.py,*/migrations/*,*/test*.py" manage.py test
+
+      - name: Coverage summary
+        run: |
+          coverage report
+          {
+            echo "### Test kapsamı: ${{ matrix.database.name }}, Python ${{ matrix.python-version }}"
+            coverage report --format=markdown
+          } >> "$GITHUB_STEP_SUMMARY"
