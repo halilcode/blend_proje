@@ -1,0 +1,3 @@
+{% extends 'base.html' %}{% load i18n %}
+{% block title %}{% translate "Audit history · Outcomia" %}{% endblock %}
+{% block content %}<h1>{% translate "Audit Logs" %}</h1><form class="actions"><input aria-label="{% translate "Search audit logs" %}" name="q" value="{{ request.GET.q }}" placeholder="{% translate "Action, actor or course" %}"><button>{% translate "Search" %}</button></form><section class="panel">{% include 'audit_rows.html' %}</section>{% endblock %}

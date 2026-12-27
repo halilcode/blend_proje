@@ -1,0 +1,2029 @@
+#
+msgid ""
+msgstr ""
+"Language: tr\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid " available actions"
+msgstr " kullanılabilir işlem"
+
+msgid " courses with complete assessment records"
+msgstr " değerlendirme kayıtları tamamlanmış ders"
+
+msgid " measured outcomes"
+msgstr " ölçülen çıktı"
+
+msgid " measured · "
+msgstr " ölçülen · "
+
+msgid " outcomes with published evidence."
+msgstr " çıktının yayımlanmış kanıtı var."
+
+msgid " points compared with "
+msgstr " puan fark · "
+
+msgid "%(count)s graded enrollments"
+msgstr "%(count)s notlandırılmış ders kaydı"
+
+msgid "%(count)s measured enrollments"
+msgstr "%(count)s ölçümü olan ders kaydı"
+
+msgid "%(count)s measured outcomes"
+msgstr "%(count)s ölçülen çıktı"
+
+msgid "%(count)s measured students"
+msgstr "%(count)s ölçümü olan öğrenci"
+
+msgid "%(count)s measured. %(achieved)s met threshold."
+msgstr "%(count)s ölçümün %(achieved)s tanesi eşiği karşıladı."
+
+msgid "%(scope)s · %(students)s students · %(offerings)s course offerings"
+msgstr "%(scope)s · %(students)s öğrenci · %(offerings)s ders şubesi"
+
+msgid ", outcome"
+msgstr ", çıktı"
+
+msgid "2D view · Use the outcome buttons to inspect evidence"
+msgstr "2B görünüm · Kanıtları incelemek için çıktı düğmelerini kullanın"
+
+msgid "A course with offerings cannot move between departments."
+msgstr "Şubesi olan bir ders başka bir bölüme taşınamaz."
+
+msgid "A grade changed. Refresh before trying again."
+msgstr "Bir not değişti. Tekrar denemeden önce sayfayı yenileyin."
+
+msgid "A grade was added. Refresh before trying again."
+msgstr "Bir not eklendi. Tekrar denemeden önce sayfayı yenileyin."
+
+msgid "A mapped outcome cannot move between departments."
+msgstr "Eşlenmiş bir çıktı başka bir bölüme taşınamaz."
+
+msgid "Academic DNA"
+msgstr "Akademik DNA"
+
+msgid "Academic Globe"
+msgstr "Akademik Küre"
+
+msgid "Academic Observatory"
+msgstr "Akademik Gözlemevi"
+
+msgid "Academic Observatory · Outcomia"
+msgstr "Akademik Gözlemevi · Outcomia"
+
+msgid "Academic Terms"
+msgstr "Akademik dönemler"
+
+msgid "Academic Wrapped"
+msgstr "Dönem özeti"
+
+msgid "Academic associations saved."
+msgstr "Akademik bağlantılar kaydedildi."
+
+msgid "Academic operations"
+msgstr "Akademik işlemler"
+
+msgid "Academic outcomes portal"
+msgstr "Akademik çıktılar portalı"
+
+msgid "Academic support"
+msgstr "Akademik destek"
+
+msgid "Academic term"
+msgstr "Akademik dönem"
+
+msgid "Academic workspace"
+msgstr "Akademik çalışma alanı"
+
+msgid "Access denied"
+msgstr "Erişim reddedildi"
+
+msgid "Account menu"
+msgstr "Hesap menüsü"
+
+msgid "Accreditation PDF"
+msgstr "Akreditasyon PDF’i"
+
+msgid "Action"
+msgstr "İşlem"
+
+msgid "Action, actor or course"
+msgstr "İşlem, kullanıcı veya ders"
+
+msgid "Active"
+msgstr "Aktif"
+
+msgid "Active courses"
+msgstr "Aktif dersler"
+
+msgid "Active instructor accounts"
+msgstr "Aktif öğretim elemanı hesapları"
+
+msgid "Active student accounts"
+msgstr "Aktif öğrenci hesapları"
+
+msgid "Active,Inactive"
+msgstr "Aktif,Pasif"
+
+msgid "Actor"
+msgstr "İşlemi yapan"
+
+msgid "Actual"
+msgstr "Gerçek"
+
+msgid "Acıbadem University"
+msgstr "Acıbadem Üniversitesi"
+
+msgid "Add assessment"
+msgstr "Değerlendirme ekle"
+
+msgid ""
+"Add reviewed assessment-to-learning-outcome mappings using existing "
+"assessments and learning outcomes in this offering. A conflicting weight "
+"must be reviewed in the live matrix."
+msgstr ""
+"Bu şubedeki mevcut değerlendirme ve öğrenme çıktılarını kullanarak gözden "
+"geçirilen eşlemeleri ekleyin. Çakışan ağırlıkları eşleme matrisinde "
+"inceleyin."
+
+msgid "Admin"
+msgstr "Yönetici"
+
+msgid "Administration"
+msgstr "Yönetim"
+
+msgid "Administration · Outcomia"
+msgstr "Yönetim · Outcomia"
+
+msgid "Administrative operations and academic records."
+msgstr "Yönetim işlemleri ve akademik kayıtlar."
+
+msgid "Administrator"
+msgstr "Yönetici"
+
+msgid "All"
+msgstr "Tümü"
+
+msgid "All academic terms"
+msgstr "Tüm akademik dönemler"
+
+msgid "All cohorts"
+msgstr "Tüm öğrenci grupları"
+
+msgid "All courses"
+msgstr "Tüm dersler"
+
+msgid "All instructors"
+msgstr "Tüm öğretim elemanları"
+
+msgid "All outcomes"
+msgstr "Tüm çıktılar"
+
+msgid "All semesters"
+msgstr "Tüm dönemler"
+
+msgid "All terms"
+msgstr "Tüm dönemler"
+
+msgid "An enrollment with grades cannot move to another student or offering."
+msgstr "Notu bulunan bir ders kaydı başka öğrenciye veya şubeye taşınamaz."
+
+msgid "Apply"
+msgstr "Uygula"
+
+msgid "Apply filters"
+msgstr "Filtreleri uygula"
+
+msgid "Archived"
+msgstr "Arşivlendi"
+
+msgid "Archived,Active"
+msgstr "Arşivlendi,Aktif"
+
+msgid "Ascending"
+msgstr "Artan"
+
+msgid "Assessment"
+msgstr "Değerlendirme"
+
+msgid "Assessment date"
+msgstr "Değerlendirme tarihi"
+
+msgid "Assessment grades"
+msgstr "Değerlendirme notları"
+
+msgid "Assessment inputs"
+msgstr "Değerlendirme girdileri"
+
+msgid "Assessment progress"
+msgstr "Değerlendirme ilerlemesi"
+
+msgid "Assessment results"
+msgstr "Değerlendirme sonuçları"
+
+msgid "Assessment to learning outcome"
+msgstr "Değerlendirmeden öğrenme çıktısına"
+
+msgid "Assessment workspace"
+msgstr "Değerlendirme alanı"
+
+msgid "Assessment → LO"
+msgstr "Değerlendirme → ÖÇ"
+
+msgid "Assessments"
+msgstr "Değerlendirmeler"
+
+msgid "Assessments without LO mappings"
+msgstr "Öğrenme çıktısıyla eşlenmemiş değerlendirmeler"
+
+msgid "Assessments without mappings"
+msgstr "Eşlemesi olmayan değerlendirmeler"
+
+msgid "Assigned offerings"
+msgstr "Atanan ders şubeleri"
+
+msgid "At threshold"
+msgstr "Eşikte"
+
+msgid "Audit Logs"
+msgstr "Denetim kayıtları"
+
+msgid "Audit history"
+msgstr "Denetim geçmişi"
+
+msgid "Audit history · Outcomia"
+msgstr "Denetim geçmişi · Outcomia"
+
+msgid "Audit logs"
+msgstr "Denetim kayıtları"
+
+msgid "Average"
+msgstr "Ortalama"
+
+msgid "Back to Profile &amp; Settings"
+msgstr "Profil ve ayarlara dön"
+
+msgid "Back to dashboard"
+msgstr "Kontrol paneline dön"
+
+msgid ""
+"Blank inputs keep the published grade. Choose an assessment to enter a "
+"hypothetical score."
+msgstr ""
+"Boş bırakılan alanlarda yayımlanmış not korunur. Varsayımsal not girmek için"
+" bir değerlendirme seçin."
+
+msgid "CSV template"
+msgstr "CSV şablonu"
+
+msgid "Calculate a scenario to compare it with the current profile."
+msgstr "Mevcut profille karşılaştırmak için bir senaryo hesaplayın."
+
+msgid "Calculate scenario"
+msgstr "Senaryoyu hesapla"
+
+msgid "Calculation and contributions"
+msgstr "Hesaplama ve katkılar"
+
+msgid "Cancel pending changes"
+msgstr "Bekleyen değişiklikleri iptal et"
+
+msgid "Change"
+msgstr "Değişim"
+
+msgid "Change from previous term: "
+msgstr "Önceki döneme göre değişim: "
+
+msgid "Change password"
+msgstr "Şifreyi değiştir"
+
+msgid "Choose a CSV or XLSX file."
+msgstr "CSV veya XLSX dosyası seçin."
+
+msgid "Choose a text-based PDF no larger than 5 MB."
+msgstr "En fazla 5 MB boyutunda metin tabanlı bir PDF seçin."
+
+msgid "Class comparisons"
+msgstr "Sınıf karşılaştırmaları"
+
+msgid "Class performance"
+msgstr "Sınıf performansı"
+
+msgid "Close"
+msgstr "Kapat"
+
+msgid "Close navigation"
+msgstr "Gezinme menüsünü kapat"
+
+msgid "Code"
+msgstr "Kod"
+
+msgid "Cohort"
+msgstr "Öğrenci grubu"
+
+msgid "Command Center"
+msgstr "Komut merkezi"
+
+msgid "Commit all grades"
+msgstr "Tüm notları kaydet"
+
+msgid "Compare with previous semester"
+msgstr "Önceki dönemle karşılaştır"
+
+msgid "Competency inspector"
+msgstr "Yetkinlik inceleyici"
+
+msgid "Competency profile"
+msgstr "Yetkinlik profili"
+
+msgid "Competency summary"
+msgstr "Yetkinlik özeti"
+
+msgid "Complete"
+msgstr "Tamamlandı"
+
+msgid "Configuration saved."
+msgstr "Yapılandırma kaydedildi."
+
+msgid "Configured records"
+msgstr "Yapılandırılmış kayıtlar"
+
+msgid "Contributing courses"
+msgstr "Katkı sağlayan dersler"
+
+msgid "Contribution"
+msgstr "Katkı"
+
+msgid "Contribution Matrix"
+msgstr "Katkı matrisi"
+
+msgid "Contribution matrices"
+msgstr "Katkı matrisleri"
+
+msgid "Contribution matrix"
+msgstr "Katkı matrisi"
+
+msgid "Contribution matrix · Outcomia"
+msgstr "Katkı matrisi · Outcomia"
+
+msgid "Course"
+msgstr "Ders"
+
+msgid "Course Gradebook"
+msgstr "Ders not defteri"
+
+msgid "Course Offerings"
+msgstr "Ders şubeleri"
+
+msgid "Course PDF"
+msgstr "Ders PDF’i"
+
+msgid "Course and term are fixed when an offering has academic records."
+msgstr "Akademik kaydı bulunan bir şubenin dersi ve dönemi değiştirilemez."
+
+msgid "Course breakdown"
+msgstr "Ders bazında sonuçlar"
+
+msgid "Course code or title"
+msgstr "Ders kodu veya adı"
+
+msgid "Course contribution"
+msgstr "Ders katkısı"
+
+msgid "Course contribution heatmap"
+msgstr "Ders katkı ısı haritası"
+
+msgid "Course gradebook"
+msgstr "Ders not defteri"
+
+msgid "Course gradebook · Outcomia"
+msgstr "Ders not defteri · Outcomia"
+
+msgid "Course grades"
+msgstr "Ders notları"
+
+msgid "Course offering"
+msgstr "Ders şubesi"
+
+msgid "Course offering and weight (1–5)"
+msgstr "Ders şubesi ve ağırlık (1–5)"
+
+msgid "Course offerings"
+msgstr "Ders şubeleri"
+
+msgid "Course performance"
+msgstr "Ders performansı"
+
+msgid "Course record"
+msgstr "Ders kaydı"
+
+msgid "Course record · Outcomia"
+msgstr "Ders kaydı · Outcomia"
+
+msgid "Course syllabus"
+msgstr "Ders izlencesi"
+
+msgid "Course syllabus · Outcomia"
+msgstr "Ders izlencesi · Outcomia"
+
+msgid "Course workspace"
+msgstr "Ders çalışma alanı"
+
+msgid "Course, code or term"
+msgstr "Ders, kod veya dönem"
+
+msgid ""
+"Course-level program outcomes before cross-course contribution weights."
+msgstr ""
+"Dersler arası katkı ağırlıkları uygulanmadan önce ders düzeyinde program "
+"çıktıları."
+
+msgid "Courses"
+msgstr "Dersler"
+
+msgid "Courses completed"
+msgstr "Tamamlanan dersler"
+
+msgid ""
+"Courses with every configured assessment published and graded. This reflects"
+" assessment records."
+msgstr "Tüm değerlendirmeleri yayımlanmış ve notlandırılmış dersler."
+
+msgid "Coverage %(coverage)s. Active weight %(weight)s."
+msgstr "Kapsam %(coverage)s. Etkin ağırlık %(weight)s."
+
+msgid "Create assessment"
+msgstr "Değerlendirme oluştur"
+
+msgid "Create learning outcome"
+msgstr "Öğrenme çıktısı oluştur"
+
+msgid "Create user"
+msgstr "Kullanıcı oluştur"
+
+msgid "Credits"
+msgstr "Kredi"
+
+msgid "Current"
+msgstr "Güncel"
+
+msgid "Current instructors"
+msgstr "Mevcut öğretim elemanları"
+
+msgid "Current semester"
+msgstr "Mevcut dönem"
+
+msgid "Curriculum"
+msgstr "Müfredat"
+
+msgid "Curriculum coverage"
+msgstr "Müfredat kapsamı"
+
+msgid "Curriculum gaps"
+msgstr "Müfredat eksikleri"
+
+msgid "Cycle themes"
+msgstr "Temalar arasında geçiş yap"
+
+msgid "Date"
+msgstr "Tarih"
+
+msgid "Department"
+msgstr "Bölüm"
+
+msgid "Department Head"
+msgstr "Bölüm başkanı"
+
+msgid "Department analytics"
+msgstr "Bölüm analizi"
+
+msgid "Department head"
+msgstr "Bölüm başkanı"
+
+msgid "Department heads"
+msgstr "Bölüm başkanları"
+
+msgid "Department of Computer Engineering"
+msgstr "Bilgisayar Mühendisliği Bölümü"
+
+msgid "Department outcome performance"
+msgstr "Bölüm çıktı performansı"
+
+msgid "Departments"
+msgstr "Bölümler"
+
+msgid "Descending"
+msgstr "Azalan"
+
+msgid "Description"
+msgstr "Açıklama"
+
+msgid "Details"
+msgstr "Ayrıntılar"
+
+msgid "Distribution of published student outcome averages."
+msgstr "Yayımlanan öğrenci çıktı ortalamalarının dağılımı."
+
+msgid "Download PDF"
+msgstr "PDF indir"
+
+msgid "Draft"
+msgstr "Taslak"
+
+msgid "Drag to rotate · Select a node to explore"
+msgstr "Döndürmek için sürükleyin · İncelemek için bir düğüm seçin"
+
+msgid "Each configured offering contribution has a weight from 1 to 5."
+msgstr "Tanımlı her ders şubesi katkısının ağırlığı 1 ile 5 arasındadır."
+
+msgid "Each mapped column must occur exactly once in the header."
+msgstr "Eşlenen her sütun başlıkta tam bir kez bulunmalıdır."
+
+msgid "Each measured outcome shapes the radius and intensity of one segment."
+msgstr "Ölçülen her çıktı bir bölümün yarıçapını ve yoğunluğunu belirler."
+
+msgid ""
+"Each measured student contributes one mean across the selected outcomes."
+msgstr ""
+"Ölçümü olan her öğrenci, seçili çıktıların ortalamasıyla hesaba katılır."
+
+msgid "Each student is counted once per program outcome."
+msgstr "Her program çıktısı için her öğrenci bir kez sayılır."
+
+msgid "Ects"
+msgstr "AKTS"
+
+msgid "Edit grades"
+msgstr "Notları düzenle"
+
+msgid ""
+"Edit the grades for this page together. Draft assessments remain private "
+"until published."
+msgstr ""
+"Bu sayfadaki notları birlikte düzenleyin. Taslak değerlendirmeler "
+"yayımlanana kadar gizli kalır."
+
+msgid "Edit user"
+msgstr "Kullanıcıyı düzenle"
+
+msgid "Email"
+msgstr "E-posta"
+
+msgid "Enroll selected students"
+msgstr "Seçilen öğrencileri kaydet"
+
+msgid "Enrolled courses"
+msgstr "Kayıtlı dersler"
+
+msgid "Enrolled students"
+msgstr "Kayıtlı öğrenciler"
+
+msgid "Enrollment is archived or belongs to another offering."
+msgstr "Ders kaydı arşivlenmiş veya başka bir şubeye ait."
+
+msgid "Enrollment status saved. Academic history was retained."
+msgstr "Ders kaydı durumu kaydedildi. Akademik geçmiş korundu."
+
+msgid "Enrollments"
+msgstr "Ders kayıtları"
+
+msgid "Enter a password for the new account."
+msgstr "Yeni hesap için şifre girin."
+
+msgid "Enter a student number."
+msgstr "Öğrenci numarası girin."
+
+msgid "Enter an instructor identifier."
+msgstr "Öğretim elemanı numarası girin."
+
+msgid ""
+"Enter percentages from 0 to 100. An empty cell removes the relationship. "
+"Score formulas normalize by the sum of observed weights."
+msgstr ""
+"0 ile 100 arasında yüzde girin. Boş hücre eşlemeyi kaldırır. Puanın "
+"hesaplanmasında gözlenen ağırlıkların toplamı kullanılır."
+
+msgid "Evidence"
+msgstr "Kanıt"
+
+msgid "Evidence flow"
+msgstr "Kanıt akışı"
+
+msgid "Excel template"
+msgstr "Excel şablonu"
+
+msgid "Exit"
+msgstr "Çık"
+
+msgid "Explore demo accounts"
+msgstr "Demo hesaplarını göster"
+
+msgid "Explore hypothetical grades. Official academic records stay unchanged."
+msgstr ""
+"Varsayımsal notlarla farklı senaryoları inceleyin. Resmî akademik kayıtlar "
+"değişmez."
+
+msgid "Explore your measured outcomes and the coursework behind them."
+msgstr ""
+"Ölçülen çıktılarınızı ve bunlara katkı sağlayan ders çalışmalarını "
+"inceleyin."
+
+msgid "Export Excel"
+msgstr "Excel olarak dışa aktar"
+
+msgid "Export PNG"
+msgstr "PNG olarak dışa aktar"
+
+msgid "Export summary"
+msgstr "Özeti dışa aktar"
+
+msgid "Extract for review"
+msgstr "İnceleme için metni çıkar"
+
+msgid "File"
+msgstr "Dosya"
+
+msgid "Filter"
+msgstr "Filtrele"
+
+msgid "Final score / 100"
+msgstr "Son puan / 100"
+
+msgid "Find an offering"
+msgstr "Ders şubesi bul"
+
+msgid "First name"
+msgstr "Ad"
+
+msgid "Flip card"
+msgstr "Kartı çevir"
+
+msgid "Follow your published evidence for "
+msgstr "Yayımlanan kanıtları inceleyin · "
+
+msgid "Grade"
+msgstr "Not"
+
+msgid "Grade / maximum"
+msgstr "Not / üst sınır"
+
+msgid "Grade Management"
+msgstr "Not yönetimi"
+
+msgid "Grade Viewer"
+msgstr "Not görüntüleyici"
+
+msgid "Grade changes saved."
+msgstr "Not değişiklikleri kaydedildi."
+
+msgid "Grade rows"
+msgstr "Not satırları"
+
+msgid "Grade simulator"
+msgstr "Not simülatörü"
+
+msgid "Grade simulator · Outcomia"
+msgstr "Not simülatörü · Outcomia"
+
+msgid "Grade viewer"
+msgstr "Not görüntüleyici"
+
+msgid "Grade weight"
+msgstr "Not ağırlığı"
+
+msgid "Gradebook"
+msgstr "Not defteri"
+
+msgid "Gradebook pages"
+msgstr "Not defteri sayfaları"
+
+msgid "Gradebook ·"
+msgstr "Not defteri ·"
+
+msgid ""
+"Grades for %(assessment)s (%(course)s) have been published. Sign in to "
+"Outcomia to view your grade."
+msgstr ""
+"%(course)s dersinin %(assessment)s notları yayımlandı. Notunuzu görmek için "
+"Outcomia’ya giriş yapın."
+
+msgid "Grades updated"
+msgstr "Notlar güncellendi"
+
+msgid "Grading weight"
+msgstr "Not ağırlığı"
+
+msgid "Hide"
+msgstr "Gizle"
+
+msgid "Hold Ctrl or Command to select multiple people."
+msgstr "Birden fazla kişi seçmek için Ctrl veya Command tuşunu basılı tutun."
+
+msgid "Hypothetical"
+msgstr "Varsayımsal"
+
+msgid "Hypothetical points"
+msgstr "Varsayımsal puan"
+
+msgid "Hypothetical points for"
+msgstr "Varsayımsal puan"
+
+msgid "Import"
+msgstr "İçe aktar"
+
+msgid "Import Management"
+msgstr "İçe aktarma yönetimi"
+
+msgid "Import grades"
+msgstr "Notları içe aktar"
+
+msgid "Import grades · Outcomia"
+msgstr "Notları içe aktar · Outcomia"
+
+msgid "Import history"
+msgstr "İçe aktarma geçmişi"
+
+msgid "Import history · Outcomia"
+msgstr "İçe aktarma geçmişi · Outcomia"
+
+msgid "Import up to 2,000 rows per file."
+msgstr "Dosya başına en fazla 2.000 satır aktarabilirsiniz."
+
+msgid "Inactive"
+msgstr "Pasif"
+
+msgid "Individual performance"
+msgstr "Bireysel performans"
+
+msgid "Instructor"
+msgstr "Öğretim elemanı"
+
+msgid "Instructor Assignments"
+msgstr "Öğretim elemanı atamaları"
+
+msgid "Instructor identifier"
+msgstr "Öğretim elemanı numarası"
+
+msgid "Instructor pending"
+msgstr "Öğretim elemanı atanmadı"
+
+msgid "Instructors"
+msgstr "Öğretim elemanları"
+
+msgid "Interactive competency model"
+msgstr "Etkileşimli yetkinlik modeli"
+
+msgid "Interactive evidence flow"
+msgstr "Etkileşimli kanıt akışı"
+
+msgid "Is active"
+msgstr "Aktif hesap"
+
+msgid "Keep at least one active system administrator."
+msgstr "En az bir aktif sistem yöneticisi bulunmalıdır."
+
+msgid "Kind"
+msgstr "Tür"
+
+msgid "LO"
+msgstr "ÖÇ"
+
+msgid "LO → PO"
+msgstr "ÖÇ → PÇ"
+
+msgid "Last name"
+msgstr "Soyad"
+
+msgid "Learning"
+msgstr "Öğrenme çıktısı"
+
+msgid "Learning Outcomes"
+msgstr "Öğrenme çıktıları"
+
+msgid "Learning outcome"
+msgstr "Öğrenme çıktısı"
+
+msgid "Learning outcomes"
+msgstr "Öğrenme çıktıları"
+
+msgid "Learning outcomes and grades"
+msgstr "Öğrenme çıktıları ve notlar"
+
+msgid "Learning to program outcome"
+msgstr "Öğrenme çıktısından program çıktısına"
+
+msgid "Line thickness indicates weight within each relationship level."
+msgstr "Çizgi kalınlığı, eşleme düzeyindeki ağırlığı gösterir."
+
+msgid "Loading 3D visualization…"
+msgstr "3B görselleştirme yükleniyor…"
+
+msgid "Low coverage"
+msgstr "Düşük kapsam"
+
+msgid "Lowest measured"
+msgstr "En düşük ölçülen çıktı"
+
+msgid "Lowest measured score "
+msgstr "En düşük ölçülen puan "
+
+msgid "Lowest measured: "
+msgstr "En düşük ölçülen çıktı: "
+
+msgid "Manage accounts"
+msgstr "Hesap yönetimi"
+
+msgid "Manage accounts · Outcomia"
+msgstr "Hesap yönetimi · Outcomia"
+
+msgid "Manage associations"
+msgstr "Bağlantı yönetimi"
+
+msgid "Manage associations · Outcomia"
+msgstr "Bağlantı yönetimi · Outcomia"
+
+msgid "Manage course"
+msgstr "Dersleri yönet"
+
+msgid "Manage courses"
+msgstr "Dersleri yönet"
+
+msgid "Manage departments"
+msgstr "Bölümleri yönet"
+
+msgid "Manage enrollment"
+msgstr "Ders kayıtlarını yönet"
+
+msgid "Manage offering"
+msgstr "Ders şubelerini yönet"
+
+msgid "Manage offerings"
+msgstr "Ders şubelerini yönet"
+
+msgid "Manage outcome"
+msgstr "Çıktıları yönet"
+
+msgid "Manage outcomes"
+msgstr "Çıktıları yönet"
+
+msgid "Manage term"
+msgstr "Dönemleri yönet"
+
+msgid "Manage terms"
+msgstr "Dönemleri yönet"
+
+msgid "Mapped outcomes"
+msgstr "Eşlenen çıktılar"
+
+msgid "Matching actions"
+msgstr "Eşleşen işlemler"
+
+msgid "Maximum"
+msgstr "Üst sınır"
+
+msgid "Mean"
+msgstr "Ortalama"
+
+msgid "Mean / 100"
+msgstr "Ortalama / 100"
+
+msgid "Mean across measured outcomes"
+msgstr "Ölçülen çıktıların ortalaması"
+
+msgid ""
+"Mean of measured outcomes per student, averaged across measured students in "
+"each term."
+msgstr "Her dönem için öğrencilerin ölçülen çıktı ortalamalarının ortalaması."
+
+msgid "Mean of measured outcomes within each semester."
+msgstr "Her dönem için ölçülen çıktıların ortalaması."
+
+msgid "Mean of measured student profiles per semester."
+msgstr "Dönemlere göre ölçülen öğrenci profillerinin ortalaması."
+
+msgid "Mean outcome score"
+msgstr "Ortalama çıktı puanı"
+
+msgid "Mean outcome scores"
+msgstr "Ortalama çıktı puanları"
+
+msgid "Means of measured student outcomes. Missing evidence is excluded."
+msgstr ""
+"Ölçülen öğrenci çıktılarının ortalaması. Kanıtı eksik olan ölçümler "
+"hesaplamaya alınmaz."
+
+msgid "Measured"
+msgstr "Ölçüldü"
+
+msgid "Measured mean"
+msgstr "Ölçülen ortalama"
+
+msgid "Measured mean / 100 · "
+msgstr "Ölçülen ortalama / 100 · "
+
+msgid "Measured mean: "
+msgstr "Ölçülen ortalama: "
+
+msgid "Measured outcomes"
+msgstr "Ölçülen çıktılar"
+
+msgid "Measured outcomes below threshold"
+msgstr "Eşik altındaki ölçülen çıktılar"
+
+msgid "Measured outcomes chart"
+msgstr "Ölçülen çıktılar grafiği"
+
+msgid "Measured profiles by program outcome"
+msgstr "Program çıktısına göre ölçülen profiller"
+
+msgid "Measured score"
+msgstr "Ölçülen puan"
+
+msgid "Measured score "
+msgstr "Ölçülen puan "
+
+msgid "Measured students"
+msgstr "Ölçümü olan öğrenciler"
+
+msgid "Menu"
+msgstr "Menü"
+
+msgid "Midterm, quiz, project, or a custom type."
+msgstr "Ara sınav, kısa sınav, proje veya özel tür."
+
+msgid "Missing grade entries"
+msgstr "Eksik not kayıtları"
+
+msgid "My Courses"
+msgstr "Derslerim"
+
+msgid "My Grades"
+msgstr "Notlarım"
+
+msgid "My courses"
+msgstr "Derslerim"
+
+msgid "My grades"
+msgstr "Notlarım"
+
+msgid "Name"
+msgstr "Ad"
+
+msgid "Name or student number"
+msgstr "Ad veya öğrenci numarası"
+
+msgid "New account"
+msgstr "Yeni hesap"
+
+msgid "Next"
+msgstr "Sonraki"
+
+msgid "Next semester"
+msgstr "Sonraki dönem"
+
+msgid "No activity recorded."
+msgstr "Etkinlik kaydı yok."
+
+msgid "No applicable evidence."
+msgstr "Uygun kanıt yok."
+
+msgid "No assessments configured."
+msgstr "Değerlendirme tanımlanmamış."
+
+msgid "No assigned offerings."
+msgstr "Atanan ders şubesi yok."
+
+msgid "No available assessment grades."
+msgstr "Görüntülenebilir değerlendirme notu yok."
+
+msgid "No class averages available."
+msgstr "Sınıf ortalaması yok."
+
+msgid "No completed imports."
+msgstr "Tamamlanan içe aktarma yok."
+
+msgid "No configured records."
+msgstr "Yapılandırılmış kayıt yok."
+
+msgid "No contributing assessments are available."
+msgstr "Katkı sağlayan değerlendirme yok."
+
+msgid "No course contributions."
+msgstr "Ders katkısı yok."
+
+msgid "No defined learning outcomes."
+msgstr "Tanımlı öğrenme çıktısı yok."
+
+msgid "No department outcomes configured."
+msgstr "Bölüm çıktısı tanımlanmamış."
+
+msgid "No enrolled assessments."
+msgstr "Kayıtlı değerlendirme yok."
+
+msgid "No enrollments."
+msgstr "Ders kaydı yok."
+
+msgid "No explicit values."
+msgstr "Açıkça tanımlanmış değer yok."
+
+msgid "No imports recorded."
+msgstr "İçe aktarma kaydı yok."
+
+msgid "No learning outcomes configured."
+msgstr "Öğrenme çıktısı tanımlanmamış."
+
+msgid "No learning outcomes."
+msgstr "Öğrenme çıktısı yok."
+
+msgid "No matching actions"
+msgstr "Eşleşen işlem yok"
+
+msgid "No matching activity."
+msgstr "Eşleşen etkinlik yok."
+
+msgid "No matching grades."
+msgstr "Eşleşen not yok."
+
+msgid "No matching offerings."
+msgstr "Eşleşen ders şubesi yok."
+
+msgid "No matching students."
+msgstr "Eşleşen öğrenci yok."
+
+msgid "No measured outcome"
+msgstr "Ölçülen çıktı yok"
+
+msgid "No measured results below the configured thresholds."
+msgstr "Tanımlı eşik değerlerin altında ölçüm yok."
+
+msgid "No published evidence"
+msgstr "Yayımlanmış kanıt yok"
+
+msgid "No published grades."
+msgstr "Yayımlanmış not yok."
+
+msgid "No published results."
+msgstr "Yayımlanmış sonuç yok."
+
+msgid "No recent activity."
+msgstr "Yakın tarihli etkinlik yok."
+
+msgid "No recorded versions."
+msgstr "Sürüm kaydı yok."
+
+msgid "No records in this scope."
+msgstr "Bu kapsamda kayıt yok."
+
+msgid "No semester data."
+msgstr "Dönem verisi yok."
+
+msgid "No source records are configured."
+msgstr "Kaynak kayıt tanımlanmamış."
+
+msgid "No students enrolled."
+msgstr "Kayıtlı öğrenci yok."
+
+msgid "No users."
+msgstr "Kullanıcı yok."
+
+msgid "No versions saved."
+msgstr "Kaydedilmiş sürüm yok."
+
+msgid "None"
+msgstr "Yok"
+
+msgid "Number"
+msgstr "Numara"
+
+msgid "Observatory"
+msgstr "Çıktı gözlemevi"
+
+msgid "Offering"
+msgstr "Ders şubesi"
+
+msgid "Offerings"
+msgstr "Ders şubeleri"
+
+msgid ""
+"One or more program outcomes fell below the configured threshold. Sign in to"
+" review your published results."
+msgstr ""
+"Bir veya daha fazla program çıktınız tanımlı eşiğin altına düştü. "
+"Yayımlanmış sonuçlarınızı incelemek için Outcomia’ya giriş yapın."
+
+msgid "Open"
+msgstr "Aç"
+
+msgid "Open Command Center"
+msgstr "Komut merkezini aç"
+
+msgid "Open Observatory ↗"
+msgstr "Gözlemevini aç ↗"
+
+msgid "Open academic record"
+msgstr "Akademik kaydı aç"
+
+msgid "Open complete evidence ↗"
+msgstr "Tüm kanıtları aç ↗"
+
+msgid "Open section"
+msgstr "Şubeyi aç"
+
+msgid "Outcome"
+msgstr "Çıktı"
+
+msgid "Outcome achievement"
+msgstr "Çıktı başarısı"
+
+msgid "Outcome achievement and coverage"
+msgstr "Çıktı başarısı ve kapsamı"
+
+msgid "Outcome analytics"
+msgstr "Çıktı analizi"
+
+msgid "Outcome evidence"
+msgstr "Çıktı kanıtı"
+
+msgid "Outcome explorer"
+msgstr "Çıktı inceleyici"
+
+msgid "Outcome mappings"
+msgstr "Çıktı eşlemeleri"
+
+msgid "Outcome mappings saved."
+msgstr "Çıktı eşlemeleri kaydedildi."
+
+msgid "Outcome mappings · Outcomia"
+msgstr "Çıktı eşlemeleri · Outcomia"
+
+msgid "Outcome radar"
+msgstr "Çıktı radar grafiği"
+
+msgid "Outcome visualization fallback"
+msgstr "Alternatif çıktı görselleştirmesi"
+
+msgid "Outcomia / Academic Wrapped"
+msgstr "Outcomia / Dönem özeti"
+
+msgid "Outcomia profile card"
+msgstr "Outcomia profil kartı"
+
+msgid "Outcomia · Academic workspace"
+msgstr "Outcomia · Akademik çalışma alanı"
+
+msgid "Outcomia · Assessment grades published"
+msgstr "Outcomia · Değerlendirme notları yayımlandı"
+
+msgid "Outcomia · Program outcome needs attention"
+msgstr "Outcomia · Program çıktısı eşiğin altında"
+
+msgid "Overview"
+msgstr "Genel bakış"
+
+msgid "PO"
+msgstr "PÇ"
+
+msgid "Page"
+msgstr "Sayfa"
+
+msgid "Page not found"
+msgstr "Sayfa bulunamadı"
+
+msgid "Password"
+msgstr "Şifre"
+
+msgid "Password changed"
+msgstr "Şifre değiştirildi"
+
+msgid "Pause"
+msgstr "Duraklat"
+
+msgid "Peer average"
+msgstr "Diğer öğrencilerin ortalaması"
+
+msgid "Peers"
+msgstr "Diğer öğrenciler"
+
+msgid "Performance report"
+msgstr "Performans raporu"
+
+msgid "Personal dashboard card. Not an official university credential."
+msgstr "Kişisel gösterge paneli kartı. Resmî üniversite belgesi değildir."
+
+msgid "Play journey"
+msgstr "Dönemleri oynat"
+
+msgid "Points"
+msgstr "Puan"
+
+msgid "Points column"
+msgstr "Puan sütunu"
+
+msgid "Preview"
+msgstr "Önizle"
+
+msgid "Preview affected scores"
+msgstr "Etkilenen puanları önizle"
+
+msgid "Preview for student"
+msgstr "Öğrenci için önizle"
+
+msgid "Preview import"
+msgstr "İçe aktarmayı önizle"
+
+msgid "Preview · filtered offerings"
+msgstr "Önizleme · filtrelenen şubeler"
+
+msgid "Previous"
+msgstr "Önceki"
+
+msgid "Previous semester"
+msgstr "Önceki dönem"
+
+msgid "Previous term"
+msgstr "Önceki dönem"
+
+msgid "Private draft"
+msgstr "Gizli taslak"
+
+msgid "Profile & settings"
+msgstr "Profil ve ayarlar"
+
+msgid "Profile & settings · Outcomia"
+msgstr "Profil ve ayarlar · Outcomia"
+
+msgid "Profile &amp; Settings"
+msgstr "Profil ve ayarlar"
+
+msgid "Profile card"
+msgstr "Profil kartı"
+
+msgid "Program Outcomes"
+msgstr "Program çıktıları"
+
+msgid "Program outcome"
+msgstr "Program çıktısı"
+
+msgid "Program outcome scores are listed in the adjacent table."
+msgstr "Program çıktısı puanları yan tablodadır."
+
+msgid "Program outcomes"
+msgstr "Program çıktıları"
+
+msgid ""
+"Program outcomes combine measured course scores using configured "
+"contribution weights."
+msgstr ""
+"Program çıktıları, ölçülen ders puanlarını tanımlı katkı ağırlıklarıyla "
+"birleştirir."
+
+msgid "Projected outcomes"
+msgstr "Öngörülen çıktılar"
+
+msgid "Proposed"
+msgstr "Önerilen"
+
+msgid "Provisional"
+msgstr "Geçici"
+
+msgid "Provisional score"
+msgstr "Geçici puan"
+
+msgid "Publication"
+msgstr "Yayımlama"
+
+msgid "Publication changed"
+msgstr "Yayımlama durumu değişti"
+
+msgid "Publish"
+msgstr "Yayımla"
+
+msgid "Published"
+msgstr "Yayımlandı"
+
+msgid "Published assessment averages"
+msgstr "Yayımlanan değerlendirme ortalamaları"
+
+msgid ""
+"Published assessment averages for groups with at least ten graded peers."
+msgstr ""
+"En az on öğrencisi notlandırılmış grupların yayımlanan değerlendirme "
+"ortalamaları."
+
+msgid "Published assessments"
+msgstr "Yayımlanmış değerlendirmeler"
+
+msgid "Published grades only"
+msgstr "Yalnızca yayımlanmış notlar"
+
+msgid "Published grades only."
+msgstr "Yalnızca yayımlanmış notlar."
+
+msgid "Published points normalized to 100."
+msgstr "Yayımlanmış puanlar 100 üzerinden gösterilir."
+
+msgid "Published,Draft"
+msgstr "Yayımlandı,Taslak"
+
+msgid "Read-only access"
+msgstr "Salt okunur erişim"
+
+msgid "Recap progress"
+msgstr "Özet ilerlemesi"
+
+msgid "Recent activity"
+msgstr "Son etkinlikler"
+
+msgid "Recent published grades"
+msgstr "Son yayımlanan notlar"
+
+msgid "Recent teaching activity"
+msgstr "Son öğretim etkinlikleri"
+
+msgid ""
+"Required for new accounts. Enter a new password to reset an existing "
+"account."
+msgstr ""
+"Yeni hesaplar için zorunludur. Mevcut hesabın şifresini değiştirmek için "
+"yeni bir şifre girin."
+
+msgid "Reset simulation"
+msgstr "Simülasyonu sıfırla"
+
+msgid "Reset view"
+msgstr "Görünümü sıfırla"
+
+msgid ""
+"Resolve existing teaching or enrollment associations before changing role or"
+" department."
+msgstr ""
+"Rolü veya bölümü değiştirmeden önce mevcut öğretim atamalarını ya da ders "
+"kayıtlarını düzenleyin."
+
+msgid ""
+"Restricted to this department and current filters. Missing scores are "
+"excluded."
+msgstr ""
+"Bu bölüm ve seçili filtreler kapsamındadır. Eksik puanlar hesaplamaya "
+"alınmaz."
+
+msgid "Return to workspace"
+msgstr "Çalışma alanına dön"
+
+msgid "Review extracted text"
+msgstr "Çıkarılan metni incele"
+
+msgid "Review must contain five labeled lists of text."
+msgstr "İnceleme, etiketli beş metin listesi içermelidir."
+
+msgid "Reviewed syllabus"
+msgstr "İncelenen ders izlencesi"
+
+msgid "Role"
+msgstr "Rol"
+
+msgid "Roster"
+msgstr "Öğrenci listesi"
+
+msgid "Rows"
+msgstr "Satırlar"
+
+msgid "Save and add mappings"
+msgstr "Kaydet ve eşlemeleri ekle"
+
+msgid "Save assignments"
+msgstr "Atamaları kaydet"
+
+msgid "Save changes"
+msgstr "Değişiklikleri kaydet"
+
+msgid "Save configuration"
+msgstr "Yapılandırmayı kaydet"
+
+msgid "Save grade changes"
+msgstr "Not değişikliklerini kaydet"
+
+msgid "Save grades"
+msgstr "Notları kaydet"
+
+msgid "Save mappings"
+msgstr "Eşlemeleri kaydet"
+
+msgid "Save password"
+msgstr "Şifreyi kaydet"
+
+msgid "Save syllabus version"
+msgstr "İzlence sürümünü kaydet"
+
+msgid "Save user"
+msgstr "Kullanıcıyı kaydet"
+
+msgid "Saved versions"
+msgstr "Kayıtlı sürümler"
+
+msgid "Scope"
+msgstr "Kapsam"
+
+msgid "Score"
+msgstr "Puan"
+
+msgid "Score / 100"
+msgstr "Puan / 100"
+
+msgid "Scrub semesters"
+msgstr "Dönemler arasında ilerle"
+
+msgid "Search"
+msgstr "Ara"
+
+msgid "Search audit logs"
+msgstr "Denetim kayıtlarında ara"
+
+msgid "Search commands (Ctrl or Cmd + K)"
+msgstr "Komut ara (Ctrl veya Cmd + K)"
+
+msgid "Search commands or courses"
+msgstr "Komut veya ders ara"
+
+msgid "Search courses"
+msgstr "Derslerde ara"
+
+msgid "Search roster"
+msgstr "Öğrenci listesinde ara"
+
+msgid "Search students"
+msgstr "Öğrencilerde ara"
+
+msgid "Search users"
+msgstr "Kullanıcılarda ara"
+
+msgid "Section"
+msgstr "Şube"
+
+msgid "Select a department for this role."
+msgstr "Bu rol için bir bölüm seçin."
+
+msgid "Select a node to inspect its calculation."
+msgstr "Hesaplamayı incelemek için bir düğüm seçin."
+
+msgid "Select a student to preview the affected outcome scores."
+msgstr "Etkilenen çıktı puanlarını önizlemek için bir öğrenci seçin."
+
+msgid "Select an offering"
+msgstr "Bir ders şubesi seçin"
+
+msgid "Select an outcome"
+msgstr "Bir çıktı seçin"
+
+msgid "Select an outcome to trace its evidence."
+msgstr "Kanıtları izlemek için bir çıktı seçin."
+
+msgid "Selected term"
+msgstr "Seçili dönem"
+
+msgid "Semester"
+msgstr "Dönem"
+
+msgid "Semester History"
+msgstr "Dönem geçmişi"
+
+msgid "Semester comparisons"
+msgstr "Dönem karşılaştırmaları"
+
+msgid "Semester outcomes"
+msgstr "Dönem çıktıları"
+
+msgid "Semester overview"
+msgstr "Dönem özeti"
+
+msgid "Semester progress"
+msgstr "Dönem ilerlemesi"
+
+msgid "Semester snapshots from your published grades"
+msgstr "Yayımlanan notlarınıza göre dönem özetleri"
+
+msgid "Semester trend"
+msgstr "Dönem eğilimi"
+
+msgid ""
+"Set course-to-program contributions from 1 (very low) to 5 (very high). An "
+"empty cell means no contribution."
+msgstr ""
+"Derslerin program çıktılarına katkısını 1 (çok düşük) ile 5 (çok yüksek) "
+"arasında belirleyin. Boş hücre katkı olmadığını gösterir."
+
+msgid "Show"
+msgstr "Göster"
+
+msgid "Showing up to 250 matching grades."
+msgstr "En fazla 250 eşleşen not gösteriliyor."
+
+msgid "Sign in"
+msgstr "Giriş yap"
+
+msgid "Sign in to see how your work contributes to program outcomes."
+msgstr ""
+"Çalışmalarınızın program çıktılarına katkısını görmek için giriş yapın."
+
+msgid "Sign out"
+msgstr "Çıkış yap"
+
+msgid "Simulate grades"
+msgstr "Notları simüle et"
+
+msgid "Skip to content"
+msgstr "İçeriğe geç"
+
+msgid "Skip to overview"
+msgstr "Genel bakışa geç"
+
+msgid "Starts on"
+msgstr "Başlangıç tarihi"
+
+msgid "Status"
+msgstr "Durum"
+
+msgid "Strongest outcome"
+msgstr "En güçlü çıktı"
+
+msgid "Strongest: "
+msgstr "En güçlü çıktı: "
+
+msgid "Student"
+msgstr "Öğrenci"
+
+msgid "Student %(id)s"
+msgstr "Öğrenci %(id)s"
+
+msgid "Student Enrollments"
+msgstr "Öğrenci ders kayıtları"
+
+msgid "Student account"
+msgstr "Öğrenci hesabı"
+
+msgid "Student column"
+msgstr "Öğrenci sütunu"
+
+msgid "Student number"
+msgstr "Öğrenci numarası"
+
+msgid "Student workspace"
+msgstr "Öğrenci çalışma alanı"
+
+msgid "Student workspace / Competencies"
+msgstr "Öğrenci alanı / Yetkinlikler"
+
+msgid "Students below threshold"
+msgstr "Eşiğin altındaki öğrenciler"
+
+msgid "Students in scope"
+msgstr "Kapsamdaki öğrenciler"
+
+msgid ""
+"Supported labels include Course code, Course title, LO 1, Assessment and "
+"Mapping."
+msgstr ""
+"Desteklenen alan etiketleri Course code, Course title, LO 1, Assessment ve "
+"Mapping’i içerir."
+
+msgid "Swipe the table to see more assessments."
+msgstr "Diğer değerlendirmeleri görmek için tabloyu kaydır."
+
+msgid "Syllabus"
+msgstr "Ders izlencesi"
+
+msgid "Syllabus versions"
+msgstr "İzlence sürümleri"
+
+msgid "System Administration"
+msgstr "Sistem yönetimi"
+
+msgid "System administrator"
+msgstr "Sistem yöneticisi"
+
+msgid "Teaching workspace"
+msgstr "Öğretim alanı"
+
+msgid "Teaching workspace · Outcomia"
+msgstr "Öğretim alanı · Outcomia"
+
+msgid "Term"
+msgstr "Dönem"
+
+msgid "Text-based PDF"
+msgstr "Metin tabanlı PDF"
+
+msgid "The PDF has no extractable text. Scanned syllabi are unsupported."
+msgstr "PDF’de çıkarılabilir metin yok. Taranmış izlenceler desteklenmiyor."
+
+msgid "The grade file exceeds 2 MB."
+msgstr "Not dosyası 2 MB sınırını aşıyor."
+
+msgid "The matrix changed. Reload before editing."
+msgstr "Matris değişti. Düzenlemeden önce sayfayı yenileyin."
+
+msgid "The maximum is fixed once grades have been recorded."
+msgstr "Notlar kaydedildikten sonra üst sınır değiştirilemez."
+
+msgid "The page may have moved or may no longer be available."
+msgstr "Sayfa taşınmış veya kaldırılmış olabilir."
+
+msgid "The selected PDF could not be read."
+msgstr "Seçilen PDF okunamadı."
+
+msgid "Theme"
+msgstr "Tema"
+
+msgid "Theme: "
+msgstr "Tema: "
+
+msgid "There is insufficient published evidence for this insight."
+msgstr "Bu değerlendirme için yeterli yayımlanmış kanıt yok."
+
+msgid "This page may have moved or may be unavailable to your account."
+msgstr "Sayfa taşınmış olabilir veya hesabınızın erişimi olmayabilir."
+
+msgid "Threshold"
+msgstr "Eşik"
+
+msgid "Time"
+msgstr "Saat"
+
+msgid "Time Machine"
+msgstr "Zaman makinesi"
+
+msgid "Title"
+msgstr "Başlık"
+
+msgid "Too many sign-in attempts. Try again in 15 minutes."
+msgstr "Çok fazla giriş denemesi yapıldı. 15 dakika sonra tekrar dene."
+
+msgid "Total"
+msgstr "Toplam"
+
+msgid "Track achievement, cohort coverage and curriculum alignment."
+msgstr ""
+"Başarıyı, öğrenci gruplarının kapsamını ve müfredat uyumunu takip edin."
+
+msgid "Two-dimensional DNA score preview"
+msgstr "İki boyutlu DNA puanı önizlemesi"
+
+msgid "Type"
+msgstr "Tür"
+
+msgid "Unassigned"
+msgstr "Atanmamış"
+
+msgid "Unassigned offerings"
+msgstr "Atanmamış ders şubeleri"
+
+msgid "Unavailable"
+msgstr "Veri yok"
+
+msgid "Unpublish"
+msgstr "Yayımdan kaldır"
+
+msgid "Unpublished assessments"
+msgstr "Yayımlanmamış değerlendirmeler"
+
+msgid "Unsaved changes"
+msgstr "Kaydedilmemiş değişiklikler"
+
+msgid "Unsupported syllabus layout. Use the labeled sample format."
+msgstr "İzlence düzeni desteklenmiyor. Etiketli örnek biçimi kullanın."
+
+msgid "Upload grades"
+msgstr "Notları yükle"
+
+msgid "Use an unencrypted PDF with at most 30 pages."
+msgstr "Şifrelenmemiş, en fazla 30 sayfalık bir PDF kullanın."
+
+msgid "User"
+msgstr "Kullanıcı"
+
+msgid "User Management"
+msgstr "Kullanıcı yönetimi"
+
+msgid "User management"
+msgstr "Kullanıcı yönetimi"
+
+msgid "User saved."
+msgstr "Kullanıcı kaydedildi."
+
+msgid "Username"
+msgstr "Kullanıcı adı"
+
+msgid "Users"
+msgstr "Kullanıcılar"
+
+msgid "Version history"
+msgstr "Sürüm geçmişi"
+
+msgid "View achievement trends ↗"
+msgstr "Başarı eğilimlerini gör ↗"
+
+msgid "Visualization"
+msgstr "Görselleştirme"
+
+msgid "Weight"
+msgstr "Ağırlık"
+
+msgid "Weighted total"
+msgstr "Ağırlıklı toplam"
+
+msgid "Welcome back."
+msgstr "Tekrar hoş geldiniz."
+
+msgid "Welcome,"
+msgstr "Hoş geldiniz,"
+
+msgid "What-if analysis"
+msgstr "Senaryo analizi"
+
+msgid "Workspace"
+msgstr "Çalışma alanı"
+
+msgid "Yes,No"
+msgstr "Evet,Hayır"
+
+msgid "You cannot demote or deactivate your own account."
+msgstr ""
+"Kendi hesabınızın yetkisini düşüremez veya hesabınızı pasifleştiremezsiniz."
+
+msgid "Your Academic DNA"
+msgstr "Akademik DNA’nız"
+
+msgid "Your academic challenges"
+msgstr "Gelişime açık alanlarınız"
+
+msgid "Your account does not have access to this page."
+msgstr "Hesabınızın bu sayfaya erişim yetkisi yok."
+
+msgid "Your biggest improvement"
+msgstr "En büyük ilerlemeniz"
+
+msgid "Your complete semester overview"
+msgstr "Döneminizin genel özeti"
+
+msgid "Your semester in motion"
+msgstr "Döneminizin seyri"
+
+msgid "Your strongest competency"
+msgstr "En güçlü yetkinliğiniz"
+
+msgid "active accounts"
+msgstr "aktif hesap"
+
+msgid "active accounts) ·"
+msgstr "aktif hesap) ·"
+
+msgid "applicable weight."
+msgstr "uygulanabilir ağırlık."
+
+msgid "assessments without outcome mappings"
+msgstr "çıktıyla eşlenmemiş değerlendirme"
+
+msgid "assigned"
+msgstr "atandı"
+
+msgid "at"
+msgstr "zamanında"
+
+msgid "available offering"
+msgstr "kullanılabilir ders şubesi"
+
+msgid "available offerings"
+msgstr "kullanılabilir ders şubesi"
+
+msgid "contributing courses"
+msgstr "katkı sağlayan ders"
+
+msgid "department instructors ("
+msgstr "bölüm öğretim elemanı ("
+
+msgid "grade rows ·"
+msgstr "not satırı ·"
+
+msgid "gradebook"
+msgstr "not defteri"
+
+msgid "grades"
+msgstr "not"
+
+msgid "max ·"
+msgstr "üst sınır ·"
+
+msgid "measured outcomes"
+msgstr "ölçülen çıktı"
+
+msgid "measured outcomes below threshold"
+msgstr "eşik altında ölçülen çıktı"
+
+msgid "of"
+msgstr "/"
+
+msgid "offerings"
+msgstr "ders şubesi"
+
+msgid "offerings without learning outcomes"
+msgstr "öğrenme çıktısı olmayan şube"
+
+msgid "offerings without mappings."
+msgstr "eşleme bulunmayan şube."
+
+msgid "outcomes measured"
+msgstr "çıktı ölçüldü"
+
+msgid "outcomes with evidence"
+msgstr "kanıt bulunan çıktı"
+
+msgid "provisional"
+msgstr "geçici"
+
+msgid "published assessments graded."
+msgstr "yayımlanmış değerlendirme notlandırıldı."
+
+msgid "rejected grade import attempts recorded."
+msgstr "reddedilen not aktarımı kaydedildi."
+
+msgid "unassigned offerings"
+msgstr "atama yapılmamış ders şubesi"
+
+msgid "unavailable"
+msgstr "veri yok"
+
+msgid "· Archived"
+msgstr "· Arşivlendi"
+
+msgid "· Coverage"
+msgstr "· Kapsam"
+
+msgid "· Department overview"
+msgstr "· Bölüm özeti"
+
+msgid "· Low coverage"
+msgstr "· Düşük kapsam"
+
+msgid "· Section"
+msgstr "· Şube"
+
+msgid "· Uncovered"
+msgstr "· Kapsam dışı"
+
+msgid "· contribution level"
+msgstr "· katkı düzeyi"
+
+msgid "· mean below threshold"
+msgstr "· ortalama eşik altında"
+
+msgid "· normalized"
+msgstr "· normalize edilmiş"
+
+msgid "· score"
+msgstr "· puan"
+
+msgid "· weight"
+msgstr "· ağırlık"
+
+msgid "← Competency profile"
+msgstr "← Yetkinlik profili"
+
+msgid "← Course workspace"
+msgstr "← Ders çalışma alanı"
+
+msgid "Course engagement"
+msgstr "Ders etkinliği"
+
+msgid "Activity settings"
+msgstr "Etkinlik ayarları"
+
+msgid "Course results by outcome"
+msgstr "Çıktılara göre ders sonuçları"
+
+msgid ""
+"Mean published score of every course for each program outcome. Marked cells "
+"are below the outcome's threshold."
+msgstr ""
+"Her dersin yayımlanmış notlarından hesaplanan program çıktısı ortalamaları. "
+"İşaretli hücreler çıktının eşiğinin altındadır."
+
+msgid "Calculated live."
+msgstr "Anlık hesaplanır."
+
+msgid "Last refreshed"
+msgstr "Son güncelleme:"
+
+msgid "Not refreshed yet"
+msgstr "Henüz güncellenmedi"
+
+msgid "Refresh"
+msgstr "Güncelle"
+
+msgid "Course mean"
+msgstr "Ders ortalaması"
+
+msgid "Outcome mean"
+msgstr "Çıktı ortalaması"
+
+msgid "Scores below threshold"
+msgstr "Eşiğin altındaki puanlar"
+
+msgid "measured"
+msgstr "ölçüldü"
+
+msgid "below threshold"
+msgstr "eşiğin altında"
+
+msgid "No course offerings in this scope."
+msgstr "Bu kapsamda açılan ders yok."
+
+#, python-format
+msgid "Results refreshed in %(time)s ms."
+msgstr "Sonuçlar %(time)s ms içinde güncellendi."
+
+msgid ""
+"Upload the syllabus PDF. Learning outcomes and assessments are read from it,"
+" in English or Turkish, and nothing is saved until you confirm."
+msgstr ""
+"İzlence PDF'ini yükleyin. Öğrenme çıktıları ve değerlendirmeler Türkçe veya "
+"İngilizce izlenceden okunur; siz onaylamadan hiçbir şey kaydedilmez."
+
+msgid "Set up the course"
+msgstr "Dersi kur"
+
+#, python-format
+msgid ""
+"This syllabus (%(other_course)s) is for another course. You are setting up "
+"%(code)s."
+msgstr ""
+"Bu izlence (%(other_course)s) başka bir derse ait. Şu an %(code)s dersini "
+"kuruyorsunuz."
+
+msgid ""
+"Correct anything that was read wrong, clear the rows you do not want, then "
+"confirm. Existing records and weights of this course are not changed."
+msgstr ""
+"Yanlış okunanları düzeltin, istemediğiniz satırları boşaltın, sonra "
+"onaylayın. Bu dersin mevcut kayıtları ve ağırlıkları değişmez."
+
+msgid "Nothing was saved. Correct the marked fields."
+msgstr "Hiçbir şey kaydedilmedi. İşaretli alanları düzeltin."
+
+msgid "Assessments and how much each measures an outcome (%)"
+msgstr "Değerlendirmeler ve her birinin çıktıyı ölçme ağırlığı (%)"
+
+msgid ""
+"The suggested weight is the share of the course grade. Clear a cell when the"
+" assessment does not measure that outcome."
+msgstr ""
+"Önerilen ağırlık, değerlendirmenin ders notundaki payıdır. Değerlendirme o "
+"çıktıyı ölçmüyorsa hücreyi boşaltın."
+
+msgid "Share of course grade (%)"
+msgstr "Ders notundaki payı (%)"
+
+msgid "Labeled text of the PDF (advanced)"
+msgstr "PDF'in etiketli metni (ileri düzey)"
+
+msgid "This is listed twice."
+msgstr "Bu iki kez yazılmış."
+
+msgid "Describe this learning outcome."
+msgstr "Bu öğrenme çıktısını açıklayın."
+
+msgid "Add at least one learning outcome or assessment."
+msgstr "En az bir öğrenme çıktısı veya değerlendirme ekleyin."
+
+#, python-format
+msgid ""
+"Course set up: %(outcomes)s learning outcomes, %(assessments)s assessments "
+"and %(weights)s weights added. Next, link the learning outcomes to program "
+"outcomes with LO → PO."
+msgstr ""
+"Ders kuruldu: %(outcomes)s öğrenme çıktısı, %(assessments)s değerlendirme ve"
+" %(weights)s ağırlık eklendi. Sırada öğrenme çıktılarını LO → PO ile program"
+" çıktılarına bağlamak var."
+
+msgid ""
+"No learning outcomes or assessments were found. Lines such as \"LO 1: …\" "
+"and \"Midterm 40%\" are recognized."
+msgstr ""
+"Öğrenme çıktısı veya değerlendirme bulunamadı. \"LO 1: …\" ve \"Vize %40\" "
+"gibi satırlar tanınır."
+
+#, python-format
+msgid "%(n)s newer change"
+msgid_plural "%(n)s newer changes"
+msgstr[0] "%(n)s yeni değişiklik var"
+
+#, python-format
+msgid "Assessments and how much each measures an outcome (%%)"
+msgstr "Değerlendirmeler ve her birinin çıktıyı ölçme ağırlığı (%%)"
+
+#, python-format
+msgid "Share of course grade (%%)"
+msgstr "Ders notundaki payı (%%)"
+
+#, python-format
+msgid "Import %(assessment)s grades"
+msgstr "%(assessment)s notlarını içe aktar"

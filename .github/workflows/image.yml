@@ -1,0 +1,54 @@
+name: Build and validate image
+on:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish the validated image to GHCR
+        type: boolean
+        default: false
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Start Outcomia with PostgreSQL
+        env:
+          POSTGRES_PASSWORD: compose-smoke-test-password
+          SECRET_KEY: compose-smoke-test-key
+        run: |
+          docker compose config --quiet
+          docker compose up --build --detach --wait --wait-timeout 120
+          curl --fail --retry 20 --retry-delay 2 --retry-all-errors http://127.0.0.1:8000/accounts/login/
+          docker compose exec -T web python manage.py check --database default
+      - name: Show Compose logs
+        if: failure()
+        env:
+          POSTGRES_PASSWORD: compose-smoke-test-password
+          SECRET_KEY: compose-smoke-test-key
+        run: docker compose logs --no-color
+      - name: Remove CI containers
+        if: always()
+        env:
+          POSTGRES_PASSWORD: compose-smoke-test-password
+          SECRET_KEY: compose-smoke-test-key
+        run: docker compose down
+  publish:
+    if: github.event_name == 'workflow_dispatch' && inputs.publish
+    needs: validate
+    runs-on: ubuntu-latest
+    environment: production
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish image
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          echo "$TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          image="ghcr.io/${GITHUB_REPOSITORY,,}:$GITHUB_SHA"
+          docker build -t "$image" .
+          docker push "$image"
+

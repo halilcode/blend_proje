@@ -1,11 +1,3 @@
-{% extends "base.html" %}
-
-{% block title %}Erişim yok{% endblock %}
-
-{% block content %}
-<h1>Bu sayfaya erişim yetkin yok</h1>
-<div class="card">
-  <p>Bu ekran başka bir role ait. Yanlış hesapla girdiysen çıkış yapıp doğru hesapla tekrar gir.</p>
-  <p><a href="{% url 'home' %}" class="btn">Ana sayfaya dön</a></p>
-</div>
+{% extends 'base.html' %}{% load i18n %}{% block title %}{% translate "Access denied" %} · Outcomia{% endblock %}{% block content %}
+<section class="panel error-panel"><p class="eyebrow">403</p><h1>{% translate "Access denied" %}</h1><p class="muted">{% translate "Your account does not have access to this page." %}</p><a class="button" href="{% url 'dashboard' %}">{% translate "Back to dashboard" %}</a></section>
 {% endblock %}

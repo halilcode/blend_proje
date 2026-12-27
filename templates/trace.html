@@ -1,0 +1,6 @@
+{% load i18n %}<p><strong class="metric">{{ score.value|floatformat:1|default:_("Unavailable") }}</strong> · {{ score.numerator|floatformat:4 }} ÷ {{ score.denominator|floatformat:4 }} {% translate "· Coverage" %} {{ score.coverage|floatformat:2 }} {% if score.provisional %}<span class="pill provisional">{% translate "Provisional" %}</span>{% endif %}</p>
+{% if score.evidence %}
+<div class="scroll"><table><thead><tr><th>{% translate "Contribution" %}</th><th>{% translate "Score" %}</th><th>{% translate "Weight" %}</th></tr></thead><tbody>
+{% for row in score.evidence %}<tr><td>{% if row.source %}<details><summary>{{ row.label }}</summary>{% include 'trace.html' with score=row.source %}</details>{% else %}{{ row.label }}{% endif %}</td><td class="value">{{ row.value|floatformat:1|default:_("Unavailable") }}</td><td class="value">{{ row.weight }}</td></tr>{% endfor %}
+</tbody></table></div>
+{% else %}<p class="muted">{% translate "No applicable evidence." %}</p>{% endif %}

@@ -1,148 +1,97 @@
-{% load navigation %}<!doctype html>
-<html lang="tr">
+{% load static i18n %}
+{% get_current_language as LANGUAGE_CODE %}
+<!doctype html>
+<html lang="{{ LANGUAGE_CODE }}" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% block title %}Ana sayfa{% endblock %} · PO Takip Sistemi</title>
-  {# Shared styles. A screen adds its own rules in the extra_css block. #}
-  <style>
-    :root {
-      --primary: #2563eb;
-      --primary-hover: #1d4ed8;
-      --bg: #f8fafc;
-      --card-bg: #ffffff;
-      --border: #e2e8f0;
-      --text: #1e293b;
-      --text-muted: #64748b;
-      --error-bg: #fef2f2;
-      --error-border: #fecaca;
-      --error-text: #b91c1c;
-      --ok-bg: #f0fdf4;
-      --ok-border: #bbf7d0;
-      --ok-text: #166534;
-    }
-    *, *::before, *::after { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, sans-serif;
-      color: var(--text);
-      background-color: var(--bg);
-      line-height: 1.5;
-    }
-    .topbar { background: var(--card-bg); border-bottom: 1px solid var(--border); }
-    .topbar-inner {
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 0.5rem 1rem;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.25rem 1.25rem;
-    }
-    .brand { font-weight: 700; color: #0f172a; text-decoration: none; }
-    .topbar nav { display: flex; flex-wrap: wrap; gap: 0.25rem; flex: 1; }
-    .topbar nav a { padding: 0.5rem 0.75rem; border-radius: 8px; color: var(--text); text-decoration: none; }
-    .topbar nav a:hover { background: var(--bg); }
-    .topbar nav a[aria-current="page"] { background: #dbeafe; color: var(--primary-hover); font-weight: 600; }
-    .user { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.75rem; font-size: 0.9rem; margin-left: auto; }
-    .user form { margin: 0; }
-    main { max-width: 1080px; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
-    main.narrow { max-width: 420px; padding-top: 3rem; }
-    a:focus-visible, button:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
-    h1 { margin: 0 0 1rem; font-size: 1.6rem; line-height: 1.25; color: #0f172a; }
-    h2 { margin-top: 0; font-size: 1.25rem; color: #334155; }
-    .muted { color: var(--text-muted); }
-    .card {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.5rem;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
-      margin-bottom: 1.5rem;
-    }
-    .card > :first-child { margin-top: 0; }
-    .card > :last-child { margin-bottom: 0; }
-    .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 1rem; }
-    .tile { display: grid; gap: 0.35rem; align-content: start; margin: 0; color: inherit; text-decoration: none; }
-    .tile strong { font-size: 1.1rem; color: var(--primary-hover); }
-    .tile:hover { border-color: var(--primary); }
-
-    /* Tables: wrap wide ones in <div class="table-scroll"> */
-    .table-scroll { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
-    th, td { text-align: left; padding: .65rem; border-bottom: 1px solid var(--border); font-size: 0.9rem; }
-    th { font-weight: 600; color: var(--text-muted); }
-    td.score, th.score { text-align: right; font-variant-numeric: tabular-nums; width: 6rem; }
-    td.score { font-weight: 600; }
-
-    /* Forms and buttons */
-    label { display: block; font-weight: 600; font-size: 0.9rem; margin-bottom: 0.25rem; }
-    input:not([type="checkbox"], [type="radio"], [type="hidden"]), select, textarea {
-      width: 100%;
-      padding: 0.6rem 0.75rem;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      font: inherit;
-      margin-bottom: 1rem;
-      background: #fff;
-      color: var(--text);
-    }
-    input:focus, select:focus, textarea:focus { outline: 2px solid var(--primary); outline-offset: 1px; }
-    button, .btn {
-      display: inline-block;
-      padding: 0.5rem 1rem;
-      border: none;
-      border-radius: 8px;
-      background: #e2e8f0;
-      color: var(--text);
-      font: inherit;
-      font-weight: 600;
-      text-decoration: none;
-      cursor: pointer;
-    }
-    button:hover { background: #cbd5e1; }
-    .btn { background: var(--primary); color: #fff; }
-    .btn:hover { background: var(--primary-hover); }
-    .narrow .btn { width: 100%; }
-
-    /* django.contrib.messages and form errors */
-    .message, .errors {
-      padding: 0.75rem 1rem;
-      margin-bottom: 1rem;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      background: var(--card-bg);
-    }
-    .message.success { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-text); }
-    .message.error, .errors { background: var(--error-bg); border-color: var(--error-border); color: var(--error-text); }
-
-    @media (max-width: 640px) {
-      .card { padding: 1rem; }
-      .topbar nav { order: 3; flex-basis: 100%; margin-left: -0.75rem; }
-      .user > span .muted { display: none; }
-    }
-    {% block extra_css %}{% endblock %}
-  </style>
+  <title>{% block title %}{% translate "Outcomia · Academic workspace" %}{% endblock %}</title>
+  <link rel="icon" href="{% static 'brand/outcomia.svg' %}" type="image/svg+xml">
+  <script>try { const theme = localStorage.getItem("outcomia-theme"); if (["light","dark","obsidian","aurora"].includes(theme)) document.documentElement.dataset.theme = theme; } catch {}</script>
+  <link rel="stylesheet" href="{% static 'app.css' %}">
+  <link rel="stylesheet" href="{% static 'experience.css' %}">
+  <link rel="stylesheet" href="{% static 'workspace.css' %}">
+  {% if user.is_authenticated %}<link rel="stylesheet" href="{% static 'participants.css' %}">{% endif %}
+  <script src="{% url 'javascript-catalog' %}"></script>
+  <script defer src="{% static 'app.js' %}"></script>
+  <script defer src="{% static 'command-center.js' %}"></script>
+  {% if user.is_authenticated %}<script defer src="{% static 'participants.js' %}"></script>{% endif %}
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <a class="brand" href="{% url 'home' %}">PO Takip Sistemi</a>
-      {% if user.is_authenticated %}
-        {% role_menu as menu %}
-        <nav aria-label="Ana menü">
-          {% for item in menu %}<a href="{{ item.url }}"{% if item.current %} aria-current="page"{% endif %}>{{ item.label }}</a>{% endfor %}
-        </nav>
-        <div class="user">
-          <span><strong>{{ user }}</strong> <span class="muted">({{ user.get_role_display }})</span></span>
-          <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button type="submit">Çıkış</button></form>
-        </div>
+{% if user.is_authenticated %}<div hidden data-presence="{% url 'activity-heartbeat' %}"{% if offering.pk and not skip_course_tracking %} data-offering="{{ offering.pk }}"{% endif %}>{% csrf_token %}</div>{% endif %}
+<a class="skip" href="#main">{% translate "Skip to content" %}</a>
+{% block layout %}
+<div class="shell">
+  <aside id="navigation">
+    <a class="brand" href="/"><img src="{% static 'brand/outcomia.svg' %}" alt="" width="34" height="34">Outcomia</a>
+    <p class="nav-caption">{% translate "Academic workspace" %}</p>
+    <nav aria-label="{% translate "Workspace" %}">
+      <a href="/" {% if request.resolver_match.url_name == 'dashboard' %}aria-current="page"{% endif %}><span class="nav-icon" aria-hidden="true">⌂</span>{% translate "Overview" %}</a>
+      {% if user.role == 'student' and not user.is_superuser %}
+      <a href="{% url 'my-courses' %}">{% translate "My Courses" %}</a><a href="{% url 'my-grades' %}">{% translate "My Grades" %}</a><a href="/#program-outcomes">{% translate "Program Outcomes" %}</a><a href="/#semester-history">{% translate "Semester History" %}</a>
+      <a href="{% url 'observatory' %}" {% if request.resolver_match.url_name == 'observatory' %}aria-current="page"{% endif %}><span class="nav-icon" aria-hidden="true">◎</span>{% translate "Observatory" %}</a>
+      <a href="{% url 'simulate' %}" {% if request.resolver_match.url_name == 'simulate' %}aria-current="page"{% endif %}><span class="nav-icon" aria-hidden="true">≋</span>{% translate "Grade simulator" %}</a>
+      <a href="{% url 'personal-report' %}"><span class="nav-icon" aria-hidden="true">↓</span>{% translate "Performance report" %}</a>
       {% endif %}
-    </div>
-  </header>
-  <main class="{% block main_class %}{% endblock %}">
-    {% for message in messages %}<div class="message {{ message.tags }}" role="status">{{ message }}</div>{% endfor %}
-    {% block content %}{% endblock %}
-  </main>
+      {% if user.role == 'head' %}
+      <a href="{% url 'analytics' %}" {% if request.resolver_match.url_name == 'analytics' %}aria-current="page"{% endif %}><span class="nav-icon" aria-hidden="true">◫</span>{% translate "Department analytics" %}</a>
+      <a href="{% url 'outcome-results' %}" {% if request.resolver_match.url_name == 'outcome-results' %}aria-current="page"{% endif %}>{% translate "Course results by outcome" %}</a>
+      <a href="{% url 'department-grades' %}">{% translate "Grade Viewer" %}</a>
+      {% if user.department_id %}<a href="{% url 'contribution-matrix' user.department_id %}">{% translate "Contribution Matrix" %}</a>{% endif %}
+      <a href="{% url 'department-engagement' %}">{% translate "Course engagement" %}</a>
+      <div class="nav-caption">{% translate "Curriculum" %}</div>
+      <a href="{% url 'department-settings' 'course' %}">{% translate "Courses" %}</a>
+      <a href="{% url 'department-settings' 'offering' %}">{% translate "Offerings" %}</a>
+      <a href="{% url 'department-settings' 'enrollment' %}">{% translate "Enrollments" %}</a>
+      <a href="{% url 'department-settings' 'outcome' %}">{% translate "Program outcomes" %}</a>
+      {% endif %}
+      {% if user.role == 'instructor' and not user.is_superuser %}<a href="/#assigned-offerings">{% translate "My Courses" %}</a>{% endif %}
+      {% if user.role == 'admin' or user.is_superuser %}
+      <a href="{% url 'manage-users' %}">{% translate "User Management" %}</a>
+      <a href="{% url 'manage-registry' 'departments' %}">{% translate "Departments" %}</a>
+      <a href="{% url 'manage-registry' 'courses' %}">{% translate "Courses" %}</a>
+      <a href="{% url 'manage-registry' 'terms' %}">{% translate "Academic Terms" %}</a>
+      <a href="{% url 'manage-registry' 'offerings' %}">{% translate "Course Offerings" %}</a>
+      <a href="{% url 'manage-registry' 'outcomes' %}">{% translate "Program Outcomes" %}</a>
+      <a href="{% url 'manage-associations' 'instructors' %}">{% translate "Instructor Assignments" %}</a>
+      <a href="{% url 'manage-associations' 'enrollments' %}">{% translate "Student Enrollments" %}</a>
+      <a href="{% url 'admin-grades' %}">{% translate "Grade Management" %}</a>
+      <a href="{% url 'import-history' %}">{% translate "Import Management" %}</a>
+      <a href="{% url 'audit-history' %}">{% translate "Audit Logs" %}</a>
+      <a href="{% url 'activity-administration' %}">{% translate "Activity settings" %}</a>
+      {% endif %}
+      {% if user.is_superuser and user.is_staff %}<a href="/admin/"><span class="nav-icon" aria-hidden="true">⚙</span>{% translate "Administration" %}</a>{% endif %}
+      {% if user.is_authenticated %}<a href="{% url 'account-profile' %}">{% translate "Profile &amp; Settings" %}</a>{% endif %}
+    </nav>
+    {% if user.department %}<div class="institution"><span class="institution-mark">ACU</span><div><strong>{% translate "Acıbadem University" %}</strong><small>{{ user.department }}</small></div></div>{% endif %}
+  </aside>
+  <button class="nav-scrim" type="button" aria-label="{% translate "Close navigation" %}" hidden></button>
+  <div class="workspace">
+    <header class="topbar">
+      <button id="menu" class="icon-button" type="button" aria-controls="navigation" aria-label="{% translate "Menu" %}"><span aria-hidden="true" class="menu-glyph">☰</span></button>
+      <div class="breadcrumb"><a href="/">{% translate "Workspace" %}</a><span aria-hidden="true">/</span><span id="page-crumb">{{ request.resolver_match.url_name|default:_("Overview")|capfirst }}</span></div>
+      <div class="top-actions">
+        {% block topbar_actions %}{% endblock %}
+        {% if user.is_authenticated %}<button id="command-open" class="icon-button" type="button" aria-label="{% translate "Open Command Center" %}" title="{% translate "Search commands (Ctrl or Cmd + K)" %}">⌕</button>{% endif %}
+        <button id="theme" class="icon-button theme-button" type="button" aria-label="{% translate "Theme" %}" title="{% translate "Cycle themes" %}"><span aria-hidden="true">◐</span></button>
+        {% if user.is_authenticated %}
+        <details class="profile-menu"><summary aria-label="{% translate "Account menu" %}" title="{% translate "Account menu" %}"><span class="avatar">{{ user.first_name|default:user.username|slice:":1"|upper }}</span><span class="profile-name">{{ user.get_full_name|default:user.username }}</span></summary>
+        <div class="profile-pop"><strong>{{ user.get_full_name|default:user.username }}</strong><small>{{ user.get_role_display }}</small>{% include "language_switch.html" %}<form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="secondary">{% translate "Sign out" %}</button></form></div></details>
+        {% endif %}
+      </div>
+    </header>
+    <main id="main" tabindex="-1">
+      {% for message in messages %}<p class="notice" role="status">{{ message }}</p>{% endfor %}
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+</div>
+{% endblock %}
+{% if user.is_authenticated %}
+<dialog id="command-center" class="command-dialog" aria-label="{% translate "Command Center" %}" data-course-url="{% url 'command-courses' %}" {% if user.role == 'student' and not user.is_superuser %}data-observatory="{% url 'observatory' %}"{% endif %}>
+  <div class="command-head"><input id="command-input" type="search" role="combobox" aria-label="{% translate "Search commands or courses" %}" aria-autocomplete="list" aria-expanded="true" aria-controls="command-results" placeholder="{% translate "Search commands or courses" %}"><button type="button" data-close class="secondary">{% translate "Close" %}</button></div>
+  <ul id="command-results" class="command-results" role="listbox" aria-label="{% translate "Matching actions" %}"></ul><p class="muted" id="command-status" aria-live="polite"></p>
+</dialog>
+{% endif %}
 </body>
 </html>

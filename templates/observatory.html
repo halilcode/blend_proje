@@ -1,0 +1,56 @@
+{% extends 'base.html' %}{% load i18n %}
+{% load static %}
+{% block title %}{% translate "Academic Observatory · Outcomia" %}{% endblock %}
+{% block content %}
+<div id="observatory" class="observatory">
+  <section class="obs-intro">
+    <div><p class="eyebrow">{% translate "Student workspace / Competencies" %}</p><h1>{% translate "Academic Observatory" %}</h1><p class="muted">{% translate "Explore your measured outcomes and the coursework behind them." %}</p></div>
+    <div class="actions"><button class="secondary" id="profile-card-open">{% translate "Profile card" %}</button><button id="wrapped-open">{% translate "Academic Wrapped" %} <span aria-hidden="true">↗</span></button></div>
+  </section>
+  <section class="obs-console" id="globe">
+    <div class="obs-stage">
+      <div class="obs-stage-header"><div class="obs-switch" role="group" aria-label="{% translate "Visualization" %}">
+        <button data-mode="globe" aria-pressed="true">{% translate "Academic Globe" %}</button><button data-mode="dna" aria-pressed="false" id="dna">{% translate "Academic DNA" %}</button>
+      </div><button id="obs-export" class="secondary" disabled>{% translate "Export PNG" %}</button></div>
+      <div id="obs-viewport" class="obs-viewport" aria-label="{% translate "Interactive competency model" %}">
+        <div id="obs-fallback" class="obs-fallback" aria-label="{% translate "Outcome visualization fallback" %}"></div><div id="obs-tooltip" class="obs-tooltip" hidden></div>
+      </div>
+      <div class="obs-stage-footer"><span id="obs-status" role="status">{% translate "Loading 3D visualization…" %}</span><button id="obs-reset-view" class="secondary" hidden>{% translate "Reset view" %}</button></div>
+    </div>
+    <aside class="obs-inspector" aria-label="{% translate "Competency inspector" %}">
+      <p class="eyebrow" >{% translate "Scope" %} · <span id="obs-period"></span></p><h2 id="obs-inspector-title">{% translate "Program outcomes" %}</h2>
+      <div id="obs-inspector-summary" aria-live="polite"></div>
+      <div id="obs-nodes" class="obs-nodes" aria-label="{% translate "Select an outcome" %}"></div>
+      <div id="obs-evidence"></div>
+    </aside>
+  </section>
+  <section class="panel obs-timeline" id="time-machine">
+    <div class="section-head"><div><h2>{% translate "Time Machine" %}</h2><small>{% translate "Semester snapshots from your published grades" %}</small></div><label><input type="checkbox" id="obs-compare"> {% translate "Compare with previous semester" %}</label></div>
+    <div class="obs-controls">
+      <button class="secondary" id="obs-prev" aria-label="{% translate "Previous semester" %}">←</button><input id="obs-scrub" type="range" min="0" step="1" aria-label="{% translate "Scrub semesters" %}"><button class="secondary" id="obs-next" aria-label="{% translate "Next semester" %}">→</button>
+      <button class="secondary" id="obs-play">{% translate "Play journey" %}</button><button class="secondary" id="obs-current">{% translate "Current semester" %}</button>
+    </div>
+    <ol class="obs-terms" id="obs-terms"></ol>
+  </section>
+  <div class="dashboard-grid obs-data">
+    <section class="panel"><div class="section-head"><h2>{% translate "Outcome radar" %}</h2><div class="legend"><span>{% translate "Selected term" %}</span><span class="projected" id="obs-compare-legend" hidden>{% translate "Previous term" %}</span></div></div><div class="radarsurface" id="obs-radar"></div></section>
+    <section class="panel"><h2>{% translate "Semester outcomes" %}</h2><div class="scroll"><table><thead><tr><th>{% translate "Outcome" %}</th><th>{% translate "Score" %}</th><th id="obs-delta-head" hidden>{% translate "Change" %}</th></tr></thead><tbody id="obs-table"></tbody></table></div></section>
+  </div>
+  <dialog id="obs-wrapped" class="wrapped-dialog" aria-labelledby="wrapped-title">
+    <div class="wrapped-top"><span>{% translate "Outcomia / Academic Wrapped" %}</span><button class="secondary" data-close>{% translate "Exit" %}</button></div><progress id="wrapped-progress" max="7" value="1" aria-label="{% translate "Recap progress" %}"></progress>
+    <div class="wrapped-content"><p class="eyebrow" id="wrapped-period"></p><h2 id="wrapped-title"></h2><div id="wrapped-body"></div></div>
+    <div class="wrapped-controls"><button class="secondary" id="wrapped-back">{% translate "Previous" %}</button><button class="secondary" id="wrapped-skip">{% translate "Skip to overview" %}</button><button id="wrapped-next">{% translate "Next" %}</button><button id="wrapped-export" class="secondary" hidden>{% translate "Export summary" %}</button></div>
+  </dialog>
+  <dialog id="obs-card" class="card-dialog" aria-labelledby="profile-card-title">
+    <div class="section-head"><h2 id="profile-card-title">{% translate "Outcomia profile card" %}</h2><button class="secondary" data-close>{% translate "Close" %}</button></div>
+    <div class="digital-card" id="digital-card">
+      <div id="card-front"><img src="{% static 'brand/outcomia.svg' %}" width="38" height="38" alt="Outcomia"><p>{% translate "Outcomia profile card" %}</p><strong>{{ user.get_full_name|default:user.username }}</strong><small>{{ user.student_number }} · {{ user.department }}</small><div id="card-dna"></div></div>
+      <div id="card-back" hidden><p>{% translate "Competency summary" %}</p><div id="card-stats"></div></div>
+    </div>
+    <p class="muted">{% translate "Personal dashboard card. Not an official university credential." %}</p><button id="card-flip">{% translate "Flip card" %}</button>
+  </dialog>
+  {{ snapshots|json_script:"observatory-data" }}
+</div>
+<script type="module" src="{% static 'observatory.js' %}"></script>
+{% endblock %}
+

@@ -1,182 +1,55 @@
 from django.contrib import admin
+from django.contrib.auth.admin import UserAdmin
+from django.contrib.auth.views import redirect_to_login
+from django.core.exceptions import PermissionDenied
+from django.shortcuts import redirect
+from django.urls import reverse
 
-from accounts.permissions import (
-    ROLE_INSTRUCTOR,
-    RoleScopedAdminMixin,
-    RoleScopedInlineMixin,
-)
-from .models import (
-    Course,
-    CourseContribution,
-    CourseOffering,
-    Department,
-    LearningOutcome,
-    LearningOutcomeMapping,
-    ProgramOutcome,
-)
+from . import models
+from .policies import is_admin
 
 
-class ProgramOutcomeInline(RoleScopedInlineMixin, admin.TabularInline):
-    model = ProgramOutcome
-    extra = 0
-    dept_head_can_add = True
-    dept_head_can_change = True
-    dept_head_can_delete = True
-    instructor_can_add = False
-    instructor_can_change = False
-    instructor_can_delete = False
+def authorized_maintenance(request):
+    return is_admin(request.user) and request.user.is_staff and request.user.is_superuser
 
 
-@admin.register(Department)
-class DepartmentAdmin(RoleScopedAdminMixin, admin.ModelAdmin):
-    list_display = ("code", "name", "head")
-    search_fields = ("code", "name")
-    inlines = [ProgramOutcomeInline]
-
-    dept_field = "id"
-    dept_head_can_view = True
-    dept_head_can_add = False
-    dept_head_can_change = False
-    dept_head_can_delete = False
-    instructor_can_view = False
+def maintenance_login(request):
+    if not request.user.is_authenticated:
+        return redirect_to_login(request.get_full_path(), reverse("login"))
+    if not authorized_maintenance(request):
+        raise PermissionDenied
+    return redirect("admin:index")
 
 
-@admin.register(ProgramOutcome)
-class ProgramOutcomeAdmin(RoleScopedAdminMixin, admin.ModelAdmin):
-    list_display = ("code", "short_name", "department")
-    list_filter = (("department", admin.RelatedOnlyFieldListFilter),)
-    search_fields = ("short_name", "description")
-
-    dept_field = "department"
-    dept_head_can_view = True
-    dept_head_can_add = True
-    dept_head_can_change = True
-    dept_head_can_delete = True
-    instructor_can_view = True
-    instructor_can_add = False
-    instructor_can_change = False
-    instructor_can_delete = False
-
-    def get_queryset(self, request):
-        qs = super().get_queryset(request)
-        user = request.user
-        if user.is_authenticated and user.role == ROLE_INSTRUCTOR:
-            if user.department_id:
-                return qs.filter(department=user.department)
-            return qs.filter(courses__offerings__instructors=user).distinct()
-        return qs
-
-    def has_view_permission(self, request, obj=None):
-        user = request.user
-        if user.is_authenticated and user.role == ROLE_INSTRUCTOR:
-            if obj is not None and user.department_id:
-                return obj.department_id == user.department_id
-            return True
-        return super().has_view_permission(request, obj)
+admin.site.has_permission = authorized_maintenance
+admin.site.login = maintenance_login
 
 
-class LearningOutcomeInline(RoleScopedInlineMixin, admin.TabularInline):
-    model = LearningOutcome
-    extra = 0
-    dept_head_can_add = False
-    dept_head_can_change = False
-    dept_head_can_delete = False
-    instructor_can_add = True
-    instructor_can_change = True
-    instructor_can_delete = True
+class ReadOnlyMaintenance(admin.ModelAdmin):
+    def has_add_permission(self, request):
+        return False
+
+    def has_change_permission(self, request, obj=None):
+        return False
+
+    def has_delete_permission(self, request, obj=None):
+        return False
 
 
-class CourseContributionInline(RoleScopedInlineMixin, admin.TabularInline):
-    model = CourseContribution
-    extra = 0
-    dept_head_can_add = True
-    dept_head_can_change = True
-    dept_head_can_delete = True
-    instructor_can_add = False
-    instructor_can_change = False
-    instructor_can_delete = False
+@admin.register(models.User)
+class AccountAdmin(ReadOnlyMaintenance, UserAdmin):
+    fieldsets = UserAdmin.fieldsets + (
+        ("Academic profile", {"fields": ["role", "department", "student_number", "cohort"]}),
+    )
 
 
-@admin.register(Course)
-class CourseAdmin(RoleScopedAdminMixin, admin.ModelAdmin):
-    list_display = ("code", "name", "department", "credits", "ects")
-    list_filter = (("department", admin.RelatedOnlyFieldListFilter),)
-    search_fields = ("code", "name")
-    inlines = [LearningOutcomeInline, CourseContributionInline]
+for model in (
+    models.Department, models.Course, models.Term, models.Offering, models.Enrollment,
+    models.ProgramOutcome, models.LearningOutcome, models.Assessment, models.Grade,
+    models.AssessmentWeight, models.OutcomeWeight, models.CourseWeight,
+):
+    admin.site.register(model, ReadOnlyMaintenance)
 
-    dept_field = "department"
-    instructor_field = "offerings__instructors"
-    dept_head_can_view = True
-    dept_head_can_add = True
-    dept_head_can_change = True
-    dept_head_can_delete = True
-    instructor_can_view = True
-    instructor_can_add = False
-    instructor_can_change = False
-    instructor_can_delete = False
-
-
-@admin.register(CourseContribution)
-class CourseContributionAdmin(RoleScopedAdminMixin, admin.ModelAdmin):
-    list_display = ("course", "program_outcome", "level")
-    list_filter = (("course__department", admin.RelatedOnlyFieldListFilter), "level")
-    search_fields = ("course__code", "course__name", "program_outcome__short_name")
-
-    dept_field = "course__department"
-    instructor_field = None
-    dept_head_can_view = True
-    dept_head_can_add = True
-    dept_head_can_change = True
-    dept_head_can_delete = True
-    instructor_can_view = False
-    instructor_can_add = False
-    instructor_can_change = False
-    instructor_can_delete = False
-
-
-class LearningOutcomeMappingInline(RoleScopedInlineMixin, admin.TabularInline):
-    model = LearningOutcomeMapping
-    extra = 0
-    dept_head_can_add = False
-    dept_head_can_change = False
-    dept_head_can_delete = False
-    instructor_can_add = True
-    instructor_can_change = True
-    instructor_can_delete = True
-
-
-@admin.register(LearningOutcome)
-class LearningOutcomeAdmin(RoleScopedAdminMixin, admin.ModelAdmin):
-    list_display = ("__str__", "course", "description")
-    list_filter = (("course", admin.RelatedOnlyFieldListFilter),)
-    inlines = [LearningOutcomeMappingInline]
-
-    dept_field = "course__department"
-    instructor_field = "course__offerings__instructors"
-    dept_head_can_view = True
-    dept_head_can_add = False
-    dept_head_can_change = False
-    dept_head_can_delete = False
-    instructor_can_view = True
-    instructor_can_add = True
-    instructor_can_change = True
-    instructor_can_delete = True
-
-
-@admin.register(CourseOffering)
-class CourseOfferingAdmin(RoleScopedAdminMixin, admin.ModelAdmin):
-    list_display = ("course", "year", "semester", "section")
-    list_filter = ("year", "semester", ("course__department", admin.RelatedOnlyFieldListFilter))
-    search_fields = ("course__code", "course__name")
-    filter_horizontal = ("instructors",)
-
-    dept_field = "course__department"
-    instructor_field = "instructors"
-    dept_head_can_view = True
-    dept_head_can_add = False
-    dept_head_can_change = False
-    dept_head_can_delete = False
-    instructor_can_view = True
-    instructor_can_add = False
-    instructor_can_change = False
-    instructor_can_delete = False
+for model in tuple(admin.site._registry):
+    if model._meta.label_lower == "auth.group":
+        admin.site.unregister(model)

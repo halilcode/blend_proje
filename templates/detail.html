@@ -1,0 +1,15 @@
+{% extends 'base.html' %}{% load i18n %}
+{% block title %}{{ po }} · Outcomia{% endblock %}
+{% block content %}
+<a class="backlink" href="/{% if term %}?term={{ term }}{% endif %}">{% translate "← Competency profile" %}</a>
+<div class="heading explorer-heading"><div><p class="eyebrow">{% translate "Outcome explorer" %}</p><h1>{{ po }}</h1><p class="muted">{{ po.description }}</p></div><div class="score-callout"><strong class="metric">{% if score.value is not None %}{{ score.value|floatformat:1 }}{% else %}—{% endif %}</strong><small>{% translate "Final score / 100" %}</small></div></div>
+<section class="panel">
+  <div class="section-head"><h2>{% translate "Evidence flow" %}</h2><small>{% translate "Line thickness indicates weight within each relationship level." %}</small></div>
+  {% if flow.links %}
+  <div class="flow-wrap"><div data-flow="outcome-flow" aria-label="{% translate "Interactive evidence flow" %}"></div></div>
+  <div id="flow-selection" class="flow-selection" aria-live="polite">{% translate "Select a node to inspect its calculation." %}</div>
+  {{ flow|json_script:"outcome-flow" }}
+  {% else %}<p class="muted">{% translate "No contributing assessments are available." %}</p>{% endif %}
+</section>
+<section class="panel evidence-table"><h2>{% translate "Calculation and contributions" %}</h2>{% include 'trace.html' %}</section>
+{% endblock %}

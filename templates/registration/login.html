@@ -1,33 +1,28 @@
-{% extends "base.html" %}
-
-{% block title %}Giriş{% endblock %}
-{% block main_class %}narrow{% endblock %}
-
-{% block content %}
-<h1>Giriş yap</h1>
-<p class="muted">Öğrenci, öğretim üyesi ve bölüm başkanı girişi</p>
-
-<div class="card">
-  {% if form.errors %}
-    <div class="errors" role="alert">
-      {% for error in form.non_field_errors %}{{ error }}{% empty %}Kullanıcı adı veya parola hatalı.{% endfor %}
-    </div>
-  {% endif %}
-
-  <form method="post" action="{% url 'login' %}">
-    {% csrf_token %}
-    <label for="{{ form.username.id_for_label }}">Kullanıcı adı</label>
-    <input type="text" name="{{ form.username.html_name }}" id="{{ form.username.id_for_label }}"
-           value="{{ form.username.value|default_if_none:'' }}" autocomplete="username" autofocus required>
-
-    <label for="{{ form.password.id_for_label }}">Parola</label>
-    <input type="password" name="{{ form.password.html_name }}" id="{{ form.password.id_for_label }}"
-           autocomplete="current-password" required>
-
-    <input type="hidden" name="next" value="{{ next }}">
-    <button type="submit" class="btn">Giriş yap</button>
-  </form>
+{% extends 'base.html' %}{% load i18n %}
+{% load static %}
+{% block title %}{% translate "Sign in" %} · Outcomia{% endblock %}
+{% block layout %}
+{% for message in messages %}<p class="notice login-notice" role="alert">{{ message }}</p>{% endfor %}
+<div class="login-page">
+  <div class="login-art" aria-hidden="true"><img src="{% static 'brand/glass-book.png' %}" alt="" fetchpriority="high"><span></span></div>
+  <header class="login-top"><a class="brand" href="{% url 'login' %}"><img src="{% static 'brand/outcomia.svg' %}" alt="" width="40" height="40">Outcomia</a></header>
+  <main id="main" class="login-content">
+    <p class="login-kicker"><span aria-hidden="true"></span> {% translate "Academic outcomes portal" %}</p>
+    <h1>{% translate "Welcome back." %}</h1>
+    <p class="login-copy">{% translate "Sign in to see how your work contributes to program outcomes." %}</p>
+    <form method="post" class="login-form">
+      {% csrf_token %}
+      {{ form.non_field_errors }}
+      <div class="form-field"><label for="{{ form.username.id_for_label }}">{% translate "Username" %}</label>{{ form.username }}{{ form.username.errors }}</div>
+      <div class="form-field"><label for="{{ form.password.id_for_label }}">{% translate "Password" %}</label><div class="password-wrap">{{ form.password }}<button type="button" id="password-toggle" aria-controls="{{ form.password.id_for_label }}" aria-pressed="false">{% translate "Show" %}</button></div>{{ form.password.errors }}</div>
+      {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+      <button class="button login-submit">{% translate "Sign in" %} <span aria-hidden="true">→</span></button>
+    </form>
+    {% if demo_roles %}<details class="demo-chooser"><summary>{% translate "Explore demo accounts" %}</summary>
+    {% for label,names in demo_roles %}<div><strong>{{ label }}</strong>{% for name in names %} <button class="secondary" type="button" data-demo-user="{{ name }}">{{ name }}</button>{% endfor %}</div>{% endfor %}
+    </details>{% endif %}
+  </main>
+  <footer class="login-footer"><strong>{% translate "Acıbadem University" %}</strong><span>{% translate "Department of Computer Engineering" %}</span></footer>
 </div>
-
-<a class="muted" href="{% url 'home' %}">← Ana sayfa</a>
+<div class="login-language">{% include "language_switch.html" %}</div>
 {% endblock %}

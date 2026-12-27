@@ -1,30 +1,23 @@
-# PO Takip Sistemi
+# Outcomia
 
-[![CI](https://github.com/halilcode/blend_proje/actions/workflows/ci.yml/badge.svg)](https://github.com/halilcode/blend_proje/actions/workflows/ci.yml)
+Outcomia is a Django workspace for tracking learning and program outcomes in the CSE 311 and CSE 321 team-project context. It connects assessment grades to learning outcomes, course contributions and program outcomes. Students can inspect the evidence behind results, simulate grades and explore Academic Observatory. Instructors manage assigned courses and assessments. Department heads review their curriculum and accreditation evidence. Administrators manage accounts, assignments, imports, and activity policy.
 
-Öğrencilerin **Program Çıktısı (PO)** puanlarını yöneten web tabanlı sistem.
-CSE 311 & CSE 321 takım projesi (Güz 2026). Pilot müşteri: Acıbadem CSE.
+## Features
 
-Puanlar şu sırayla akar: **Not → Öğrenme Çıktısı (LO) → Program Çıktısı (PO)**.
-Her adımda kullanılan formül:
+- Four role-based workspaces, personalized greetings, and a session-scoped activity drawer.
+- Academic Globe, Academic DNA, Time Machine, Academic Wrapped, and grade simulation.
+- Version-aware gradebook, CSV and XLSX imports (including Turkish Excel files), outcome mappings and contributions.
+- Course setup from a syllabus PDF in English or Turkish: learning outcomes, assessments and suggested weights.
+- Course × outcome results from a PostgreSQL materialized view, with visible data age.
+- Course participants, privacy-aware presence and department engagement reporting.
+- PDF reports, audit history, read-only versioned JSON API and optional grade notifications.
+- Local fonts, artwork and Three.js modules with responsive light and dark themes.
 
-```
-puan = Σ(ağırlık × puan) ÷ Σ ağırlıklar
-```
+## Architecture
 
-Ayrıntılar ve ER diyagramı için: [docs/data-model.md](docs/data-model.md) · Canlı demo akışı: [docs/demo.md](docs/demo.md)
+Python 3.12+ and Django 6 serve the HTML templates and local JavaScript. PostgreSQL backs production and SQLite is available for local development. Django authentication and course policies scope every role's records. Enrollment links students to term-specific offerings. Assessments and grades feed weighted learning and program outcomes. Audit events, dashboard visits, notification read markers and course activity use separate models. Gunicorn serves the WSGI app and WhiteNoise serves the collected static assets.
 
-## Kurulum
-
-Python 3.12+ gerekir.
-
-```bash
-python -m venv .venv
-```
-
-```bash
-source .venv/bin/activate        # Windows: .venv\Scripts\activate
-```
+## Setup
 
 ```bash
 pip install -r requirements.txt
@@ -35,76 +28,38 @@ python manage.py migrate
 ```
 
 ```bash
-python manage.py seed_demo       # örnek veri (11 PO, CSE 311 örneği, demo kullanıcılar)
+python manage.py seed_role_demo
 ```
 
 ```bash
 python manage.py runserver
 ```
 
-Sonra http://127.0.0.1:8000 adresini aç.
+Local demo accounts (password `outcomia-demo-2026`): students `elif`, `can`, `deniz`, `mert`; instructors `hoca`, `hoca2`; department head `bolum_baskani`; administrator `admin`. Details, PostgreSQL and the setup scripts are in [KURULUM.md](KURULUM.md).
 
-Demo kullanıcıların hepsinin şifresi `demo12345`:
+## Testing and deployment
 
-| Kullanıcı | Rol |
+Install `requirements-dev.txt` and run `python manage.py test` or `python -m pytest`. The PostgreSQL suite also covers concurrent grade updates. Browser tests in `e2e/` need a running seeded application, a supported Playwright browser, `OUTCOMIA_URL` and the corresponding local `OUTCOMIA_DEMO_PASSWORD`. Run `python -m pytest e2e/browser.py e2e/workspace.py e2e/participants.py` to exercise the browser flows.
+
+[DEPLOYMENT.md](DEPLOYMENT.md) covers GitHub and Render, including the supplied [Blueprint](render.yaml), production environment variables, migrations and health check. See the [transfer checklist](TRANSFER-CHECKLIST.md) for the handoff steps.
+
+## Development process
+
+- **Backlog:** GitHub Issues as user stories with acceptance criteria, on the *Blend Sprint Board* (Backlog, To Do, Doing, Done). Each sprint is a milestone.
+- **Estimates:** Planning Poker with 1, 3, 5, 8 and 13. A 13-point story is split before it enters a sprint.
+- **Branches:** `main` is the deployed version, `develop` collects finished work, and every story gets its own `feature/…` or `docs/…` branch from `develop`. `release/1.0` takes bug fixes only.
+- **Pull requests:** `main` and `develop` are protected. A pull request needs green CI and one approval, and is merged with a merge commit so that every author stays visible.
+- **Done** means: acceptance criteria met, tests written, CI green, pull request approved and merged.
+
+## Project layout
+
+| Path | Purpose |
 |---|---|
-| `admin` | Sistem yöneticisi (yönetim paneli) |
-| `bolum_baskani` | Bölüm başkanı (bölümün tüm dersleri) |
-| `hoca`, `hoca2` | Öğretim üyesi (yalnızca kendi dersleri) |
-| `elif`, `can`, `deniz`, `mert` | Öğrenci (ana sayfada kendi PO profilini görür) |
+| `academics/` | Domain models, scoring, authorization, views, API, management commands, and tests |
+| `config/` | Django configuration and URL routing |
+| `templates/` | Server-rendered interface |
+| `static/` | Original assets, styles, fonts and JavaScript |
+| `locale/` | Translation catalogs |
+| `docs/` | Architecture, academic requirements, and feature notes |
+| `e2e/` · `samples/` | Browser checks and synthetic import fixtures |
 
-## Testler
-
-```bash
-python manage.py test
-```
-
-## Geliştirme süreci
-
-**Branching modeli: Git Flow'un sade hâli.** Ara sunuma kadar GitHub Flow (yalnızca `main`) kullandık. Final sprintinde dört kişi aynı anda çalıştığı ve `main` canlı siteye gittiği için `develop` dalını ekledik.
-
-| Dal | Ne için | Nereden açılır | Nereye birleşir |
-|---|---|---|---|
-| `main` | Yayındaki kararlı sürüm; yayın yalnızca buradan yapılır | | |
-| `develop` | Biten işlerin birleştiği ortak dal | `main` | `main` (her günün sonunda) |
-| `feature/…`, `docs/…` | Tek bir iş (bir user story) | `develop` | `develop` |
-| `release/1.0` | Yayın öncesi yalnızca hata düzeltme, yeni özellik yok | `develop` | `main` ve `develop` |
-| `fix/…` | Yayındaki acil hata (hotfix) | `main` | `main` ve `develop` |
-
-1. `git fetch origin && git switch --no-track -c feature/<kısa-ad> origin/develop`
-2. Küçük, açık mesajlı commit'ler; önce test, sonra kod. Mesajda `Closes #<issue-no>`
-3. Her gün ve PR açmadan önce: `git fetch origin && git merge origin/develop`
-4. `git push -u origin feature/<kısa-ad>` ve hedefi `develop` olan bir pull request: ne, neden, nasıl test edilir
-5. CI yeşil ve en az bir takım arkadaşı onayladıktan sonra "merge commit" ile birleştirilir
-
-`main` ve `develop` korumalıdır: doğrudan push kapalı, birleştirme için pull request ve 1 onay gerekir. Squash kullanmıyoruz, çünkü `develop` `main`'e geçerken herkesin commit'i kendi adıyla kalmalı.
-
-**Backlog:** GitHub Issues. Her iş bir user story'dir ("As a …, I want …, so that …") ve kabul kriterleri içerir. Sprintler 1 haftadır (son sprint 3 gün) ve her sprint bir milestone'dur.
-
-**Tahmin: Planning Poker.** Sprint planlamasında her story 1, 3, 5, 8, 13 kartlarıyla puanlanır: herkes kartını gizli seçer, kartlar birlikte açılır. Herkes iki kart aralığındaysa ortalama alınır; daha uzaksa en yüksek ve en düşük kartı açan nedenini anlatır ve yeniden oylanır. Sonuç story'ye `sp: …` etiketi olarak yazılır. 13 puanlık bir story sprinte alınmadan önce bölünür.
-
-**Pano:** GitHub Projects'teki *Blend Sprint Board* (Backlog → To Do → Doing → Done). Bir kart, bitti tanımını karşılamadan Done'a taşınmaz.
-
-**Bitti tanımı (Definition of Done):** kabul kriterleri karşılandı, testleri yazıldı, CI yeşil, pull request onaylandı ve `develop`'a birleşti.
-
-## Proje yapısı
-
-```
-config/      Django ayarları ve URL'ler
-accounts/    Kullanıcı modeli ve roller (admin, bölüm başkanı, öğretim üyesi, öğrenci)
-academics/   Bölüm, PO, ders, dönemlik açılış, LO ve LO→PO eşlemeleri
-grading/     Değerlendirme, kayıt, not; puan hesaplama (scoring.py)
-reports/     Bölüm raporları ve katkı matrisi
-notifications/  Öğrenci bildirimleri
-templates/   HTML şablonları
-docs/        Tasarım belgeleri
-```
-
-## Ortam değişkenleri
-
-| Değişken | Varsayılan | Açıklama |
-|---|---|---|
-| `DJANGO_SECRET_KEY` | geliştirme anahtarı | Production'da mutlaka ayarlanmalı |
-| `DJANGO_DEBUG` | `true` | Production'da `false` |
-| `DJANGO_ALLOWED_HOSTS` | `localhost,127.0.0.1` | Virgülle ayrılmış liste |
-| `DATABASE_ENGINE` | SQLite | `postgresql` verilirse `DB_NAME`, `DB_USER`, `DB_PASSWORD`, `DB_HOST`, `DB_PORT` kullanılır |
