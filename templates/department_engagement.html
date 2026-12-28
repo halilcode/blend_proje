@@ -1,13 +1,13 @@
-{% extends 'base.html' %}
-{% block title %}Department engagement · Outcomia{% endblock %}
+{% extends 'base.html' %}{% load i18n %}
+{% block title %}{% translate "Department engagement · Outcomia" %}{% endblock %}
 {% block content %}
-<header class="participant-header"><p class="eyebrow">{{ user.department }}</p><h1>Course engagement</h1>
-<p class="muted">Recorded access in the last 7 days. Rates below 50% are flagged for review when tracking data exists.</p></header>
-<form method="get" class="participant-filters panel"><label>Academic term
-  <select name="term"><option value="all"{% if not selected_term %} selected{% endif %}>All terms</option>{% for term in terms %}<option value="{{ term.pk }}"{% if selected_term.pk == term.pk %} selected{% endif %}>{{ term }}</option>{% endfor %}</select>
-</label><button>Apply</button></form>
+<header class="participant-header"><p class="eyebrow">{{ user.department }}</p><h1>{% translate "Course engagement" %}</h1>
+<p class="muted">{% translate "Recorded access in the last 7 days. Rates below 50% are flagged for review when tracking data exists." %}</p></header>
+<form method="get" class="participant-filters panel"><label>{% translate "Academic term" %}
+  <select name="term"><option value="all"{% if not selected_term %} selected{% endif %}>{% translate "All terms" %}</option>{% for term in terms %}<option value="{{ term.pk }}"{% if selected_term.pk == term.pk %} selected{% endif %}>{{ term }}</option>{% endfor %}</select>
+</label><button>{% translate "Apply" %}</button></form>
 <section class="panel scroll"><table>
-  <thead><tr><th>Course</th><th>Enrolled</th><th>Active students</th><th>Activity rate</th></tr></thead>
-  <tbody>{% for offering, total, active, rate in rows %}<tr><th scope="row"><a href="{% url 'course-engagement' offering.pk %}">{{ offering }}</a></th><td>{{ total }}</td><td>{{ active }}</td><td>{% if rate is not None %}{{ rate }}%{% if rate < 50 %} <span class="pill">Review</span>{% endif %}{% else %}No tracking data{% endif %}</td></tr>{% empty %}<tr><td colspan="4">No course offerings.</td></tr>{% endfor %}</tbody>
+  <thead><tr><th>{% translate "Course" %}</th><th>{% translate "Enrolled" %}</th><th>{% translate "Active students" %}</th><th>{% translate "Activity rate" %}</th></tr></thead>
+  <tbody>{% for offering, total, active, rate in rows %}<tr><th scope="row"><a href="{% url 'course-engagement' offering.pk %}">{{ offering }}</a></th><td>{{ total }}</td><td>{{ active }}</td><td>{% if rate is not None %}{{ rate }}%{% if rate < 50 %} <span class="pill">{% translate "Review" %}</span>{% endif %}{% else %}{% translate "No tracking data" %}{% endif %}</td></tr>{% empty %}<tr><td colspan="4">{% translate "No course offerings." %}</td></tr>{% endfor %}</tbody>
 </table></section>
 {% endblock %}

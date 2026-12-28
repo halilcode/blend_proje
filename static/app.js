@@ -46,9 +46,9 @@ if (nav && menu) {
 const theme = document.querySelector("#theme");
 if (theme) {
   const themes = ["dark", "light", "obsidian", "aurora"];
-  const themeNames = ["Midnight", "Porcelain", "Obsidian", "Aurora"];
+  const themeNames = ["Midnight", "Porcelain", "Obsidian", "Aurora"].map((name) => window.gettext(name));
   const updateTheme = () => {
-    theme.title = window.gettext("Theme: ") + (themeNames[themes.indexOf(root.dataset.theme)] || "Midnight");
+    theme.title = window.gettext("Theme: ") + (themeNames[themes.indexOf(root.dataset.theme)] || themeNames[0]);
   };
   new MutationObserver(updateTheme).observe(root, {attributes:true, attributeFilter:["data-theme"]});
   updateTheme();
@@ -123,7 +123,7 @@ function radar(host) {
   tooltip.hidden = true;
   const linked = host.hasAttribute("data-outcome-links");
   const chart = svgNode("svg", {viewBox:"0 0 420 302", class:"radar-svg",
-    role:linked ? "group" : "img", "aria-label":"Program outcome radar"});
+    role:linked ? "group" : "img", "aria-label":window.gettext("Program outcome radar")});
   host.replaceChildren(chart, tooltip);
   const point = (index, radius) => {
     const angle = (index / rows.length - .25) * Math.PI * 2;
@@ -175,7 +175,7 @@ function flow(host) {
   const positions = new Map();
   const elements = new Map();
   const drawing = svgNode("svg", {class:"flow-svg",viewBox:"0 0 " + width + " " + height,role:"group",
-    "aria-label":"Evidence grouped by assessment, learning outcome, course and program outcome"});
+    "aria-label":window.gettext("Evidence grouped by assessment, learning outcome, course and program outcome")});
   columns.forEach((column, i) => {
     const x = 12 + i * 229;
     drawing.append(svgNode("text", {x,y:25,class:"flow-column"}, titles[i]));
@@ -192,7 +192,7 @@ function flow(host) {
     const middle = (x + end.x) / 2;
     const path = svgNode("path", {d:"M" + x + "," + y + " C" + middle + "," + y + " " + middle + "," + endY + " " + end.x + "," + endY,
       "stroke-width":1.2 + Number(link.weight) * (link.target === 0 ? 2 : 10), class: link.missing ? "missing" : ""});
-    path.append(svgNode("title", {}, "Weight " + link.weight));
+    path.append(svgNode("title", {}, window.gettext("Weight ") + link.weight));
     drawing.append(path);
     return path;
   });
@@ -230,7 +230,7 @@ function flow(host) {
       selected = node.id;
       highlight(selected);
       const related = links.filter(link => link.source === node.id || link.target === node.id)
-        .map(link => (link.source === node.id ? "To " + nodes[link.target].label : "From " + nodes[link.source].label)
+        .map(link => (link.source === node.id ? window.gettext("To ") + nodes[link.target].label : window.gettext("From ") + nodes[link.source].label)
           + " × " + Number(link.weight).toLocaleString("en", {maximumFractionDigits:4}));
       const title = document.createElement("strong");
       title.textContent = node.label + " · " + value;
@@ -282,7 +282,7 @@ if (matrix) {
     const invalid = fields.filter((field) => field.value !== "" && !field.validity.valid);
     const count = fields.filter((field) => field.value !== "").length;
     status.textContent = invalid.length
-      ? "Enter percentages between 0 and 100."
+      ? window.gettext("Enter percentages between 0 and 100.")
       : count + " configured relationships. Changes are pending.";
   });
 }

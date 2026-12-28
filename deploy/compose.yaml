@@ -1,0 +1,78 @@
+# The public server. Everything belongs to the "outcomia" project, so other projects
+# on the same machine are not affected. Settings come from deploy/server.env.
+name: outcomia
+services:
+  db:
+    image: postgres:17
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: outcomia
+      POSTGRES_USER: outcomia
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?}
+    volumes:
+      - data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U outcomia -d outcomia"]
+      interval: 4s
+      timeout: 3s
+      retries: 20
+    mem_limit: 512m
+  redis:
+    image: redis:7
+    restart: unless-stopped
+    command: ["redis-server", "--save", "", "--maxmemory", "64mb", "--maxmemory-policy", "allkeys-lru"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 4s
+      timeout: 3s
+      retries: 20
+    mem_limit: 128m
+  web:
+    build: ..
+    restart: unless-stopped
+    ports: ["${SITE_PORT:-8090}:8000"]
+    environment:
+      DEBUG: "0"
+      SECRET_KEY: ${SECRET_KEY:?}
+      ALLOWED_HOSTS: ${SITE_HOST:?},127.0.0.1,${SITE_DOMAIN:-localhost}
+      SECURE_SSL_REDIRECT: "0" # Cloudflare redirects visitors; the health check uses plain HTTP
+      # Set by tunnel.sh when the site gets an https:// address.
+      SECURE_COOKIES: ${HTTPS:-0}
+      OUTCOMIA_TRUST_HTTPS_PROXY: ${HTTPS:-0}
+      CSRF_TRUSTED_ORIGINS: ${SITE_ORIGIN:-}
+      POSTGRES_HOST: db
+      POSTGRES_DB: outcomia
+      POSTGRES_USER: outcomia
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?}
+      REDIS_URL: redis://redis:6379/0
+      OUTCOMIA_ALLOW_DEMO: "1"
+      OUTCOMIA_ROLE_DEMO_PASSWORD: ${DEMO_PASSWORD:?}
+      APP_VERSION: ${APP_VERSION:-}
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    command: ["sh", "start-web.sh"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8000/healthz/', timeout=4)"]
+      interval: 5s
+      timeout: 5s
+      start_period: 90s
+      retries: 6
+    mem_limit: 768m
+  # Connects out to Cloudflare, which serves the site at https://SITE_DOMAIN.
+  # No port and no other web server on the machine is involved.
+  tunnel:
+    image: cloudflare/cloudflared:latest
+    profiles: ["tunnel"]
+    restart: unless-stopped
+    command: ["tunnel", "--no-autoupdate", "--protocol", "http2", "run"]
+    environment:
+      TUNNEL_TOKEN: ${TUNNEL_TOKEN:-}
+    depends_on:
+      web:
+        condition: service_healthy
+    mem_limit: 128m
+volumes:
+  data:

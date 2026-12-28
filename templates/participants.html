@@ -1,54 +1,54 @@
-{% extends 'base.html' %}
-{% block title %}Participants · {{ offering.course.code }} · Outcomia{% endblock %}
+{% extends 'base.html' %}{% load i18n %}
+{% block title %}{% translate "Participants" %} · {{ offering.course.code }} · Outcomia{% endblock %}
 {% block content %}
 <header class="participant-header">
-  <p class="eyebrow">{{ offering.term }} · Section {{ offering.section }}</p>
+  <p class="eyebrow">{{ offering.term }} {% translate "· Section" %} {{ offering.section }}</p>
   <h1>{{ offering.course.code }} <span>— {{ offering.course.title }}</span></h1>
   <p class="participant-summary">
-    <span>{{ counts.total }} participant{{ counts.total|pluralize }}</span>
-    <span>{{ counts.students }} student{{ counts.students|pluralize }}</span>
-    <span>{{ counts.instructors }} instructor{{ counts.instructors|pluralize }}</span>
-    {% if show_status %}<span><i class="presence-dot" data-state="online" aria-hidden="true"></i><span data-visible-online>{{ counts.online }}</span> online</span>{% endif %}
+    <span>{% blocktranslate count n=counts.total %}{{ n }} participant{% plural %}{{ n }} participants{% endblocktranslate %}</span>
+    <span>{% blocktranslate count n=counts.students %}{{ n }} student{% plural %}{{ n }} students{% endblocktranslate %}</span>
+    <span>{% blocktranslate count n=counts.instructors %}{{ n }} instructor{% plural %}{{ n }} instructors{% endblocktranslate %}</span>
+    {% if show_status %}<span><i class="presence-dot" data-state="online" aria-hidden="true"></i><span data-visible-online>{{ counts.online }}</span> {% translate "online" %}</span>{% endif %}
   </p>
 </header>
 {% include 'participant_nav.html' with current='participants' %}
 <div class="participant-directory" data-presence-directory="{% url 'course-presence-status' offering.pk %}">
   <form class="participant-filters panel" method="get">
-    <label>Search <input type="search" name="q" value="{{ request.GET.q|default:'' }}" maxlength="100" placeholder="{% if can_review %}Name or student number{% else %}Name{% endif %}"></label>
-    <label>Role <select name="role"><option value="">All roles</option><option value="instructor"{% if request.GET.role == 'instructor' %} selected{% endif %}>Instructor</option><option value="student"{% if request.GET.role == 'student' %} selected{% endif %}>Student</option></select></label>
-    {% if show_status %}<label>Presence <select name="status"><option value="">All statuses</option>{% for key, label in statuses.items %}<option value="{{ key }}"{% if request.GET.status == key %} selected{% endif %}>{{ label }}</option>{% endfor %}</select></label>{% endif %}
-    {% if can_review %}<label>Course activity <select name="engagement"><option value="">All activity</option><option value="never"{% if request.GET.engagement == 'never' %} selected{% endif %}>No recorded access</option><option value="inactive7"{% if request.GET.engagement == 'inactive7' %} selected{% endif %}>Inactive over 7 days</option><option value="inactive14"{% if request.GET.engagement == 'inactive14' %} selected{% endif %}>Inactive over 14 days</option></select></label>{% endif %}
-    <label>Sort by <select name="sort"><option value="">Name A–Z</option><option value="recent"{% if request.GET.sort == 'recent' %} selected{% endif %}>Recent course activity</option></select></label>
-    <button>Apply filters</button>
+    <label>{% translate "Search" %} <input type="search" name="q" value="{{ request.GET.q|default:'' }}" maxlength="100" placeholder="{% if can_review %}{% translate "Name or student number" %}{% else %}{% translate "Name" %}{% endif %}"></label>
+    <label>{% translate "Role" %} <select name="role"><option value="">{% translate "All roles" %}</option><option value="instructor"{% if request.GET.role == 'instructor' %} selected{% endif %}>{% translate "Instructor" %}</option><option value="student"{% if request.GET.role == 'student' %} selected{% endif %}>{% translate "Student" %}</option></select></label>
+    {% if show_status %}<label>{% translate "Presence" %} <select name="status"><option value="">{% translate "All statuses" %}</option>{% for key, label in statuses.items %}<option value="{{ key }}"{% if request.GET.status == key %} selected{% endif %}>{{ label }}</option>{% endfor %}</select></label>{% endif %}
+    {% if can_review %}<label>{% translate "Course activity" %} <select name="engagement"><option value="">{% translate "All activity" %}</option><option value="never"{% if request.GET.engagement == 'never' %} selected{% endif %}>{% translate "No recorded access" %}</option><option value="inactive7"{% if request.GET.engagement == 'inactive7' %} selected{% endif %}>{% translate "Inactive over 7 days" %}</option><option value="inactive14"{% if request.GET.engagement == 'inactive14' %} selected{% endif %}>{% translate "Inactive over 14 days" %}</option></select></label>{% endif %}
+    <label>{% translate "Sort by" %} <select name="sort"><option value="">{% translate "Name A–Z" %}</option><option value="recent"{% if request.GET.sort == 'recent' %} selected{% endif %}>{% translate "Recent course activity" %}</option></select></label>
+    <button>{% translate "Apply filters" %}</button>
   </form>
   <div class="participant-list panel">
-    <header class="participant-list-heading"><h2>Course participants</h2><small>{{ page.paginator.count }} matching</small></header>
+    <header class="participant-list-heading"><h2>{% translate "Course participants" %}</h2><small>{% blocktranslate with n=page.paginator.count %}{{ n }} matching{% endblocktranslate %}</small></header>
     {% for person in rows %}
-      {% ifchanged person.role_key %}<h3 class="participant-group">{% if person.role_key == 'instructor' %}Instructors{% else %}Students{% endif %}</h3>{% endifchanged %}
+      {% ifchanged person.role_key %}<h3 class="participant-group">{% if person.role_key == 'instructor' %}{% translate "Instructors" %}{% else %}{% translate "Students" %}{% endif %}</h3>{% endifchanged %}
       <article class="participant-row" data-participant-id="{{ person.id }}">
         <div class="participant-identity">
           <span class="participant-avatar" aria-hidden="true">{{ person.initials }}</span>
           <div><strong>{{ person.name }}</strong><small>{{ person.role }}{% if person.department %} · {{ person.department }}{% endif %}</small></div>
         </div>
         <div class="participant-presence">
-          <span class="participant-status" data-person-status data-state="{{ person.status }}"{% if not person.status %} hidden{% endif %}><i class="presence-dot" aria-hidden="true"></i><span data-person-label>{% if person.status == 'never' %}Never active{% else %}{{ person.status|capfirst }}{% endif %}</span></span>
+          <span class="participant-status" data-person-status data-state="{{ person.status }}"{% if not person.status %} hidden{% endif %}><i class="presence-dot" aria-hidden="true"></i><span data-person-label>{{ person.status_label }}</span></span>
           {% if person.can_show_course_time %}<small class="participant-course-time">{% include 'activity_time.html' with value=person.course_activity %}</small>{% endif %}
         </div>
-        <a class="participant-profile-link" href="{% url 'participant-profile' offering.pk person.id %}" data-participant-open aria-label="View profile for {{ person.name }}">Profile <span aria-hidden="true">↗</span></a>
+        <a class="participant-profile-link" href="{% url 'participant-profile' offering.pk person.id %}" data-participant-open aria-label="{% blocktranslate with name=person.name %}View profile for {{ name }}{% endblocktranslate %}">Profile <span aria-hidden="true">↗</span></a>
       </article>
     {% empty %}<p class="participant-empty">No matching participants.</p>{% endfor %}
     {% if page.has_other_pages %}
-      <nav class="participant-pagination" aria-label="Participant pages">
+      <nav class="participant-pagination" aria-label="{% translate "Participant pages" %}">
         {% if page.has_previous %}<a href="?{% if params %}{{ params }}&amp;{% endif %}page={{ page.previous_page_number }}">Previous</a>{% endif %}
-        <span>Page {{ page.number }} of {{ page.paginator.num_pages }}</span>
-        {% if page.has_next %}<a href="?{% if params %}{{ params }}&amp;{% endif %}page={{ page.next_page_number }}">Next</a>{% endif %}
+        <span>{% blocktranslate with page=page.number pages=page.paginator.num_pages %}Page {{ page }} of {{ pages }}{% endblocktranslate %}</span>
+        {% if page.has_next %}<a href="?{% if params %}{{ params }}&amp;{% endif %}page={{ page.next_page_number }}">{% translate "Next" %}</a>{% endif %}
       </nav>
     {% endif %}
   </div>
-  <p class="muted participant-note">Presence is estimated from recent interactions. Course activity only reflects recorded use of this course in Outcomia.</p>
+  <p class="muted participant-note">{% translate "Presence is estimated from recent interactions. Course activity only reflects recorded use of this course in Outcomia." %}</p>
 </div>
 <dialog class="workspace-drawer participant-drawer" data-participant-drawer aria-labelledby="participant-drawer-title">
-  <header><div><p class="eyebrow">{{ offering.course.code }}</p><h2 id="participant-drawer-title">Participant profile</h2></div><button type="button" class="secondary" data-participant-close>Close</button></header>
+  <header><div><p class="eyebrow">{{ offering.course.code }}</p><h2 id="participant-drawer-title">{% translate "Participant profile" %}</h2></div><button type="button" class="secondary" data-participant-close>{% translate "Close" %}</button></header>
   <div data-participant-body aria-live="polite"></div>
 </dialog>
 {% endblock %}

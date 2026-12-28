@@ -1,5 +1,9 @@
+#
 msgid ""
-msgstr "Content-Type: text/plain; charset=UTF-8\nLanguage: tr\nPlural-Forms: nplurals=1; plural=0;\n"
+msgstr ""
+"Language: tr\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
 
 msgid " available actions"
 msgstr " kullanılabilir işlem"
@@ -43,7 +47,9 @@ msgstr "Dersler"
 msgid "Courses completed"
 msgstr "Tamamlanan dersler"
 
-msgid "Courses with every configured assessment published and graded. This reflects assessment records."
+msgid ""
+"Courses with every configured assessment published and graded. This reflects"
+" assessment records."
 msgstr "Tüm değerlendirmeleri yayımlanmış ve notlandırılmış dersler."
 
 msgid "Drag to rotate · Select a node to explore"
@@ -159,3 +165,68 @@ msgstr "En güçlü yetkinliğiniz"
 
 msgid "unavailable"
 msgstr "veri yok"
+
+msgid "Good morning,"
+msgstr "Günaydın,"
+
+msgid "Good afternoon,"
+msgstr "İyi günler,"
+
+msgid "Good evening,"
+msgstr "İyi akşamlar,"
+
+msgid "Good night,"
+msgstr "İyi geceler,"
+
+msgid "Activity marked as read."
+msgstr "Okundu olarak işaretlendi."
+
+msgid "All activity marked as read."
+msgstr "Tümü okundu olarak işaretlendi."
+
+msgid "Could not save the read status. Please try again."
+msgstr "Kaydedilemedi. Lütfen tekrar deneyin."
+
+msgid "Just now"
+msgstr "Az önce"
+
+msgid "Yesterday at "
+msgstr "Dün "
+
+msgid "Loading participant…"
+msgstr "Katılımcı yükleniyor…"
+
+msgid "This participant profile could not be opened."
+msgstr "Bu katılımcı profili açılamadı."
+
+msgid "Midnight"
+msgstr "Gece mavisi"
+
+msgid "Porcelain"
+msgstr "Porselen"
+
+msgid "Obsidian"
+msgstr "Obsidyen"
+
+msgid "Aurora"
+msgstr "Kutup ışığı"
+
+msgid "Program outcome radar"
+msgstr "Program çıktısı radarı"
+
+msgid ""
+"Evidence grouped by assessment, learning outcome, course and program outcome"
+msgstr ""
+"Değerlendirme, öğrenme çıktısı, ders ve program çıktısına göre kanıtlar"
+
+msgid "Weight "
+msgstr "Ağırlık "
+
+msgid "To "
+msgstr "Hedef: "
+
+msgid "From "
+msgstr "Kaynak: "
+
+msgid "Enter percentages between 0 and 100."
+msgstr "0 ile 100 arasında yüzde yazın."

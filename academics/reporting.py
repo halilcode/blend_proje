@@ -112,7 +112,7 @@ def dashboard_data(request, include_risk=False):
             below = [(targets[key].number, score.value) for key, score in by_student[student.pk].items()
                      if key in targets and score.value is not None and score.value < targets[key].threshold]
             if below:
-                risk.append((student.student_number or f"Student {student.pk}",
+                risk.append((student.student_number or _("Student %(number)s") % {"number": student.pk},
                              ", ".join(f"PO {number} ({fmt(value)})" for number, value in sorted(below))))
     return {
         "risk": risk, "course_breakdown": course_breakdown,

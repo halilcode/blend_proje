@@ -7,7 +7,7 @@ from django.db import transaction
 from django.db.models import Avg, Count
 from django.http import Http404
 from django.shortcuts import get_object_or_404, redirect, render
-from django.utils.translation import gettext as _, gettext_lazy
+from django.utils.translation import gettext as _, gettext_lazy, override
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_POST
 
@@ -183,7 +183,7 @@ def gradebook(request, pk, assessment_id):
         try:
             if changes:
                 save_grades(request.user, item, assessment, changes)
-            messages.success(request, f"{len(changes)} grade changes saved.")
+            messages.success(request, _("%(count)s grade changes saved.") % {"count": len(changes)})
             return redirect("gradebook", pk=pk, assessment_id=assessment_id)
         except ValidationError as exc:
             form.add_error(None, ValidationError(exc.messages))
@@ -198,6 +198,12 @@ EDITOR = {
     "outcome-weight": (m.OutcomeWeight, ["learning", "outcome", "weight"], gettext_lazy("LO → PO")),
     "course-weight": (m.CourseWeight, ["outcome", "weight"], gettext_lazy("Course contribution")),
 }
+
+
+def history_text(title):
+    """The audit history is stored in English and translated when shown, whatever language the user reads."""
+    with override("en"):
+        return str(title)
 
 
 def edit(request, model, fields, title, records, defaults, field_scopes, offering=None, enrollment_links=False):
@@ -242,7 +248,7 @@ def edit(request, model, fields, title, records, defaults, field_scopes, offerin
                 obj.full_clean()
                 obj.save()
                 form.save_m2m()
-                m.AuditLog.objects.create(actor=request.user, offering=offering, action=title,
+                m.AuditLog.objects.create(actor=request.user, offering=offering, action=history_text(title),
                                           detail={"record": obj.pk, "entity": model._meta.label,
                                                   "before": before,
                                                   "after": {name: str(getattr(obj, name)) for name in fields}})
@@ -297,8 +303,8 @@ def department_settings(request, kind):
             if row.grade_set.exists():
                 raise Http404
     title = {
-        "course": _("Manage course"), "term": _("Manage term"), "offering": _("Manage offering"),
-        "outcome": _("Manage outcome"), "enrollment": _("Manage enrollment"),
+        "course": gettext_lazy("Manage course"), "term": gettext_lazy("Manage term"), "offering": gettext_lazy("Manage offering"),
+        "outcome": gettext_lazy("Manage outcome"), "enrollment": gettext_lazy("Manage enrollment"),
     }[kind]
     return edit(request, model, fields, title, records, defaults, {
         "offering": managed_offerings(user),

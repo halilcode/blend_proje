@@ -12,17 +12,19 @@ from django.http import Http404, HttpResponse, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.utils import timezone
+from django.utils.translation import gettext as _, gettext_lazy
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_POST
 
 from . import models as m
 from .policies import is_admin, is_student, participant_offerings
 from .presence import (
+    STATUS,
     ONLINE_WINDOW, activity_policy, filter_roster, participants_for, peer_visibility, presence_status,
     public_participant, record_interaction, roster_counts,
 )
 
-STATUS = {"online": "Online", "away": "Away", "offline": "Offline", "never": "Never active"}
+
 
 
 def overview_link(user, offering):
@@ -111,9 +113,9 @@ def participant_profile(request, pk, user_id):
 
 
 class PreferencesForm(forms.Form):
-    show_online = forms.BooleanField(required=False, label="Show my online status")
-    share_last_seen = forms.BooleanField(required=False, label="Show my last course activity to classmates")
-    hide_peer_presence = forms.BooleanField(required=False, label="Hide classmates’ activity and hide mine from them")
+    show_online = forms.BooleanField(required=False, label=gettext_lazy("Show my online status"))
+    share_last_seen = forms.BooleanField(required=False, label=gettext_lazy("Show my last course activity to classmates"))
+    hide_peer_presence = forms.BooleanField(required=False, label=gettext_lazy("Hide classmates’ activity and hide mine from them"))
 
 
 @login_required
@@ -143,7 +145,8 @@ class ActivityPolicyForm(forms.ModelForm):
     class Meta:
         model = m.ActivityPolicy
         fields = ["peer_sharing_enabled", "retention_days"]
-        labels = {"peer_sharing_enabled": "Allow classmates to opt in to sharing activity", "retention_days": "Activity retention in days"}
+        labels = {"peer_sharing_enabled": gettext_lazy("Allow classmates to opt in to sharing activity"),
+                  "retention_days": gettext_lazy("Activity retention in days")}
 
 
 @login_required
@@ -232,9 +235,9 @@ def engagement(request, pk):
         "offering": offering, "overview": overview_link(request.user, offering), "can_review": True,
         "stats": stats, "days": days, "weeks": weeks, "chart_max": max((total for _, total in days), default=1) or 1,
         "participation": [
-            ("Active in the last 7 days", stats["week"]),
-            ("Previously active", max(0, stats["enrolled"] - stats["never"] - stats["week"])),
-            ("No recorded access", stats["never"]),
+            (_("Active in the last 7 days"), stats["week"]),
+            (_("Previously active"), max(0, stats["enrolled"] - stats["never"] - stats["week"])),
+            (_("No recorded access"), stats["never"]),
         ],
     })
 
@@ -292,7 +295,7 @@ def course_status(request, pk):
     for row in people.filter(pk__in=ids):
         if row.can_show_presence:
             key = presence_status(row.visible_presence, at)
-            states[str(row.pk)] = {"state": key, "label": STATUS[key]}
+            states[str(row.pk)] = {"state": key, "label": str(STATUS[key])}
     response = {"participants": states}
     if not is_student(request.user) or peer_visibility(request.user, policy):
         response["online"] = people.filter(visible_presence__gte=at - ONLINE_WINDOW).count()
