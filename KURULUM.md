@@ -47,6 +47,13 @@ http://127.0.0.1:8000 adresini açın. Yerel demo hesaplarının parolası `outc
 
 Parolayı değiştirmek için komuttan önce `OUTCOMIA_ROLE_DEMO_PASSWORD` tanımlayın. Canlı ortamda bu değişken zorunludur.
 
+## PostgreSQL ve cache ile çalıştırma
+
+Varsayılan kurulum SQLite kullanır. Materialized view yalnızca PostgreSQL'de vardır, bu yüzden demo ve veri sistemleri bölümü için PostgreSQL önerilir.
+
+- **Kendi bilgisayarınızda:** [PostgreSQL](https://www.postgresql.org/download/) kurun, sonra `python scripts/use_postgres.py` çalıştırın. Veritabanını, tabloları ve demo hesaplarını oluşturur, cache'i açar. SQLite'a dönmek için `.env` dosyasını silin.
+- **Docker veya Codespaces'te:** `docker compose up --build` PostgreSQL, Redis ve siteyi birlikte başlatır.
+
 ## 2. Hazır kurulum betikleri
 
 `setup.ps1 -Mode fresh -Demo` (Windows) ve `sh setup.sh --mode fresh --demo` (macOS/Linux) aynı işi yapar, `.env` dosyasını da oluşturur. Bu yolda örnek hesaplar `demo-student`, `demo-instructor-1`, `demo-head` ve `demo-admin` olur, parolayı siz belirlersiniz.
