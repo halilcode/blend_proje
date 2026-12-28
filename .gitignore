@@ -40,4 +40,5 @@ htmlcov/
 staticfiles/
 test-results/
 playwright-report/
-
+deploy/server.env
+deploy/.failed

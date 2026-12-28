@@ -2027,3 +2027,612 @@ msgstr "Ders notundaki payı (%%)"
 #, python-format
 msgid "Import %(assessment)s grades"
 msgstr "%(assessment)s notlarını içe aktar"
+
+msgid "Participants"
+msgstr "Katılımcılar"
+
+msgid "All roles"
+msgstr "Tüm roller"
+
+msgid "Presence"
+msgstr "Çevrimiçi durumu"
+
+msgid "All statuses"
+msgstr "Tüm durumlar"
+
+msgid "Course activity"
+msgstr "Ders etkinliği"
+
+msgid "All activity"
+msgstr "Tüm etkinlik"
+
+msgid "No recorded access"
+msgstr "Kayıtlı erişim yok"
+
+msgid "Inactive over 7 days"
+msgstr "7 günden uzun süredir girmedi"
+
+msgid "Inactive over 14 days"
+msgstr "14 günden uzun süredir girmedi"
+
+msgid "Sort by"
+msgstr "Sırala"
+
+msgid "Name A–Z"
+msgstr "Ad (A–Z)"
+
+msgid "Recent course activity"
+msgstr "Son ders etkinliği"
+
+msgid "Course participants"
+msgstr "Ders katılımcıları"
+
+msgid "Students"
+msgstr "Öğrenciler"
+
+msgid "Never active"
+msgstr "Hiç girmedi"
+
+msgid "Profile"
+msgstr "Profil"
+
+msgid "No matching participants."
+msgstr "Eşleşen katılımcı yok."
+
+msgid "Participant pages"
+msgstr "Katılımcı sayfaları"
+
+msgid ""
+"Presence is estimated from recent interactions. Course activity only "
+"reflects recorded use of this course in Outcomia."
+msgstr ""
+"Çevrimiçi durumu son etkileşimlerden tahmin edilir. Ders etkinliği yalnızca "
+"bu dersin Outcomia'daki kullanımını gösterir."
+
+msgid "Participant profile"
+msgstr "Katılımcı profili"
+
+msgid "Shared course"
+msgstr "Ortak ders"
+
+msgid "Participation"
+msgstr "Katılım"
+
+msgid "Assigned instructor"
+msgstr "Dersin öğretim üyesi"
+
+msgid "Enrolled student"
+msgstr "Kayıtlı öğrenci"
+
+msgid "Estimated presence"
+msgstr "Tahmini durum"
+
+msgid "Last course activity"
+msgstr "Son ders etkinliği"
+
+msgid "Course navigation"
+msgstr "Ders menüsü"
+
+msgid "Course Engagement"
+msgstr "Ders etkinliği"
+
+msgid "View participants"
+msgstr "Katılımcıları gör"
+
+msgid "← Participants"
+msgstr "← Katılımcılar"
+
+msgid ""
+"Recorded Outcomia activity for currently enrolled students. Some activity "
+"may predate tracking or the retention window."
+msgstr ""
+"Derse kayıtlı öğrencilerin Outcomia etkinliği. Bazı etkinlikler kayıt "
+"başlamadan önceye veya saklama süresinin dışına ait olabilir."
+
+msgid "Active today"
+msgstr "Bugün giren"
+
+msgid "Active in the last 7 days"
+msgstr "Son 7 günde giren"
+
+msgid "Daily unique active students"
+msgstr "Günlük giren öğrenci sayısı"
+
+msgid "Recorded daily unique students"
+msgstr "Günlük öğrenci sayısı"
+
+msgid "No daily activity has been recorded for this cohort."
+msgstr "Bu grup için günlük etkinlik kaydı yok."
+
+msgid "Weekly engagement"
+msgstr "Haftalık etkinlik"
+
+msgid "No weekly activity has been recorded."
+msgstr "Haftalık etkinlik kaydı yok."
+
+msgid "Participation distribution"
+msgstr "Katılım dağılımı"
+
+msgid ""
+"Activity measures access to Outcomia. It does not measure academic "
+"performance."
+msgstr "Etkinlik yalnızca Outcomia'ya girişi ölçer, akademik başarıyı ölçmez."
+
+msgid "Previously active"
+msgstr "Daha önce girmiş"
+
+msgid "Department engagement · Outcomia"
+msgstr "Bölüm etkinliği · Outcomia"
+
+#, python-format
+msgid ""
+"Recorded access in the last 7 days. Rates below 50%% are flagged for review "
+"when tracking data exists."
+msgstr ""
+"Son 7 gündeki girişler. Kayıt varsa %%50'nin altındaki oranlar incelenmek "
+"üzere işaretlenir."
+
+msgid "Enrolled"
+msgstr "Kayıtlı"
+
+msgid "Active students"
+msgstr "Giren öğrenci"
+
+msgid "Activity rate"
+msgstr "Giriş oranı"
+
+msgid "Review"
+msgstr "İncele"
+
+msgid "No tracking data"
+msgstr "Kayıt yok"
+
+msgid "No course offerings."
+msgstr "Açılan ders yok."
+
+msgid "Activity administration"
+msgstr "Etkinlik yönetimi"
+
+msgid "Institution-wide sharing and retention policy."
+msgstr "Kurum genelinde paylaşım ve saklama kuralı."
+
+msgid "Manage enrollments"
+msgstr "Ders kayıtlarını yönet"
+
+msgid "Activity policy"
+msgstr "Etkinlik kuralı"
+
+msgid "Save policy"
+msgstr "Kuralı kaydet"
+
+msgid "Platform activity"
+msgstr "Platform etkinliği"
+
+msgid "Search accounts"
+msgstr "Hesap ara"
+
+msgid "No matching activity records."
+msgstr "Eşleşen etkinlik kaydı yok."
+
+msgid "Activity and privacy · Outcomia"
+msgstr "Etkinlik ve gizlilik · Outcomia"
+
+msgid "← Profile &amp; Settings"
+msgstr "← Profil ve ayarlar"
+
+msgid "Activity &amp; privacy"
+msgstr "Etkinlik ve gizlilik"
+
+msgid "Visibility preferences"
+msgstr "Görünürlük tercihleri"
+
+msgid "Your institution allows classmates to opt in to sharing activity."
+msgstr ""
+"Kurumunuz, sınıf arkadaşlarının isterlerse etkinliklerini paylaşmasına izin "
+"veriyor."
+
+msgid "Your institution has disabled activity sharing between classmates."
+msgstr "Kurumunuz sınıf arkadaşları arasında etkinlik paylaşımını kapattı."
+
+msgid ""
+"Authorized course staff can review course engagement independently of these "
+"settings."
+msgstr ""
+"Yetkili öğretim üyeleri ders etkinliğini bu ayarlardan bağımsız olarak "
+"görebilir."
+
+msgid "Save preferences"
+msgstr "Tercihleri kaydet"
+
+msgid "Your activity"
+msgstr "Etkinliğiniz"
+
+msgid "Last successful login"
+msgstr "Son başarılı giriş"
+
+msgid "Last platform activity"
+msgstr "Son platform etkinliği"
+
+msgid "Your course activity"
+msgstr "Ders etkinliğiniz"
+
+msgid "No recorded course activity."
+msgstr "Kayıtlı ders etkinliği yok."
+
+msgid "No recorded login"
+msgstr "Kayıtlı giriş yok"
+
+msgid "No recorded activity"
+msgstr "Kayıtlı etkinlik yok"
+
+#, python-format
+msgid "%(n)s online"
+msgstr "%(n)s çevrimiçi"
+
+msgid "online"
+msgstr "çevrimiçi"
+
+#, python-format
+msgid "%(n)s matching"
+msgstr "%(n)s eşleşme"
+
+#, python-format
+msgid "Page %(page)s of %(pages)s"
+msgstr "Sayfa %(page)s / %(pages)s"
+
+#, python-format
+msgid "View profile for %(name)s"
+msgstr "%(name)s profilini gör"
+
+#, python-format
+msgid "Filter to %(outcome)s, weight %(weight)s"
+msgstr "%(outcome)s için filtrele, ağırlık %(weight)s"
+
+msgid "Online"
+msgstr "Çevrimiçi"
+
+msgid "Away"
+msgstr "Uzakta"
+
+msgid "Offline"
+msgstr "Çevrimdışı"
+
+msgid "Show my online status"
+msgstr "Çevrimiçi durumumu göster"
+
+msgid "Show my last course activity to classmates"
+msgstr "Son ders etkinliğimi sınıf arkadaşlarıma göster"
+
+msgid "Hide classmates’ activity and hide mine from them"
+msgstr "Sınıf arkadaşlarımın etkinliğini gizle, benimkini de onlardan gizle"
+
+msgid "Allow classmates to opt in to sharing activity"
+msgstr "Sınıf arkadaşları isterlerse etkinliklerini paylaşabilsin"
+
+msgid "Activity retention in days"
+msgstr "Etkinlik saklama süresi (gün)"
+
+#, python-format
+msgid "%(count)s contributions saved."
+msgstr "%(count)s katkı kaydedildi."
+
+#, python-format
+msgid "%(count)s grade changes saved."
+msgstr "%(count)s not değişikliği kaydedildi."
+
+#, python-format
+msgid "%(count)s grades imported."
+msgstr "%(count)s not içe aktarıldı."
+
+#, python-format
+msgid "Duplicate student %(number)s."
+msgstr "%(number)s numaralı öğrenci iki kez yazılmış."
+
+#, python-format
+msgid "Student %(number)s is not enrolled in this offering."
+msgstr "%(number)s numaralı öğrenci bu derse kayıtlı değil."
+
+#, python-format
+msgid "Row %(row)s: Missing a mapped cell."
+msgstr "Satır %(row)s: Eşlenen hücre eksik."
+
+#, python-format
+msgid "Row %(row)s: %(problem)s"
+msgstr "Satır %(row)s: %(problem)s"
+
+msgid "The file contains no grade rows."
+msgstr "Dosyada not satırı yok."
+
+msgid "The preview is no longer available. Upload the file again."
+msgstr "Önizleme artık geçerli değil. Dosyayı yeniden yükleyin."
+
+msgid "Grades or enrollment changed after preview. Upload the file again."
+msgstr ""
+"Önizlemeden sonra notlar veya kayıtlar değişti. Dosyayı yeniden yükleyin."
+
+msgid "The file could not be read as the selected format."
+msgstr "Dosya okunamadı. CSV veya Excel dosyası olduğundan emin olun."
+
+msgid "Reviewed syllabus version saved."
+msgstr "İncelenen izlence sürümü kaydedildi."
+
+#, python-format
+msgid "%(count)s assessment-to-learning-outcome mappings added."
+msgstr "%(count)s değerlendirme → öğrenme çıktısı bağlantısı eklendi."
+
+msgid "Points ÷ assessment maximum × 100"
+msgstr "Puan ÷ en yüksek puan × 100"
+
+#, python-format
+msgid "Student %(number)s"
+msgstr "Öğrenci %(number)s"
+
+msgid "Review must contain at least one mapping to apply."
+msgstr "Uygulamak için en az bir eşleme olmalı."
+
+msgid "The syllabus course code does not match this offering."
+msgstr "İzlencedeki ders kodu bu dersle eşleşmiyor."
+
+#, python-format
+msgid "Invalid mapping: %(entry)s. Use Assessment -> LO code = 50%%."
+msgstr ""
+"Geçersiz eşleme: %(entry)s. Şöyle yazın: Değerlendirme -> LO kodu = 50%%."
+
+#, python-format
+msgid ""
+"Mapping requires an existing assessment, learning outcome and valid weight: "
+"%(entry)s."
+msgstr ""
+"Eşleme için var olan bir değerlendirme, öğrenme çıktısı ve geçerli bir "
+"ağırlık gerekir: %(entry)s."
+
+#, python-format
+msgid "Duplicate mapping: %(entry)s."
+msgstr "Aynı eşleme iki kez yazılmış: %(entry)s."
+
+msgid ""
+"A reviewed weight conflicts with the live matrix. Compare and edit it in the"
+" matrix."
+msgstr ""
+"İncelenen bir ağırlık geçerli tabloyla çelişiyor. Tabloda karşılaştırıp "
+"düzenleyin."
+
+#, python-format
+msgid "%(before)s → %(after)s · All academic terms"
+msgstr "%(before)s → %(after)s · Tüm dönemler"
+
+#, python-format
+msgid "%(course)s · %(assessment)s grade available"
+msgstr "%(course)s · %(assessment)s notu açıklandı"
+
+#, python-format
+msgid "%(course)s · %(assessment)s grade updated"
+msgstr "%(course)s · %(assessment)s notu güncellendi"
+
+msgid "Academic configuration changed"
+msgstr "Akademik ayarlar değişti"
+
+msgid "Academic configuration updated"
+msgstr "Akademik ayarlar güncellendi"
+
+msgid "Assessment configuration updated"
+msgstr "Değerlendirme ayarları güncellendi"
+
+msgid "Assessment results published"
+msgstr "Değerlendirme sonuçları açıklandı"
+
+msgid "Assign instructors"
+msgstr "Öğretim üyesi ata"
+
+msgid "Contribution matrix updated"
+msgstr "Katkı matrisi güncellendi"
+
+msgid "Course syllabus updated"
+msgstr "Ders izlencesi güncellendi"
+
+#, python-format
+msgid "Department PO%(number)s mean changed by %(delta)s points"
+msgstr "Bölüm PO%(number)s ortalaması %(delta)s puan değişti"
+
+msgid "Enrollment status updated"
+msgstr "Kayıt durumu güncellendi"
+
+msgid "Enrollment updated"
+msgstr "Kayıt güncellendi"
+
+msgid ""
+"Explore curriculum coverage and monitor academic achievement across your "
+"department."
+msgstr ""
+"Bölümünüzün müfredat kapsamını inceleyin ve akademik başarıyı takip edin."
+
+msgid ""
+"Explore your academic progress and see how your courses contribute to your "
+"competencies."
+msgstr ""
+"Akademik ilerlemenizi inceleyin, derslerinizin yetkinliklerinize katkısını "
+"görün."
+
+msgid "Grade import completed"
+msgstr "Not aktarımı tamamlandı"
+
+msgid "Grade import requires review"
+msgstr "Not aktarımı incelenmeli"
+
+msgid "Instructor assignments updated"
+msgstr "Öğretim üyesi atamaları güncellendi"
+
+msgid "Learning outcomes updated"
+msgstr "Öğrenme çıktıları güncellendi"
+
+msgid "Manage accounts, academic assignments and system activity."
+msgstr "Hesapları, akademik görevlendirmeleri ve sistem etkinliğini yönetin."
+
+msgid "Manage assessments"
+msgstr "Değerlendirmeleri yönet"
+
+msgid "Manage users"
+msgstr "Kullanıcıları yönet"
+
+msgid ""
+"Manage your assigned courses, assessments and student learning outcomes."
+msgstr ""
+"Derslerinizi, değerlendirmelerinizi ve öğrencilerin öğrenme çıktılarını "
+"yönetin."
+
+msgid "New course assignment"
+msgstr "Yeni ders görevi"
+
+msgid "New course enrollment"
+msgstr "Yeni ders kaydı"
+
+msgid "New learning outcome results"
+msgstr "Yeni öğrenme çıktısı sonuçları"
+
+msgid "New user account"
+msgstr "Yeni kullanıcı hesabı"
+
+msgid "Open Observatory"
+msgstr "Gözlemevini aç"
+
+msgid "Open gradebook"
+msgstr "Not tablosunu aç"
+
+msgid "Outcome changes are shown after a comparable visit."
+msgstr ""
+"Çıktı değişiklikleri karşılaştırılabilir bir girişten sonra gösterilir."
+
+#, python-format
+msgid "PO%(number)s changed by %(delta)s points"
+msgstr "PO%(number)s %(delta)s puan değişti"
+
+msgid "Students enrolled"
+msgstr "Öğrenci kaydedildi"
+
+msgid "Your measured performance report is ready"
+msgstr "Performans raporunuz hazır"
+
+#, python-format
+msgid "Your strongest measured competency is %(title)s."
+msgstr "En güçlü yetkinliğiniz: %(title)s."
+
+msgid "Detected this visit"
+msgstr "Bu girişte fark edildi"
+
+msgid "Development lighting preview"
+msgstr "Geliştirme ışık önizlemesi"
+
+msgid "Mark all as read"
+msgstr "Tümünü okundu say"
+
+msgid "Mark as read"
+msgstr "Okundu say"
+
+msgid "No activity to show yet."
+msgstr "Henüz gösterilecek etkinlik yok."
+
+msgid "Previous sign-in"
+msgstr "Önceki giriş"
+
+msgid "Since your last visit"
+msgstr "Son girişinizden beri"
+
+msgid "Workspace activity"
+msgstr "Çalışma alanı etkinliği"
+
+msgid "You’re up to date. No changes to show since your last visit."
+msgstr "Her şey güncel. Son girişinizden beri bir değişiklik yok."
+
+msgid "Activity pages"
+msgstr "Etkinlik sayfaları"
+
+msgid "Grade import committed"
+msgstr "Not aktarımı kaydedildi"
+
+msgid "Grade import rejected"
+msgstr "Not aktarımı reddedildi"
+
+msgid "Syllabus version saved"
+msgstr "İzlence sürümü kaydedildi"
+
+msgid "Course set up from syllabus"
+msgstr "Ders izlenceden kuruldu"
+
+msgid "Outcome mappings saved"
+msgstr "Çıktı bağlantıları kaydedildi"
+
+msgid "User created"
+msgstr "Kullanıcı oluşturuldu"
+
+msgid "User updated"
+msgstr "Kullanıcı güncellendi"
+
+#, python-format
+msgid "%(n)s participant"
+msgid_plural "%(n)s participants"
+msgstr[0] "%(n)s katılımcı"
+
+#, python-format
+msgid "%(n)s student"
+msgid_plural "%(n)s students"
+msgstr[0] "%(n)s öğrenci"
+
+#, python-format
+msgid "%(n)s instructor"
+msgid_plural "%(n)s instructors"
+msgstr[0] "%(n)s öğretim üyesi"
+
+#, python-format
+msgid "%(n)s active account showing as online"
+msgid_plural "%(n)s active accounts showing as online"
+msgstr[0] "%(n)s hesap çevrimiçi görünüyor"
+
+#, python-format
+msgid "%(count)s import requires review."
+msgid_plural "%(count)s imports require review."
+msgstr[0] "%(count)s aktarım incelenmeli."
+
+#, python-format
+msgid "%(count)s new result is available."
+msgid_plural "%(count)s new results are available."
+msgstr[0] "%(count)s yeni sonuç var."
+
+#, python-format
+msgid "%(count)s course was assigned to you."
+msgid_plural "%(count)s courses were assigned to you."
+msgstr[0] "Size %(count)s ders atandı."
+
+#, python-format
+msgid "%(count)s user account was created."
+msgid_plural "%(count)s user accounts were created."
+msgstr[0] "%(count)s kullanıcı hesabı oluşturuldu."
+
+#, python-format
+msgid "%(count)s grade was updated."
+msgid_plural "%(count)s grades were updated."
+msgstr[0] "%(count)s not güncellendi."
+
+#, python-format
+msgid "%(count)s update since your last visit."
+msgid_plural "%(count)s updates since your last visit."
+msgstr[0] "Son girişinizden beri %(count)s yenilik var."
+
+#, python-format
+msgid "%(count)s grade is awaiting publication."
+msgid_plural "%(count)s grades are awaiting publication."
+msgstr[0] "%(count)s not yayımlanmayı bekliyor."
+
+#, python-format
+msgid "%(count)s grade entry is missing."
+msgid_plural "%(count)s grade entries are missing."
+msgstr[0] "%(count)s not henüz girilmedi."
+
+#, python-format
+msgid "%(count)s program outcome is below threshold."
+msgid_plural "%(count)s program outcomes are below threshold."
+msgstr[0] "%(count)s program çıktısı eşiğin altında."
+
+#, python-format
+msgid "%(count)s course section is awaiting an instructor."
+msgid_plural "%(count)s course sections are awaiting instructors."
+msgstr[0] "%(count)s ders şubesi öğretim üyesi bekliyor."

@@ -5,4 +5,4 @@
 <dt>{% translate "Role" %}</dt><dd>{{ user.get_role_display }}</dd><dt>{% translate "Department" %}</dt><dd>{{ user.department|default:"—" }}</dd>
 {% if user.student_number %}<dt>{% translate "Student number" %}</dt><dd>{{ user.student_number }}</dd>{% endif %}
 {% if user.instructor_identifier %}<dt>{% translate "Instructor identifier" %}</dt><dd>{{ user.instructor_identifier }}</dd>{% endif %}
-</dl><a class="button secondary" href="{% url 'activity-privacy' %}">Activity &amp; privacy</a> <a class="button secondary" href="{% url 'password_change' %}">{% translate "Change password" %}</a></section>{% endblock %}
+</dl><a class="button secondary" href="{% url 'activity-privacy' %}">{% translate "Activity &amp; privacy" %}</a> <a class="button secondary" href="{% url 'password_change' %}">{% translate "Change password" %}</a></section>{% endblock %}

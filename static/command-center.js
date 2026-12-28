@@ -24,7 +24,7 @@ if (command) {
     register(window.gettext("Academic Wrapped"),()=>location.assign(obs+"?open=wrapped"));
     register(window.gettext("Outcomia profile card"),()=>location.assign(obs+"?open=card"));
   }
-  themeNames.forEach(([theme,label])=>register(window.gettext("Theme: ")+label,()=>setTheme(theme)));
+  themeNames.forEach(([theme,label])=>register(window.gettext("Theme: ")+window.gettext(label),()=>setTheme(theme)));
   function rank(title,query) {
     const text=title.toLowerCase();
     const exact=text.indexOf(query);

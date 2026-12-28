@@ -1,3 +1,4 @@
+from django.conf import settings
 from django.contrib import admin
 from django.db import OperationalError, connection
 from django.http import JsonResponse
@@ -14,7 +15,7 @@ def health(request):
             cursor.execute("SELECT 1")
     except OperationalError:
         return JsonResponse({"status": "unavailable"}, status=503)
-    response = JsonResponse({"status": "ok"})
+    response = JsonResponse({"status": "ok", "version": settings.APP_VERSION})
     response["Cache-Control"] = "no-store"
     return response
 

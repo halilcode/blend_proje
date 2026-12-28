@@ -345,7 +345,7 @@ def role_content(user, context):
             actions = [(_("Open gradebook"), reverse("grade-grid", args=[first.pk])),
                        (_("Manage assessments"), reverse("offering", args=[first.pk])),
                        (_("My courses"), "#assigned-offerings")]
-            missing = next((value for label, value in context.get("overview", []) if label == "Missing grade entries"), 0)
+            missing = next((value for label, value in context.get("overview", []) if label == _("Missing grade entries")), 0)
             if not secondary and missing:
                 secondary = count_message(missing, "%(count)s grade entry is missing.", "%(count)s grade entries are missing.")
             term = first.term

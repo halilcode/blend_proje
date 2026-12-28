@@ -1,12 +1,12 @@
-{% extends 'base.html' %}
-{% block title %}Activity administration · Outcomia{% endblock %}
+{% extends 'base.html' %}{% load i18n %}
+{% block title %}{% translate "Activity administration" %} · Outcomia{% endblock %}
 {% block content %}
-<div class="heading"><div><h1>Activity administration</h1><p class="muted">Institution-wide sharing and retention policy.</p></div><a class="button secondary" href="{% url 'manage-associations' 'enrollments' %}">Manage enrollments</a></div>
-<section class="panel"><h2>Activity policy</h2><form class="activity-settings" method="post">{% csrf_token %}{{ form.as_p }}<button>Save policy</button></form></section>
+<div class="heading"><div><h1>{% translate "Activity administration" %}</h1><p class="muted">{% translate "Institution-wide sharing and retention policy." %}</p></div><a class="button secondary" href="{% url 'manage-associations' 'enrollments' %}">{% translate "Manage enrollments" %}</a></div>
+<section class="panel"><h2>{% translate "Activity policy" %}</h2><form class="activity-settings" method="post">{% csrf_token %}{{ form.as_p }}<button>{% translate "Save policy" %}</button></form></section>
 <section class="panel">
-  <div class="participant-list-heading"><div><h2>Platform activity</h2><p class="muted">{{ visible_online }} active account{{ visible_online|pluralize }} showing as online</p></div>
-  <form method="get" class="actions"><label>Search accounts <input type="search" name="q" value="{{ q }}" maxlength="100"></label><button class="secondary">Search</button></form></div>
-  <ul class="participant-activity-list">{% for entry in page %}<li><span>{{ entry.user.get_full_name|default:entry.user.username }} · {{ entry.user.get_role_display }}</span><span>{% include 'activity_time.html' with value=entry.last_active_at %}</span></li>{% empty %}<li>No matching activity records.</li>{% endfor %}</ul>
-  {% if page.has_other_pages %}<nav class="participant-pagination">{% if page.has_previous %}<a href="?q={{ q|urlencode }}&amp;page={{ page.previous_page_number }}">Previous</a>{% endif %}<span>Page {{ page.number }} of {{ page.paginator.num_pages }}</span>{% if page.has_next %}<a href="?q={{ q|urlencode }}&amp;page={{ page.next_page_number }}">Next</a>{% endif %}</nav>{% endif %}
+  <div class="participant-list-heading"><div><h2>{% translate "Platform activity" %}</h2><p class="muted">{% blocktranslate count n=visible_online %}{{ n }} active account showing as online{% plural %}{{ n }} active accounts showing as online{% endblocktranslate %}</p></div>
+  <form method="get" class="actions"><label>{% translate "Search accounts" %} <input type="search" name="q" value="{{ q }}" maxlength="100"></label><button class="secondary">{% translate "Search" %}</button></form></div>
+  <ul class="participant-activity-list">{% for entry in page %}<li><span>{{ entry.user.get_full_name|default:entry.user.username }} · {{ entry.user.get_role_display }}</span><span>{% include 'activity_time.html' with value=entry.last_active_at %}</span></li>{% empty %}<li>{% translate "No matching activity records." %}</li>{% endfor %}</ul>
+  {% if page.has_other_pages %}<nav class="participant-pagination">{% if page.has_previous %}<a href="?q={{ q|urlencode }}&amp;page={{ page.previous_page_number }}">{% translate "Previous" %}</a>{% endif %}<span>{% blocktranslate with page=page.number pages=page.paginator.num_pages %}Page {{ page }} of {{ pages }}{% endblocktranslate %}</span>{% if page.has_next %}<a href="?q={{ q|urlencode }}&amp;page={{ page.next_page_number }}">{% translate "Next" %}</a>{% endif %}</nav>{% endif %}
 </section>
 {% endblock %}
