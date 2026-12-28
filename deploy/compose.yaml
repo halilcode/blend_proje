@@ -34,9 +34,12 @@ services:
     environment:
       DEBUG: "0"
       SECRET_KEY: ${SECRET_KEY:?}
-      ALLOWED_HOSTS: ${SITE_HOST:?},127.0.0.1
-      SECURE_SSL_REDIRECT: "0" # no domain name, so no HTTPS yet
-      SECURE_COOKIES: "0"
+      ALLOWED_HOSTS: ${SITE_HOST:?},127.0.0.1,${SITE_DOMAIN:-localhost}
+      SECURE_SSL_REDIRECT: "0" # Cloudflare redirects visitors; the health check uses plain HTTP
+      # Set by tunnel.sh when the site gets an https:// address.
+      SECURE_COOKIES: ${HTTPS:-0}
+      OUTCOMIA_TRUST_HTTPS_PROXY: ${HTTPS:-0}
+      CSRF_TRUSTED_ORIGINS: ${SITE_ORIGIN:-}
       POSTGRES_HOST: db
       POSTGRES_DB: outcomia
       POSTGRES_USER: outcomia
@@ -58,5 +61,18 @@ services:
       start_period: 90s
       retries: 6
     mem_limit: 768m
+  # Connects out to Cloudflare, which serves the site at https://SITE_DOMAIN.
+  # No port and no other web server on the machine is involved.
+  tunnel:
+    image: cloudflare/cloudflared:latest
+    profiles: ["tunnel"]
+    restart: unless-stopped
+    command: ["tunnel", "--no-autoupdate", "--protocol", "http2", "run"]
+    environment:
+      TUNNEL_TOKEN: ${TUNNEL_TOKEN:-}
+    depends_on:
+      web:
+        condition: service_healthy
+    mem_limit: 128m
 volumes:
   data:
