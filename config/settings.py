@@ -74,7 +74,13 @@ LANGUAGES = [("en", "English"), ("tr", "Türkçe")]
 LOCALE_PATHS = [BASE_DIR / "locale"]
 TIME_ZONE = "Europe/Istanbul"
 USE_TZ = True
-SESSION_COOKIE_SECURE = CSRF_COOKIE_SECURE = not DEBUG
+# A server without a domain name has no HTTPS; it must opt out of secure cookies explicitly.
+SESSION_COOKIE_SECURE = CSRF_COOKIE_SECURE = os.getenv("SECURE_COOKIES", "0" if DEBUG else "1") == "1"
+# Browsers share cookies between ports of one address, so another Django site on the
+# same server would overwrite the default names and sign people out.
+SESSION_COOKIE_NAME = "outcomia_session"
+CSRF_COOKIE_NAME = "outcomia_csrf"
+APP_VERSION = os.getenv("APP_VERSION", "")
 
 STATIC_ROOT = BASE_DIR / os.getenv("STATIC_ROOT", "staticfiles")
 

@@ -115,19 +115,35 @@ jobs:
           path: postgresql-*
 
   deploy:
-    name: Deploy to Render
+    name: Deploy to the server
     needs: [lint, test, browser]
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    environment: production
+    environment:
+      name: production
+      url: http://45.143.11.107:8090
+    concurrency: production
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      SITE: http://45.143.11.107:8090
     steps:
-      - name: Trigger the deployment
-        env:
-          DEPLOY_HOOK: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
+      # The server follows the `production` branch (deploy/update.sh), so no server
+      # password or key is stored on GitHub.
+      - name: Release this commit
         run: |
-          if [ -z "$DEPLOY_HOOK" ]; then
-            echo "::warning::RENDER_DEPLOY_HOOK_URL is not set, nothing was deployed."
-            exit 0
-          fi
-          curl --fail --silent --show-error --request POST "$DEPLOY_HOOK" > /dev/null
-          echo "Deployment requested for $GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"
+          gh api -X PATCH "repos/$GITHUB_REPOSITORY/git/refs/heads/production" -f sha="$GITHUB_SHA" -F force=true ||
+            gh api -X POST "repos/$GITHUB_REPOSITORY/git/refs" -f ref=refs/heads/production -f sha="$GITHUB_SHA"
+      - name: Wait until the site runs this commit
+        run: |
+          for attempt in $(seq 60); do
+            version="$(curl --silent --max-time 5 "$SITE/healthz/" | jq -r .version 2>/dev/null || true)"
+            if [ "$version" = "$GITHUB_SHA" ]; then
+              echo "Live: $SITE runs $GITHUB_SHA" | tee -a "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "::error::The site did not switch to $GITHUB_SHA (it reports '$version')."
+          exit 1
