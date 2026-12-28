@@ -6,6 +6,7 @@ from django.db import transaction
 from django.db.models import Case, DateTimeField, Exists, F, IntegerField, OuterRef, Q, Subquery, Value, When
 from django.db.models.functions import Lower
 from django.utils import timezone
+from django.utils.translation import gettext_lazy
 
 from . import models as m
 from .policies import is_admin, is_student
@@ -21,6 +22,14 @@ def activity_policy():
 
 def peer_visibility(viewer, policy):
     return policy.peer_sharing_enabled and not getattr(getattr(viewer, "presence", None), "hide_peer_presence", False)
+
+
+STATUS = {"online": gettext_lazy("Online"), "away": gettext_lazy("Away"), "offline": gettext_lazy("Offline"),
+          "never": gettext_lazy("Never active")}
+
+
+def status_label(status):
+    return STATUS.get(status, "")
 
 
 def presence_status(value, at):
@@ -162,6 +171,7 @@ def public_participant(row, at):
         "role_key": row.role,
         "department": str(row.department) if row.department_id else "",
         "status": presence_status(row.visible_presence, at) if row.can_show_presence else "",
+        "status_label": status_label(presence_status(row.visible_presence, at)) if row.can_show_presence else "",
         "course_activity": row.visible_course_time,
         "can_show_course_time": row.can_show_course_time,
     }

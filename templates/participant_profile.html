@@ -1,7 +1,7 @@
-{% extends 'base.html' %}
-{% block title %}Participant profile · Outcomia{% endblock %}
+{% extends 'base.html' %}{% load i18n %}
+{% block title %}{% translate "Participant profile" %} · Outcomia{% endblock %}
 {% block content %}
-<a class="backlink" href="{% url 'course-participants' offering.pk %}">← Participants</a>
-<h1>Participant profile</h1>
+<a class="backlink" href="{% url 'course-participants' offering.pk %}">{% translate "← Participants" %}</a>
+<h1>{% translate "Participant profile" %}</h1>
 <section class="panel">{% include 'participant_details.html' %}</section>
 {% endblock %}

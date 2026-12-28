@@ -121,13 +121,13 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: production
-      url: http://45.143.11.107:8090
+      url: https://outcomia.keyubu.link
     concurrency: production
     permissions:
       contents: write
     env:
       GH_TOKEN: ${{ github.token }}
-      SITE: http://45.143.11.107:8090
+      SITE: https://outcomia.keyubu.link
     steps:
       # The server follows the `production` branch (deploy/update.sh), so no server
       # password or key is stored on GitHub.

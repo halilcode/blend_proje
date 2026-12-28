@@ -62,10 +62,12 @@ def contribution(request, department_id):
     form.fields["version"] = forms.CharField(widget=forms.HiddenInput)
     students = m.User.objects.filter(department=department, role="student", enrollment__offering__in=base).distinct()
     form.fields["student"] = forms.ModelChoiceField(queryset=students, required=False, label=_("Preview for student"))
+    offering_names = {row.pk: str(row) for row in offerings}
+    outcome_numbers = {row.pk: row.number for row in outcomes}
     for key, name in keys.items():
         form.fields[name] = forms.IntegerField(
             min_value=1, max_value=5, required=False, initial=current.get(key),
-            widget=forms.NumberInput(attrs={"aria-label": f"Offering {key[0]}, outcome {key[1]}", "data-level": ""}),
+            widget=forms.NumberInput(attrs={"aria-label": f"{offering_names[key[0]]} → PO {outcome_numbers[key[1]]}", "data-level": ""}),
         )
 
     def snapshot(weights):
@@ -110,7 +112,7 @@ def contribution(request, department_id):
                     m.AuditLog.objects.create(actor=actor, action="Contribution matrix updated",
                                               detail={"department": department.pk, "term": term, "changes": changes})
             if not is_preview:
-                messages.success(request, f"{len(changes)} contributions saved.")
+                messages.success(request, _("%(count)s contributions saved.") % {"count": len(changes)})
                 return redirect(request.get_full_path())
         except (signing.BadSignature, ValidationError) as exc:
             form.add_error(None, str(exc))

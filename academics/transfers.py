@@ -104,19 +104,19 @@ def preview_grades(upload, offering, assessment, student_column, points_column):
         try:
             identifier = clean_identifier(row[student_index])
             if identifier in seen:
-                raise ValidationError(f"Duplicate student {identifier}.")
+                raise ValidationError(_("Duplicate student %(number)s.") % {"number": identifier})
             seen.add(identifier)
             enrollment = roster.get(identifier)
             if not enrollment:
-                raise ValidationError(f"Student {identifier} is not enrolled in this offering.")
+                raise ValidationError(_("Student %(number)s is not enrolled in this offering.") % {"number": identifier})
             points = grade_field.clean(clean_points(row[points_index]))
             records.append([enrollment.pk, identifier, str(points), revisions.get(enrollment.pk, 0)])
         except IndexError:
-            errors.append(f"Row {number}: Missing a mapped cell.")
+            errors.append(_("Row %(row)s: Missing a mapped cell.") % {"row": number})
         except ValidationError as exc:
-            errors.append(f"Row {number}: {' '.join(exc.messages)}")
+            errors.append(_("Row %(row)s: %(problem)s") % {"row": number, "problem": " ".join(exc.messages)})
     if not records and not errors:
-        errors.append("The file contains no grade rows.")
+        errors.append(_("The file contains no grade rows."))
     return records, errors
 
 
@@ -140,7 +140,7 @@ def grade_import(request, pk, assessment_id):
     if request.method == "POST" and request.POST.get("token"):
         draft = request.session.get("grade_preview", {})
         if (draft.get("token"), draft.get("assessment")) != (request.POST["token"], assessment.pk):
-            errors = ["The preview is no longer available. Upload the file again."]
+            errors = [_("The preview is no longer available. Upload the file again.")]
         else:
             roster = offering.enrollment_set.in_bulk()
             try:
@@ -153,10 +153,10 @@ def grade_import(request, pk, assessment_id):
                     AuditLog.objects.create(offering=offering, actor=request.user, action="Grade import committed",
                                             detail={"batch": batch.pk, "assessment": assessment.pk, "rows": len(changes)})
             except (KeyError, ValidationError):
-                errors = ["Grades or enrollment changed after preview. Upload the file again."]
+                errors = [_("Grades or enrollment changed after preview. Upload the file again.")]
             else:
                 request.session.pop("grade_preview", None)
-                messages.success(request, f"{len(changes)} grades imported.")
+                messages.success(request, _("%(count)s grades imported.") % {"count": len(changes)})
                 return redirect("grade-import", pk=pk, assessment_id=assessment_id)
     elif form.is_valid():
         request.session.pop("grade_preview", None)
@@ -167,7 +167,7 @@ def grade_import(request, pk, assessment_id):
         except ValidationError as exc:
             errors = exc.messages
         except Exception:
-            errors = ["The file could not be read as the selected format."]
+            errors = [_("The file could not be read as the selected format.")]
         if records and not errors:
             token = uuid.uuid4().hex
             request.session["grade_preview"] = {
@@ -226,9 +226,9 @@ def syllabus(request, pk):
                     version = SyllabusVersion.objects.create(offering=offering, actor=request.user, content=data)
                     AuditLog.objects.create(offering=offering, actor=request.user, action="Syllabus version saved",
                                             detail={"version": version.pk, "mappings_added": applied})
-                confirmation = "Reviewed syllabus version saved."
+                confirmation = _("Reviewed syllabus version saved.")
                 if applied is not None:
-                    confirmation += f" {applied} assessment-to-learning-outcome mappings added."
+                    confirmation += " " + _("%(count)s assessment-to-learning-outcome mappings added.") % {"count": applied}
                 messages.success(request, confirmation)
                 return redirect("syllabus", pk=pk)
             upload = request.FILES.get("file")

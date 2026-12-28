@@ -1,1 +1,1 @@
-{% if value %}<time data-relative-time datetime="{{ value|date:'c' }}" title="{{ value|date:'F j, Y · H:i T' }}">{{ value|date:'M j, Y · H:i' }}</time>{% else %}<span class="muted">{{ empty_label|default:"No recorded access" }}</span>{% endif %}
+{% load i18n %}{% if value %}<time data-relative-time datetime="{{ value|date:'c' }}" title="{{ value|date:'F j, Y · H:i T' }}">{{ value|date:'M j, Y · H:i' }}</time>{% else %}<span class="muted">{{ empty_label|default:_("No recorded access") }}</span>{% endif %}

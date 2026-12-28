@@ -1,5 +1,7 @@
 from django.db.models import Count, Q
 
+from django.utils.translation import gettext as _
+
 from .models import Assessment, ProgramOutcome
 from .scoring import profile
 
@@ -62,7 +64,7 @@ def outcome_flow(outcome, score):
                                   "weight": assessment.weight, "missing": assessment.value is None})
                 else:
                     assessment_ids[assessment.label] = add_node(
-                        0, assessment.label, assessment.value, "Points ÷ assessment maximum × 100",
+                        0, assessment.label, assessment.value, _("Points ÷ assessment maximum × 100"),
                         learning_id, assessment.weight,
                     )
     return {"nodes": nodes, "links": links}

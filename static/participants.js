@@ -56,10 +56,10 @@
       if (Number.isNaN(date.valueOf())) return;
       const seconds = Math.max(0, (now - date) / 1000);
       const days = dayIndex(now) - dayIndex(date);
-      if (seconds < 60) label.textContent = "Just now";
+      if (seconds < 60) label.textContent = window.gettext("Just now");
       else if (days === 0 && seconds < 3600) label.textContent = rtf.format(-Math.floor(seconds / 60), "minute");
       else if (days === 0) label.textContent = rtf.format(-Math.floor(seconds / 3600), "hour");
-      else if (days === 1) label.textContent = "Yesterday at " + clock.format(date);
+      else if (days === 1) label.textContent = window.gettext("Yesterday at ") + clock.format(date);
       else if (days < 7) label.textContent = rtf.format(-days, "day");
       else label.textContent = calendar.format(date);
       label.title = exact.format(date);
@@ -119,7 +119,7 @@
     const controller = new AbortController();
     profileRequest = controller;
     opener = link;
-    body.textContent = "Loading participant…";
+    body.textContent = window.gettext("Loading participant…");
     if (!drawer.open) drawer.showModal();
     close.focus();
     try {
@@ -132,7 +132,7 @@
       body.replaceChildren(...fragment.body.childNodes);
       refreshDates(body);
     } catch {
-      if (!controller.signal.aborted) body.textContent = "This participant profile could not be opened.";
+      if (!controller.signal.aborted) body.textContent = window.gettext("This participant profile could not be opened.");
     }
   });
 
