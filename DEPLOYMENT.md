@@ -23,7 +23,12 @@ bash /opt/outcomia/deploy/install.sh
 
 Betik parolaları üretir, `deploy/server.env` dosyasına yazar ve site adresini gösterir. PostgreSQL, Redis ve site ayrı bir Docker projesinde çalışır, sunucudaki diğer projelere dokunmaz.
 
-Alan adı olmadığı için site HTTP ile çalışır. Yalnızca kurgusal demo verisi için uygundur: gerçek öğrenci verisinden önce alan adı, HTTPS, yedekleme eklenmeli ve demo hesapları kapatılmalıdır. Render'a kurmak isterseniz `render.yaml` hazırdır.
+Alan adı eklemek için iki yol var, sonradan birinden diğerine geçilebilir:
+
+- `bash deploy/domain.sh`: adres sunucuya yönlendirilmişse sunucudaki nginx üzerinden, HTTPS sertifikasıyla açar.
+- `bash deploy/tunnel.sh`: Cloudflare tüneli kullanır, port ve nginx gerektirmez.
+
+Alan adı olmadan site HTTP ile çalışır. Yalnızca kurgusal demo verisi için uygundur: gerçek öğrenci verisinden önce alan adı, HTTPS, yedekleme eklenmeli ve demo hesapları kapatılmalıdır. Render'a kurmak isterseniz `render.yaml` hazırdır.
 
 Güncelleme günlüğü: `journalctl -u outcomia-update`
 
