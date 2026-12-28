@@ -1,0 +1,161 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\nLanguage: tr\nPlural-Forms: nplurals=1; plural=0;\n"
+
+msgid " available actions"
+msgstr " kullanılabilir işlem"
+
+msgid " courses with complete assessment records"
+msgstr " değerlendirme kayıtları tamamlanmış ders"
+
+msgid " measured outcomes"
+msgstr " ölçülen çıktı"
+
+msgid " measured · "
+msgstr " ölçülen · "
+
+msgid " outcomes with published evidence."
+msgstr " çıktının yayımlanmış kanıtı var."
+
+msgid " points compared with "
+msgstr " puan fark · "
+
+msgid "2D view · Use the outcome buttons to inspect evidence"
+msgstr "2B görünüm · Kanıtları incelemek için çıktı düğmelerini kullanın"
+
+msgid "Academic DNA"
+msgstr "Akademik DNA"
+
+msgid "Academic Globe"
+msgstr "Akademik Küre"
+
+msgid "Academic Wrapped"
+msgstr "Dönem özeti"
+
+msgid "Assessments"
+msgstr "Değerlendirmeler"
+
+msgid "Change from previous term: "
+msgstr "Önceki döneme göre değişim: "
+
+msgid "Courses"
+msgstr "Dersler"
+
+msgid "Courses completed"
+msgstr "Tamamlanan dersler"
+
+msgid "Courses with every configured assessment published and graded. This reflects assessment records."
+msgstr "Tüm değerlendirmeleri yayımlanmış ve notlandırılmış dersler."
+
+msgid "Drag to rotate · Select a node to explore"
+msgstr "Döndürmek için sürükleyin · İncelemek için bir düğüm seçin"
+
+msgid "Each measured outcome shapes the radius and intensity of one segment."
+msgstr "Ölçülen her çıktı bir bölümün yarıçapını ve yoğunluğunu belirler."
+
+msgid "Follow your published evidence for "
+msgstr "Yayımlanan kanıtları inceleyin · "
+
+msgid "Hide"
+msgstr "Gizle"
+
+msgid "Hypothetical points"
+msgstr "Varsayımsal puan"
+
+msgid "Learning outcomes"
+msgstr "Öğrenme çıktıları"
+
+msgid "Lowest measured score "
+msgstr "En düşük ölçülen puan "
+
+msgid "Lowest measured: "
+msgstr "En düşük ölçülen çıktı: "
+
+msgid "Measured mean / 100 · "
+msgstr "Ölçülen ortalama / 100 · "
+
+msgid "Measured mean: "
+msgstr "Ölçülen ortalama: "
+
+msgid "Measured outcomes chart"
+msgstr "Ölçülen çıktılar grafiği"
+
+msgid "Measured score"
+msgstr "Ölçülen puan"
+
+msgid "Measured score "
+msgstr "Ölçülen puan "
+
+msgid "No matching actions"
+msgstr "Eşleşen işlem yok"
+
+msgid "No published evidence"
+msgstr "Yayımlanmış kanıt yok"
+
+msgid "Open complete evidence ↗"
+msgstr "Tüm kanıtları aç ↗"
+
+msgid "Outcomia profile card"
+msgstr "Outcomia profil kartı"
+
+msgid "Pause"
+msgstr "Duraklat"
+
+msgid "Play journey"
+msgstr "Dönemleri oynat"
+
+msgid "Program outcome"
+msgstr "Program çıktısı"
+
+msgid "Program outcomes"
+msgstr "Program çıktıları"
+
+msgid "Provisional score"
+msgstr "Geçici puan"
+
+msgid "Semester overview"
+msgstr "Dönem özeti"
+
+msgid "Show"
+msgstr "Göster"
+
+msgid "Strongest: "
+msgstr "En güçlü çıktı: "
+
+msgid "Theme: "
+msgstr "Tema: "
+
+msgid "There is insufficient published evidence for this insight."
+msgstr "Bu değerlendirme için yeterli yayımlanmış kanıt yok."
+
+msgid "Time Machine"
+msgstr "Zaman makinesi"
+
+msgid "Two-dimensional DNA score preview"
+msgstr "İki boyutlu DNA puanı önizlemesi"
+
+msgid "Unavailable"
+msgstr "Veri yok"
+
+msgid "Unsaved changes"
+msgstr "Kaydedilmemiş değişiklikler"
+
+msgid "Your Academic DNA"
+msgstr "Akademik DNA’nız"
+
+msgid "Your academic challenges"
+msgstr "Gelişime açık alanlarınız"
+
+msgid "Your biggest improvement"
+msgstr "En büyük ilerlemeniz"
+
+msgid "Your complete semester overview"
+msgstr "Döneminizin genel özeti"
+
+msgid "Your semester in motion"
+msgstr "Döneminizin seyri"
+
+msgid "Your strongest competency"
+msgstr "En güçlü yetkinliğiniz"
+
+msgid "unavailable"
+msgstr "veri yok"

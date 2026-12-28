@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block title %}Course Engagement · {{ offering.course.code }} · Outcomia{% endblock %}
+{% block content %}
+<header class="participant-header"><p class="eyebrow">{{ offering }} </p><h1>Course Engagement</h1>
+  <p class="muted">Recorded Outcomia activity for currently enrolled students. Some activity may predate tracking or the retention window.</p></header>
+{% include 'participant_nav.html' with current='engagement' %}
+<div class="participant-metrics">
+  <article class="panel"><span>Enrolled students</span><strong>{{ stats.enrolled }}</strong></article>
+  <article class="panel"><span>Active today</span><strong>{{ stats.today }}</strong></article>
+  <article class="panel"><span>Active in the last 7 days</span><strong>{{ stats.week }}</strong></article>
+  <a class="panel" href="{% url 'course-participants' offering.pk %}?engagement=never"><span>No recorded access</span><strong>{{ stats.never }}</strong></a>
+  <a class="panel" href="{% url 'course-participants' offering.pk %}?engagement=inactive7"><span>Inactive over 7 days</span><strong>{{ stats.inactive7 }}</strong></a>
+  <a class="panel" href="{% url 'course-participants' offering.pk %}?engagement=inactive14"><span>Inactive over 14 days</span><strong>{{ stats.inactive14 }}</strong></a>
+</div>
+<div class="grid">
+  <section class="panel"><h2>Daily unique active students</h2>
+    {% if days %}<div class="participant-chart" aria-label="Recorded daily unique students">
+      {% for day, count in days %}<div><span>{{ day|date:"M j" }}</span><meter min="0" max="{{ chart_max }}" value="{{ count }}">{{ count }}</meter><strong>{{ count }}</strong></div>{% endfor %}
+    </div>{% else %}<p>No daily activity has been recorded for this cohort.</p>{% endif %}
+  </section>
+  <section class="panel"><h2>Weekly engagement</h2>
+    <ul class="participant-activity-list">{% for first,last,count in weeks %}<li><span>{{ first|date:"M j" }} – {{ last|date:"M j" }}</span><strong>{{ count }}</strong></li>{% empty %}<li>No weekly activity has been recorded.</li>{% endfor %}</ul>
+    <h2>Participation distribution</h2><div class="participant-chart">
+      {% for label, count in participation %}<div><span>{{ label }}</span><meter min="0" max="{{ stats.enrolled|default:1 }}" value="{{ count }}">{{ count }}</meter><strong>{{ count }}</strong></div>{% endfor %}
+    </div>
+    <p class="muted">Activity measures access to Outcomia. It does not measure academic performance.</p>
+  </section>
+</div>
+{% endblock %}

@@ -1,0 +1,61 @@
+Offering 1, published assessment 1
+
+Offering roster (70 rows)
+Sort  (cost=18.04..18.21 rows=70 width=218) (actual time=0.160..0.164 rows=70 loops=1)
+  Sort Key: academics_user.student_number
+  Sort Method: quicksort  Memory: 41kB
+  Buffers: shared hit=10
+  ->  Hash Join  (cost=11.44..15.89 rows=70 width=218) (actual time=0.055..0.088 rows=70 loops=1)
+        Hash Cond: (academics_user.id = academics_enrollment.student_id)
+        Buffers: shared hit=7
+        ->  Seq Scan on academics_user  (cost=0.00..4.14 rows=114 width=193) (actual time=0.005..0.019 rows=114 loops=1)
+              Buffers: shared hit=3
+        ->  Hash  (cost=10.57..10.57 rows=70 width=25) (actual time=0.034..0.034 rows=70 loops=1)
+              Buckets: 1024  Batches: 1  Memory Usage: 13kB
+              Buffers: shared hit=4
+              ->  Bitmap Heap Scan on academics_enrollment  (cost=4.69..10.57 rows=70 width=25) (actual time=0.012..0.018 rows=70 loops=1)
+                    Recheck Cond: (offering_id = 1)
+                    Heap Blocks: exact=3
+                    Buffers: shared hit=4
+                    ->  Bitmap Index Scan on academics_enrollment_offering_id_1e0b074d  (cost=0.00..4.68 rows=70 width=0) (actual time=0.007..0.007 rows=70 loops=1)
+                          Index Cond: (offering_id = 1)
+                          Buffers: shared hit=1
+Planning:
+  Buffers: shared hit=212 read=11
+Planning Time: 0.542 ms
+Execution Time: 0.202 ms
+
+Published assessment grades (65 rows)
+Nested Loop  (cost=0.28..20.04 rows=65 width=21) (actual time=0.012..0.029 rows=65 loops=1)
+  Buffers: shared hit=7
+  ->  Seq Scan on academics_assessment  (cost=0.00..1.30 rows=1 width=8) (actual time=0.004..0.006 rows=1 loops=1)
+        Filter: (published AND (id = 1))
+        Rows Removed by Filter: 23
+        Buffers: shared hit=1
+  ->  Index Scan using academics_grade_assessment_id_29a0ee0e on academics_grade  (cost=0.28..18.09 rows=65 width=21) (actual time=0.006..0.014 rows=65 loops=1)
+        Index Cond: (assessment_id = 1)
+        Buffers: shared hit=6
+Planning:
+  Buffers: shared hit=3
+Planning Time: 0.101 ms
+Execution Time: 0.043 ms
+
+Scoring service published grades (131 rows)
+Hash Join  (cost=1.61..40.26 rows=136 width=41) (actual time=0.020..0.151 rows=131 loops=1)
+  Hash Cond: (academics_grade.assessment_id = academics_assessment.id)
+  Buffers: shared hit=16
+  ->  Seq Scan on academics_grade  (cost=0.18..38.20 rows=204 width=41) (actual time=0.008..0.118 rows=191 loops=1)
+        Filter: (enrollment_id = ANY ('{1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,537,545,550}'::bigint[]))
+        Rows Removed by Filter: 1344
+        Buffers: shared hit=15
+  ->  Hash  (cost=1.24..1.24 rows=16 width=8) (actual time=0.007..0.007 rows=16 loops=1)
+        Buckets: 1024  Batches: 1  Memory Usage: 9kB
+        Buffers: shared hit=1
+        ->  Seq Scan on academics_assessment  (cost=0.00..1.24 rows=16 width=8) (actual time=0.001..0.003 rows=16 loops=1)
+              Filter: published
+              Rows Removed by Filter: 8
+              Buffers: shared hit=1
+Planning:
+  Buffers: shared hit=13
+Planning Time: 0.213 ms
+Execution Time: 0.166 ms

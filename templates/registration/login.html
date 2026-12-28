@@ -1,103 +1,28 @@
-<!doctype html>
-<html lang="tr">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Giriş · PO Takip Sistemi</title>
-  <style>
-    :root {
-      --primary: #2563eb;
-      --primary-hover: #1d4ed8;
-      --bg: #f8fafc;
-      --card-bg: #ffffff;
-      --border: #e2e8f0;
-      --text: #1e293b;
-      --text-muted: #64748b;
-      --error-bg: #fef2f2;
-      --error-border: #fecaca;
-      --error-text: #b91c1c;
-    }
-    body {
-      font-family: system-ui, -apple-system, sans-serif;
-      max-width: 420px;
-      margin: 4rem auto;
-      padding: 0 1rem;
-      color: var(--text);
-      background-color: var(--bg);
-      line-height: 1.5;
-    }
-    h1 { margin: 0 0 0.25rem; font-size: 1.5rem; color: #0f172a; }
-    .muted { color: var(--text-muted); margin: 0 0 1.5rem; }
-    .card {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.5rem;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
-    }
-    label { display: block; font-weight: 600; font-size: 0.9rem; margin-bottom: 0.25rem; }
-    input[type="text"], input[type="password"] {
-      width: 100%;
-      box-sizing: border-box;
-      padding: 0.6rem 0.75rem;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      font-size: 1rem;
-      margin-bottom: 1rem;
-      background: #fff;
-      color: var(--text);
-    }
-    input:focus { outline: 2px solid var(--primary); outline-offset: 1px; border-color: var(--primary); }
-    button {
-      width: 100%;
-      padding: 0.65rem;
-      border: none;
-      border-radius: 8px;
-      background: var(--primary);
-      color: #fff;
-      font-size: 1rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    button:hover { background: var(--primary-hover); }
-    .errors {
-      background: var(--error-bg);
-      border: 1px solid var(--error-border);
-      color: var(--error-text);
-      border-radius: 8px;
-      padding: 0.75rem;
-      margin-bottom: 1rem;
-      font-size: 0.9rem;
-    }
-    .back { display: inline-block; margin-top: 1rem; color: var(--text-muted); font-size: 0.9rem; }
-  </style>
-</head>
-<body>
-  <h1>PO Takip Sistemi</h1>
-  <p class="muted">Öğrenci, öğretim üyesi ve bölüm başkanı girişi</p>
-
-  <div class="card">
-    {% if form.errors %}
-      <div class="errors" role="alert">
-        {% for error in form.non_field_errors %}{{ error }}{% empty %}Kullanıcı adı veya parola hatalı.{% endfor %}
-      </div>
-    {% endif %}
-
-    <form method="post" action="{% url 'login' %}">
+{% extends 'base.html' %}{% load i18n %}
+{% load static %}
+{% block title %}{% translate "Sign in" %} · Outcomia{% endblock %}
+{% block layout %}
+{% for message in messages %}<p class="notice login-notice" role="alert">{{ message }}</p>{% endfor %}
+<div class="login-page">
+  <div class="login-art" aria-hidden="true"><img src="{% static 'brand/glass-book.png' %}" alt="" fetchpriority="high"><span></span></div>
+  <header class="login-top"><a class="brand" href="{% url 'login' %}"><img src="{% static 'brand/outcomia.svg' %}" alt="" width="40" height="40">Outcomia</a></header>
+  <main id="main" class="login-content">
+    <p class="login-kicker"><span aria-hidden="true"></span> {% translate "Academic outcomes portal" %}</p>
+    <h1>{% translate "Welcome back." %}</h1>
+    <p class="login-copy">{% translate "Sign in to see how your work contributes to program outcomes." %}</p>
+    <form method="post" class="login-form">
       {% csrf_token %}
-      <label for="{{ form.username.id_for_label }}">Kullanıcı adı</label>
-      <input type="text" name="{{ form.username.html_name }}" id="{{ form.username.id_for_label }}"
-             value="{{ form.username.value|default_if_none:'' }}" autocomplete="username" autofocus required>
-
-      <label for="{{ form.password.id_for_label }}">Parola</label>
-      <input type="password" name="{{ form.password.html_name }}" id="{{ form.password.id_for_label }}"
-             autocomplete="current-password" required>
-
-      <input type="hidden" name="next" value="{{ next }}">
-      <button type="submit">Giriş yap</button>
+      {{ form.non_field_errors }}
+      <div class="form-field"><label for="{{ form.username.id_for_label }}">{% translate "Username" %}</label>{{ form.username }}{{ form.username.errors }}</div>
+      <div class="form-field"><label for="{{ form.password.id_for_label }}">{% translate "Password" %}</label><div class="password-wrap">{{ form.password }}<button type="button" id="password-toggle" aria-controls="{{ form.password.id_for_label }}" aria-pressed="false">{% translate "Show" %}</button></div>{{ form.password.errors }}</div>
+      {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+      <button class="button login-submit">{% translate "Sign in" %} <span aria-hidden="true">→</span></button>
     </form>
-  </div>
-
-  <a class="back" href="{% url 'home' %}">← Ana sayfa</a>
-</body>
-</html>
+    {% if demo_roles %}<details class="demo-chooser"><summary>{% translate "Explore demo accounts" %}</summary>
+    {% for label,names in demo_roles %}<div><strong>{{ label }}</strong>{% for name in names %} <button class="secondary" type="button" data-demo-user="{{ name }}">{{ name }}</button>{% endfor %}</div>{% endfor %}
+    </details>{% endif %}
+  </main>
+  <footer class="login-footer"><strong>{% translate "Acıbadem University" %}</strong><span>{% translate "Department of Computer Engineering" %}</span></footer>
+</div>
+<div class="login-language">{% include "language_switch.html" %}</div>
+{% endblock %}

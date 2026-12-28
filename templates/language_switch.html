@@ -1,0 +1,6 @@
+{% load i18n %}
+<form class="language-switch" action="{% url 'set_language' %}" method="post">
+  {% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}">
+  <button class="secondary" name="language" value="en" lang="en">English</button>
+  <button class="secondary" name="language" value="tr" lang="tr">Türkçe</button>
+</form>

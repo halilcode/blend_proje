@@ -1,0 +1,17 @@
+{% extends 'base.html' %}{% load i18n %}
+{% block title %}{% translate "Grade simulator · Outcomia" %}{% endblock %}
+{% block content %}
+<div class="heading explorer-heading"><div><p class="eyebrow">{% translate "What-if analysis" %}</p><h1>{% translate "Grade simulator" %}</h1><p class="muted">{% translate "Explore hypothetical grades. Official academic records stay unchanged." %}</p></div><a href="{% url 'simulate' %}" class="button secondary">{% translate "Reset simulation" %}</a></div>
+<div class="grid">
+  <section class="panel"><h2>{% translate "Assessment inputs" %}</h2><p class="muted">{% translate "Blank inputs keep the published grade. Choose an assessment to enter a hypothetical score." %}</p>
+    <form method="post">{% csrf_token %}{{ form.non_field_errors }}
+      <div class="sim-fields">{% for field in form %}<details {% if field.errors or field.value or forloop.first %}open{% endif %}><summary>{{ field.label }}</summary><div class="sim-input"><label class="visually-hidden" for="{{ field.id_for_label }}">{% translate "Hypothetical points for" %} {{ field.label }}</label>{{ field }}</div>{{ field.errors }}</details>{% empty %}<p>{% translate "No enrolled assessments." %}</p>{% endfor %}</div>
+      <button>{% translate "Calculate scenario" %}</button>
+    </form>
+  </section>
+  <section class="panel"><div class="section-head"><h2>{% translate "Projected outcomes" %}</h2><div class="legend"><span>{% translate "Actual" %}</span><span class="projected">{% translate "Hypothetical" %}</span></div></div>
+    <div class="radarsurface" data-radar="simulation-data"></div>{{ chart|json_script:"simulation-data" }}
+    {% if results %}<div class="scroll"><table><thead><tr><th>{% translate "Outcome" %}</th><th>{% translate "Actual" %}</th><th>{% translate "Hypothetical" %}</th><th>{% translate "Change" %}</th></tr></thead><tbody>{% for po, old, score, delta in results %}<tr><td>{{ po }}</td><td class="value">{{ old|floatformat:1|default:"—" }}</td><td class="value">{{ score|floatformat:1|default:"—" }}</td><td class="value">{{ delta|floatformat:1|default:"—" }}</td></tr>{% endfor %}</tbody></table></div>{% else %}<p class="muted">{% translate "Calculate a scenario to compare it with the current profile." %}</p>{% endif %}
+  </section>
+</div>
+{% endblock %}

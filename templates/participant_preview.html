@@ -1,0 +1,11 @@
+{% include 'participant_nav.html' with current='overview' %}
+<a href="{% url 'course-participants' offering.pk %}" class="participant-preview panel">
+  <span class="participant-avatar-stack" aria-hidden="true">
+    {% for letters in initials %}<span class="participant-avatar">{{ letters }}</span>{% endfor %}
+    {% if remaining %}<span class="participant-avatar">+{{ remaining }}</span>{% endif %}
+  </span>
+  <span class="participant-preview-copy"><strong>{{ counts.total }} participant{{ counts.total|pluralize }}</strong>
+    {% if show_status %}<small>{{ counts.online }} online</small>{% endif %}
+  </span>
+  <span class="participant-preview-link">View participants <span aria-hidden="true">↗</span></span>
+</a>
