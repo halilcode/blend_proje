@@ -4,7 +4,7 @@
 {% block layout %}
 {% for message in messages %}<p class="notice login-notice" role="alert">{{ message }}</p>{% endfor %}
 <div class="login-page">
-  <div class="login-art" aria-hidden="true"><img src="{% static 'brand/glass-book.png' %}" alt="" fetchpriority="high"><span></span></div>
+  <div class="login-art" aria-hidden="true"><img src="{% static 'brand/glass-book.webp' %}" alt="" fetchpriority="high"><span></span></div>
   <header class="login-top"><a class="brand" href="{% url 'login' %}"><img src="{% static 'brand/outcomia.svg' %}" alt="" width="40" height="40">Outcomia</a></header>
   <main id="main" class="login-content">
     <p class="login-kicker"><span aria-hidden="true"></span> {% translate "Academic outcomes portal" %}</p>

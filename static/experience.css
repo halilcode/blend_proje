@@ -71,7 +71,7 @@ dialog[open]{animation:arrive .22s var(--ease)}
 .command-results button{display:block;text-align:left;width:100%;background:transparent;color:var(--ink);border-color:transparent;font-weight:500}
 .command-results button[aria-selected=true]{background:var(--soft);border-color:var(--line);color:var(--teal)}
 .command-hint{font:500 .7rem var(--mono);white-space:nowrap}
-.entrance{position:fixed;inset:0;z-index:40;display:grid;place-items:center;pointer-events:none;background:radial-gradient(ellipse at 58% 46%,#2a7e9070,transparent 43%),url("brand/glass-book.png") right center / cover,#030b18;animation:outcomia-entrance 1.5s both cubic-bezier(.22,.7,.25,1)}
+.entrance{position:fixed;inset:0;z-index:40;display:grid;place-items:center;pointer-events:none;background:radial-gradient(ellipse at 58% 46%,#2a7e9070,transparent 43%),url("brand/glass-book.webp") right center / cover,#030b18;animation:outcomia-entrance 1.5s both cubic-bezier(.22,.7,.25,1)}
 .entrance b{display:flex;align-items:center;gap:10px;color:#f2f7fa;font:750 2.2rem Manrope,sans-serif;animation:entrance-mark 1.5s both}
 @keyframes outcomia-entrance{0%{opacity:.9;transform:scale(1)}45%{opacity:.92}100%{opacity:0;transform:scale(1.028);visibility:hidden}}
 @keyframes entrance-mark{0%{opacity:0}27%,52%{opacity:1}100%{opacity:0}}
